@@ -80,6 +80,34 @@
     {
       "id": "minecraft:string",
       "required": false
+    },
+    {
+      "id": "occultism:raw_silver",
+      "required": false
+    },
+    {
+      "id": "embers:raw_lead",
+      "required": false
+    },
+    {
+      "id": "primalmagick:rock_salt",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:arcane_crystal",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:rune",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:stellarite_piece",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:darkstone",
+      "required": false
     }
   ]
 }

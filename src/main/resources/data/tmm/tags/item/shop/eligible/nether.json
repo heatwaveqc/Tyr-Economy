@@ -10,10 +10,6 @@
       "required": false
     },
     {
-      "id": "minecraft:quartz",
-      "required": false
-    },
-    {
       "id": "minecraft:glowstone_dust",
       "required": false
     }
