@@ -4,6 +4,38 @@
     {
       "id": "betterend:thallasium_ore",
       "required": false
+    },
+    {
+      "id": "relics:chorus_staff",
+      "required": false
+    },
+    {
+      "id": "relics:clot_of_time",
+      "required": false
+    },
+    {
+      "id": "relics:glitchy_mantle",
+      "required": false
+    },
+    {
+      "id": "relics:midnight_mantle",
+      "required": false
+    },
+    {
+      "id": "relics:kinetic_belt",
+      "required": false
+    },
+    {
+      "id": "artifacts:chorus_totem",
+      "required": false
+    },
+    {
+      "id": "artifacts:warp_drive",
+      "required": false
+    },
+    {
+      "id": "artifacts:charm_of_shrinking",
+      "required": false
     }
   ]
 }

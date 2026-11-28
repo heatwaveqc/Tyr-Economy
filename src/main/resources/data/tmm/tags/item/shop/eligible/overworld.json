@@ -406,31 +406,11 @@
       "required": false
     },
     {
-      "id": "relics:chorus_staff",
-      "required": false
-    },
-    {
-      "id": "relics:clot_of_time",
-      "required": false
-    },
-    {
       "id": "relics:cut_glass_boot",
       "required": false
     },
     {
       "id": "relics:experience_disperser",
-      "required": false
-    },
-    {
-      "id": "relics:glitchy_mantle",
-      "required": false
-    },
-    {
-      "id": "relics:ghostly_mantle",
-      "required": false
-    },
-    {
-      "id": "relics:shield_of_retaliation",
       "required": false
     },
     {
@@ -442,23 +422,7 @@
       "required": false
     },
     {
-      "id": "relics:kinetic_belt",
-      "required": false
-    },
-    {
       "id": "relics:leafy_mantle",
-      "required": false
-    },
-    {
-      "id": "relics:midnight_mantle",
-      "required": false
-    },
-    {
-      "id": "relics:piglin_mask",
-      "required": false
-    },
-    {
-      "id": "relics:reflective_necklace",
       "required": false
     },
     {
@@ -467,10 +431,6 @@
     },
     {
       "id": "relics:roller_skate",
-      "required": false
-    },
-    {
-      "id": "relics:sphere_of_self_sacrifice",
       "required": false
     },
     {
@@ -494,15 +454,7 @@
       "required": false
     },
     {
-      "id": "artifacts:charm_of_shrinking",
-      "required": false
-    },
-    {
       "id": "artifacts:charm_of_sinking",
-      "required": false
-    },
-    {
-      "id": "artifacts:chorus_totem",
       "required": false
     },
     {
@@ -534,18 +486,6 @@
       "required": false
     },
     {
-      "id": "artifacts:feral_claws",
-      "required": false
-    },
-    {
-      "id": "artifacts:fire_gauntlet",
-      "required": false
-    },
-    {
-      "id": "artifacts:flame_pendant",
-      "required": false
-    },
-    {
       "id": "artifacts:flippers",
       "required": false
     },
@@ -571,10 +511,6 @@
     },
     {
       "id": "artifacts:novelty_drinking_hat",
-      "required": false
-    },
-    {
-      "id": "artifacts:obsidian_skull",
       "required": false
     },
     {
@@ -630,10 +566,6 @@
       "required": false
     },
     {
-      "id": "artifacts:strider_shoes",
-      "required": false
-    },
-    {
       "id": "artifacts:superstitious_hat",
       "required": false
     },
@@ -658,15 +590,7 @@
       "required": false
     },
     {
-      "id": "artifacts:warp_drive",
-      "required": false
-    },
-    {
       "id": "artifacts:whoopee_cushion",
-      "required": false
-    },
-    {
-      "id": "artifacts:withered_bracelet",
       "required": false
     }
   ]
