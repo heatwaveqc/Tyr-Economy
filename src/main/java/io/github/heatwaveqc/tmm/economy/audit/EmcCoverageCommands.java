@@ -69,6 +69,8 @@ public final class EmcCoverageCommands {
         // should report failure to the operator, never interrupt server ticks.
         EmcCoverageSnapshot.Payload payload;
         JsonObject shopItems = new JsonObject();
+        JsonArray gemVariants = new JsonArray();
+        boolean gemProvider = net.neoforged.fml.ModList.get().isLoaded("apotheosis");
         try {
             SortedSet<String> registered = new TreeSet<>();
             Map<String, Long> mapped = new HashMap<>();
@@ -94,6 +96,7 @@ public final class EmcCoverageCommands {
                     mapped.put(key, EMCMappingHandler.getStoredEmcValue(info));
                 }
             }
+            if (gemProvider) gemVariants = ApotheosisShopGemExport.capture();
             payload = EmcCoverageSnapshot.encode(registered, mapped);
         } catch (RuntimeException ex) {
             source.sendFailure(Component.literal(
@@ -111,10 +114,12 @@ public final class EmcCoverageCommands {
             write(pending.resolve("emc.json"), payload.emcJson());
             write(pending.resolve("status.json"), payload.statusJson());
             JsonObject shopFacts = new JsonObject();
-            shopFacts.addProperty("schema_version", 1);
+            shopFacts.addProperty("schema_version", 2);
             shopFacts.addProperty("source_sha_label", sha.toLowerCase(java.util.Locale.ROOT));
             shopFacts.addProperty("projecte_map_generation", EMCMappingHandler.getLoadIndex());
             shopFacts.add("items", shopItems);
+            shopFacts.addProperty("gem_provider", gemProvider);
+            shopFacts.add("gem_variants", gemVariants);
             String factsJson = new GsonBuilder().setPrettyPrinting().create().toJson(shopFacts) + "\n";
             write(pending.resolve("shop-items.json"), factsJson);
 
