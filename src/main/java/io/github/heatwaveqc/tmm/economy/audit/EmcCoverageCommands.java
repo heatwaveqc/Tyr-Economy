@@ -86,6 +86,8 @@ public final class EmcCoverageCommands {
                 facts.addProperty("max_stack", stack.getMaxStackSize());
                 facts.addProperty("food", stack.has(DataComponents.FOOD));
                 facts.addProperty("spawn_egg", item instanceof SpawnEggItem);
+                facts.addProperty("block_item", item instanceof net.minecraft.world.item.BlockItem);
+                facts.addProperty("relic_template", io.github.heatwaveqc.tmm.economy.RelicTemplatePolicy.IDS.contains(key));
                 shopItems.add(key, facts);
                 ItemInfo info = ItemInfo.fromItem(item);
                 if (EMCMappingHandler.hasEmcValue(info)) {

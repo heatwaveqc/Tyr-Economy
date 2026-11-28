@@ -19,6 +19,8 @@ public final class RelicTemplatePolicy {
         "relics:cut_glass_boot",
         "relics:experience_disperser",
         "relics:glitchy_mantle",
+        "relics:ghostly_mantle",
+        "relics:shield_of_retaliation",
         "relics:hunting_belt",
         "relics:jellyfish_necklace",
         "relics:kinetic_belt",

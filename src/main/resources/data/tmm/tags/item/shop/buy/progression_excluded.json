@@ -48,6 +48,10 @@
     {
       "id": "draconicevolution:chaos_shard",
       "required": false
+    },
+    {
+      "id": "relics:ring_of_the_seven_deadly_sins",
+      "required": false
     }
   ]
 }

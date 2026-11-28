@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "#c:raw_materials",
-      "required": false
-    },
-    {
       "id": "minecraft:cobblestone",
       "required": false
     },
@@ -79,14 +75,6 @@
     },
     {
       "id": "minecraft:string",
-      "required": false
-    },
-    {
-      "id": "occultism:raw_silver",
-      "required": false
-    },
-    {
-      "id": "embers:raw_lead",
       "required": false
     },
     {
