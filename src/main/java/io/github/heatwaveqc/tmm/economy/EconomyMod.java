@@ -16,6 +16,8 @@ public final class EconomyMod {
         if (ModList.get().isLoaded("qshop") && ModList.get().isLoaded("kubejs"))
             io.github.heatwaveqc.tmm.economy.shop.ShopDimensionUnlocks.register();
         if (ModList.get().isLoaded("projecte")) EmcCoverageCommands.registerIfProjectEInstalled();
+        if (ModList.get().isLoaded("projecte") && ModList.get().isLoaded("qshop"))
+            io.github.heatwaveqc.tmm.economy.shop.DiamondShopStock.register();
         if (ModList.get().isLoaded("botania")) ManaConverters.register(bus);
         if (ModList.get().isLoaded("ars_nouveau")) SourceConverters.register(bus);
     }

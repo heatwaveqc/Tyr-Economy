@@ -21,7 +21,7 @@ irons-lib project-expansion projecte-energy-converters apothic-spawners
 apothic-attributes apothic-enchanting relics artifacts reliquary-reincarnations
 jade titanium replication occultism observerlib cyclops-core curios geckolib patchouli
 architectury-api resourceful-lib resourceful-config caelus playeranimator
-codechicken-lib-1-8 cloth-config puzzles-lib smartbrainlib bookshelf improvable-skills hammer-lib
+codechicken-lib-1-8 cloth-config puzzles-lib smartbrainlib bookshelf improvable-skills hammer-lib q-shop
 """.split()
 HOSTS = {"cdn.modrinth.com", "edge.forgecdn.net", "mediafilez.forgecdn.net"}
 
@@ -62,7 +62,13 @@ def fetch(pin, dest):
         urls = ["https://" + host + tail for host in ("mediafilez.forgecdn.net", "edge.forgecdn.net")]
     for url in urls:
         parsed = urlparse(url)
-        if parsed.scheme != "https" or parsed.hostname not in HOSTS:
+        # Q Shop is a single reviewed exact GitHub release asset in the
+        # hash-locked Packwiz index; do not allow arbitrary GitHub URLs.
+        qshop = (name == "qshop-neoforge-1.21.1-1.8.5.jar"
+                 and url == "https://github.com/QLNPLUS/Q-shop/releases/download/v1.8.5-neoforge-1.21.1/qshop-neoforge-1.21.1-1.8.5.jar"
+                 and alg == "sha256"
+                 and download["hash"] == "272971b0e12ba139c5e4d1d1b17bd2c89ad8219543de142754312f013113792f")
+        if parsed.scheme != "https" or (parsed.hostname not in HOSTS and not qshop):
             raise ValueError(f"Unreviewed origin for {name}")
         result = subprocess.run(["curl", "--fail", "--location", "--retry", "1",
                                  "--proto", "=https", "--proto-redir", "=https",

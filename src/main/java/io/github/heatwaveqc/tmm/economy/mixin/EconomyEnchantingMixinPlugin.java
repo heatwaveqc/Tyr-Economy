@@ -11,6 +11,11 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 /** Decide before resolving optional target types, not after injection. */
 public final class EconomyEnchantingMixinPlugin implements IMixinConfigPlugin {
     @Override public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.equals("io.github.heatwaveqc.tmm.economy.mixin.QShopRegistryCodecMixin")) {
+            LoadingModList mods = LoadingModList.get();
+            return mods != null && mods.getMods().stream().anyMatch(mod ->
+                mod.getModId().equals("qshop") && mod.getVersion().toString().equals("1.8.5"));
+        }
         boolean eidolon = mixinClassName.equals("io.github.heatwaveqc.tmm.economy.mixin.EidolonPersonalFilterMixin");
         boolean anvil = mixinClassName.equals("io.github.heatwaveqc.tmm.economy.mixin.PortableAnvilOpenMixin");
         boolean portable = mixinClassName.startsWith("io.github.heatwaveqc.tmm.economy.mixin.PortableEnchanting");

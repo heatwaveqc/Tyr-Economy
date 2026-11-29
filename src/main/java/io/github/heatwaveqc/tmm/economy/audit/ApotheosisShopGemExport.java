@@ -83,7 +83,8 @@ final class ApotheosisShopGemExport {
             row.addProperty("status", "invalid_emc");
             return;
         }
-        var access = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        var access = io.github.heatwaveqc.tmm.economy.shop.ShopRegistryAccess.forCodec(
+            RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY));
         var counts = new TreeSet<>(List.of(1, 2, 4, 8, 16, 32, 64, max));
         JsonObject lots = new JsonObject();
         for (int n : counts) {
