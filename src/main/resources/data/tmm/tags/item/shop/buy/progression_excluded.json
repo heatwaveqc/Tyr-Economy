@@ -1,0 +1,57 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:ores/iesnium",
+      "required": false
+    },
+    {
+      "id": "#c:raw_materials/iesnium",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/iesnium",
+      "required": false
+    },
+    {
+      "id": "#c:ores/draconium",
+      "required": false
+    },
+    {
+      "id": "#c:raw_materials/draconium",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/draconium",
+      "required": false
+    },
+    {
+      "id": "#c:ores/replica",
+      "required": false
+    },
+    {
+      "id": "#c:raw_materials/replica",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/replica",
+      "required": false
+    },
+    {
+      "id": "occultism:iesnium_ore",
+      "required": false
+    },
+    {
+      "id": "replication:deepslate_replica_ore",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:chaos_shard",
+      "required": false
+    },
+    {
+      "id": "relics:ring_of_the_seven_deadly_sins",
+      "required": false
+    }
+  ]
+}

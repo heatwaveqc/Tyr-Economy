@@ -47,14 +47,16 @@
     "PortableEnchantingOpenMixin",
     "PortableEnchantingLegacyMenuMixin",
     "PortableEnchantingLegacyBooksMixin",
-    "PortableAnvilOpenMixin"
+    "PortableAnvilOpenMixin",
+    "QShopRegistryCodecMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "client": [
     "JadeOpDisplayMixin",
-    "TitaniumOpDisplayMixin"
+    "TitaniumOpDisplayMixin",
+    "QuestShopToolbarMixin"
   ],
   "plugin": "io.github.heatwaveqc.tmm.economy.mixin.EconomyEnchantingMixinPlugin"
 }

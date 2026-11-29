@@ -1,0 +1,189 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:ores",
+      "required": false
+    },
+    {
+      "id": "occultism:silver_ore",
+      "required": false
+    },
+    {
+      "id": "occultism:silver_ore_deepslate",
+      "required": false
+    },
+    {
+      "id": "embers:lead_ore",
+      "required": false
+    },
+    {
+      "id": "embers:deepslate_lead_ore",
+      "required": false
+    },
+    {
+      "id": "primalmagick:quartz_ore",
+      "required": false
+    },
+    {
+      "id": "primalmagick:rock_salt_ore",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:arcane_crystal_ore",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:deepslate_arcane_crystal_ore",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:runic_stone",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:stella_arcanum",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:gloomslate_coal_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:gloomslate_copper_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:gloomslate_diamond_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:gloomslate_emerald_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:gloomslate_gold_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:gloomslate_iron_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:gloomslate_lapis_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:gloomslate_redstone_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_stone_coal_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_stone_copper_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_stone_diamond_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_stone_emerald_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_stone_gold_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_stone_iron_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_stone_lapis_ore",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_stone_redstone_ore",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:coal_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:deepslate_coal_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:copper_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:deepslate_copper_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:deepslate_iron_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:gold_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:deepslate_gold_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:redstone_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:deepslate_redstone_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:lapis_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:deepslate_lapis_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:deepslate_diamond_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:emerald_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:deepslate_emerald_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:nether_gold_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:nether_quartz_ore",
+      "required": false
+    }
+  ]
+}
