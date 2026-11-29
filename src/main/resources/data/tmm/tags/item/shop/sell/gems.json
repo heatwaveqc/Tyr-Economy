@@ -24,6 +24,10 @@
     {
       "id": "minecraft:quartz",
       "required": false
+    },
+    {
+      "id": "apotheosis:gem",
+      "required": false
     }
   ]
 }
