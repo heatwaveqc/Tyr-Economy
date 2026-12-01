@@ -1,6 +1,7 @@
 package io.github.heatwaveqc.tmm.economy.mixin;
 
 import io.github.heatwaveqc.tmm.economy.ScrollKnowledgePolicy;
+import io.github.heatwaveqc.tmm.economy.valuation.UpgradeProjection;
 import moze_intel.projecte.gameObjs.container.TransmutationContainer;
 import moze_intel.projecte.gameObjs.container.inventory.TransmutationInventory;
 import net.minecraft.world.entity.player.Player;
@@ -22,7 +23,8 @@ public abstract class ScrollQuickMoveMixin {
     }
     @Inject(method = "quickMoveStack", at = @At("HEAD"), cancellable = true)
     private void tmm$denyStaleOutput(Player player, int slot, CallbackInfoReturnable<ItemStack> cir) {
-        if (slot >= 11 && slot <= 26 && ScrollKnowledgePolicy.isScroll(
-                ((AbstractContainerMenu)(Object)this).getSlot(slot).getItem())) cir.setReturnValue(ItemStack.EMPTY);
+        if (slot >= 11 && slot <= 26 && (ScrollKnowledgePolicy.isScroll(
+                ((AbstractContainerMenu)(Object)this).getSlot(slot).getItem()) ||
+                UpgradeProjection.upgradedOutput(((AbstractContainerMenu)(Object)this).getSlot(slot).getItem()))) cir.setReturnValue(ItemStack.EMPTY);
     }
 }

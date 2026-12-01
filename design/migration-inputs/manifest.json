@@ -1,0 +1,633 @@
+{
+  "schema": 1,
+  "purpose": "Frozen source reconciliation; active source paths imported on migration branch, not released",
+  "destination_base": "5532555413e0f725e3f041ee3d01445ac08f7825",
+  "original_integrated_donor": "34e223065135ec236dcd3239118ae5614937f046",
+  "source_repository": "heatwaveqc/Too-Much-Magic-Modpack",
+  "donors": [
+    {
+      "pr": 954,
+      "head": "c492a8455d2c0b9dcd542bb0de1de17f450d1569",
+      "files": [
+        {
+          "source": "compat/economy/design/EFFECTIVE-STACK-EMC-939.md",
+          "snapshot": "954/design/EFFECTIVE-STACK-EMC-939.md",
+          "sha": "23a6dd97391cf544cf9c426277bda9c8207a97af"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/ApprovedExclusionsMapper.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/ApprovedExclusionsMapper.java",
+          "sha": "c14c16f372a6dd4495d86b571ece1e4ae938e678"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/audit/ApotheosisShopGemExport.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/audit/ApotheosisShopGemExport.java",
+          "sha": "a63183331c9426ef8b539a298ce29936d61dbcdc"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/audit/EmcCoverageCommands.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/audit/EmcCoverageCommands.java",
+          "sha": "db65d5624edd7a9a6b2a3a6f901177a2c1b8a514"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ExpansionScrollTabletMixin.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ExpansionScrollTabletMixin.java",
+          "sha": "03fb2356d81d725b6d8d9036e21c6d2356f914b0"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ExpansionTomeCondenserLockMixin.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ExpansionTomeCondenserLockMixin.java",
+          "sha": "88f8d25ad9616786bc0b798ff0bcfc775ff4f91a"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollKnowledgeMixin.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollKnowledgeMixin.java",
+          "sha": "bf8f69210ff51cc3962b537fa1d3321240fb8ad1"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollOutputMixin.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollOutputMixin.java",
+          "sha": "9c66eabec1ac7be6c43560b305009f6a3de95b05"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollQuickMoveMixin.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollQuickMoveMixin.java",
+          "sha": "3ea44a1b743d1cbf1b3cbef508f5ced8088e3288"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/StoredResourceGuardMixin.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/StoredResourceGuardMixin.java",
+          "sha": "0cb6686891e4ca264f24de96845137150c66e312"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/TomeCondenserLockMixin.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/TomeCondenserLockMixin.java",
+          "sha": "974077d7ff1aac8c9957efaeb980ffe2cb50eb8b"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/AnvilEnchantmentEmc.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/AnvilEnchantmentEmc.java",
+          "sha": "063b467f3d5b9708ba635c7c05f264b47d6640f4"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/ApotheosisReferenceState.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/ApotheosisReferenceState.java",
+          "sha": "7dacb7bc6738073c0e19d0f72613b433c71c7263"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/ApotheosisUpgradeEmc.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/ApotheosisUpgradeEmc.java",
+          "sha": "4e10efa3a3ec8eb45907c065423c13118cdeceab"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EconomicEmcBreakdown.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EconomicEmcBreakdown.java",
+          "sha": "ab9c0b9fff357999c81f74a9ce22bd9755682c04"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EconomicStackEmc.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EconomicStackEmc.java",
+          "sha": "b66cd5e9cf5d8cb4f50730ff0217c08831b280d5"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EffectiveStackEmc.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EffectiveStackEmc.java",
+          "sha": "91682922f5772d83d9bcfff237be07f2cfb7cfa3"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EnchantmentUpgradeEmc.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EnchantmentUpgradeEmc.java",
+          "sha": "03d52a79eea14cc67e05b0fa6abb352c303a823c"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/ExperienceEmc.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/ExperienceEmc.java",
+          "sha": "d36e5f150c58f1e88975d662d05e43b9ac8a8a76"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/StackEmcValue.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/StackEmcValue.java",
+          "sha": "8c8df26d265fa0920867067c4811035a3df6c106"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/UpgradeProjection.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/UpgradeProjection.java",
+          "sha": "00412386c14c57fe98e81bfe8488351ce19cc012"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/UpgradeResourceEmc.java",
+          "snapshot": "954/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/UpgradeResourceEmc.java",
+          "sha": "ce1a60bfe49590f6e665973d41d3daee0d441b27"
+        },
+        {
+          "source": "compat/economy/src/test/java/io/github/heatwaveqc/tmm/economy/valuation/AnvilEnchantmentEmcTest.java",
+          "snapshot": "954/src/test/java/io/github/heatwaveqc/tmm/economy/valuation/AnvilEnchantmentEmcTest.java",
+          "sha": "34d91192d6c9e61f057e32ab57c46739049d0b8d"
+        },
+        {
+          "source": "compat/economy/src/test/java/io/github/heatwaveqc/tmm/economy/valuation/EconomicEmcBreakdownTest.java",
+          "snapshot": "954/src/test/java/io/github/heatwaveqc/tmm/economy/valuation/EconomicEmcBreakdownTest.java",
+          "sha": "a9bc3bd281f2a87c0ebc2e5253bfc657e12aa75c"
+        },
+        {
+          "source": "compat/economy/src/test/java/io/github/heatwaveqc/tmm/economy/valuation/StackEmcValueTest.java",
+          "snapshot": "954/src/test/java/io/github/heatwaveqc/tmm/economy/valuation/StackEmcValueTest.java",
+          "sha": "a122dd2fe1b1ca35a67a189adf3ca63bf20c388f"
+        },
+        {
+          "source": "compat/economy/src/test/java/io/github/heatwaveqc/tmm/economy/valuation/UpgradeResourceEmcTest.java",
+          "snapshot": "954/src/test/java/io/github/heatwaveqc/tmm/economy/valuation/UpgradeResourceEmcTest.java",
+          "sha": "8301580e5f2b888f9147c65e6a13f872f7c74576"
+        }
+      ],
+      "pack_owned_paths": [
+        "index.toml",
+        "kubejs/data/tmm/pe_custom_conversions/apotheosis_materials.json",
+        "manifest/emc-coverage-policy.json",
+        "pack.toml",
+        "scripts/audit_emc_coverage.py",
+        "scripts/audit_emc_snapshot.py",
+        "scripts/verify_emc_coverage_audit.py"
+      ]
+    },
+    {
+      "pr": 965,
+      "head": "7d2544a5d61ce0817010724b1926d1416ba81c11",
+      "files": [
+        {
+          "source": "compat/economy/build.gradle",
+          "snapshot": "965/build.gradle",
+          "sha": "eadbaaa969bde7f1f9e7f573ca155875e7ca0664"
+        },
+        {
+          "source": "compat/economy/docs/RECIPE-TYPE-CROSSWALK.md",
+          "snapshot": "965/docs/RECIPE-TYPE-CROSSWALK.md",
+          "sha": "837010526a2bb8d022a6898b5b2f159ce4987030"
+        },
+        {
+          "source": "compat/economy/docs/RITUAL-VALUATION.md",
+          "snapshot": "965/docs/RITUAL-VALUATION.md",
+          "sha": "297ee4ba02467927ae1892189680cd30edfed586"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/BotaniaManaMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/BotaniaManaMapper.java",
+          "sha": "27f511bb00d40212e83e6049eb93731c7edb1137"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/BotaniaPetalMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/BotaniaPetalMapper.java",
+          "sha": "d02dc86718d40130f3789d54e9279bf7e7d5dae7"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/BotaniaPureDaisyMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/BotaniaPureDaisyMapper.java",
+          "sha": "8be64d4de95c21c7b2098ae7aa8fcdf663417201"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/EidolonRecipeMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/EidolonRecipeMapper.java",
+          "sha": "e92113c410b4c773152e00b5d2a9607f9f16c9ab"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/EnchantedCircleRiteMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/EnchantedCircleRiteMapper.java",
+          "sha": "a221bc19a1de85628cd6a870ddac689d6a49b3b0"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/EnchantedRecipeMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/EnchantedRecipeMapper.java",
+          "sha": "adec77b2d239de08f89917e15671049a5d1c1e85"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/FeywildAltarMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/FeywildAltarMapper.java",
+          "sha": "65ca7361a9f4a2d9c773dd4c14f2aa88fc26b2db"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/HexereiRecipeMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/HexereiRecipeMapper.java",
+          "sha": "613431295bdc35e0f42b6461e5221a0f6d2c7448"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/OccultismRitualMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/OccultismRitualMapper.java",
+          "sha": "3ac73ca28bb137d981a42dd9aabf442f8862aa8a"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/OccultismSpiritFireMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/OccultismSpiritFireMapper.java",
+          "sha": "a41808e60317c26d3dd9fc1f3094ab4be77613bf"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/OrdinaryRitualMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/OrdinaryRitualMapper.java",
+          "sha": "f4d4e8f6e006ccf06deb5722cdfe57513cff1e12"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/PlainBlockHarvest.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/PlainBlockHarvest.java",
+          "sha": "d8b00ceac26ae8a36e7e10bc7f5ca3fa78cb78de"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/PlainRecipeCosts.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/PlainRecipeCosts.java",
+          "sha": "98ffaac1784afd8bb20434c94ebc829125261b49"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/RitualChoiceGraph.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/RitualChoiceGraph.java",
+          "sha": "6a4df80c0591fbcd8caf445eebb528c215fe157a"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/RootsRitualMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/RootsRitualMapper.java",
+          "sha": "bdd79121d7e058d602a29956b90620112340cf95"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/TotemicCeremonyMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/TotemicCeremonyMapper.java",
+          "sha": "1129f00bfe2481c8893d98e0375a8ae8e804877c"
+        },
+        {
+          "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/WitcheryRitualMapper.java",
+          "snapshot": "965/src/main/java/io/github/heatwaveqc/tmm/economy/WitcheryRitualMapper.java",
+          "sha": "87a076a85b4d40f4708d5d3ac42cec63e00a5208"
+        },
+        {
+          "source": "compat/economy/src/test/java/io/github/heatwaveqc/tmm/economy/PlainBlockHarvestTest.java",
+          "snapshot": "965/src/test/java/io/github/heatwaveqc/tmm/economy/PlainBlockHarvestTest.java",
+          "sha": "44d288a54ccd1446c6e5f94b5be0611d8d8b3275"
+        },
+        {
+          "source": "compat/economy/src/test/java/io/github/heatwaveqc/tmm/economy/RitualChoiceGraphTest.java",
+          "snapshot": "965/src/test/java/io/github/heatwaveqc/tmm/economy/RitualChoiceGraphTest.java",
+          "sha": "f41f3bb2aac1c23411049bbfa601946be975e3e7"
+        },
+        {
+          "source": "compat/economy/tools/fetch_compile_classpath.py",
+          "snapshot": "965/tools/fetch_compile_classpath.py",
+          "sha": "f275d73793e9d2d3047d790ce166b8f515adf178"
+        },
+        {
+          "source": "compat/economy/tools/recipe_coverage.py",
+          "snapshot": "965/tools/recipe_coverage.py",
+          "sha": "e29aef351eab2d3b730db11700014bc26bb6919f"
+        },
+        {
+          "source": "compat/economy/tools/recipe_type_crosswalk.py",
+          "snapshot": "965/tools/recipe_type_crosswalk.py",
+          "sha": "1ea3dcaf19a0ca78192163c87925fb0ada1b3755"
+        },
+        {
+          "source": "compat/economy/tools/recipe_type_families.txt",
+          "snapshot": "965/tools/recipe_type_families.txt",
+          "sha": "de63ce71a1b75b29d424e9ba52cd8251e6b99e3b"
+        },
+        {
+          "source": "compat/economy/tools/test_recipe_coverage.py",
+          "snapshot": "965/tools/test_recipe_coverage.py",
+          "sha": "3aa6920a29166bb92c7b73e2f0ab83be0e3fcc57"
+        },
+        {
+          "source": "compat/economy/tools/test_recipe_type_crosswalk.py",
+          "snapshot": "965/tools/test_recipe_type_crosswalk.py",
+          "sha": "1f87151326013ddb718942ec6b2c13be2a2c209f"
+        }
+      ]
+    }
+  ],
+  "snapshot_commit": "5e1a790dec7160004c722cbc81f1d03dbdfebca9",
+  "writer": "Tyr Dev ecosystem integration manager; owner-authorized freeze and transfer 2026-12-01",
+  "imported": [
+    {
+      "source": "compat/economy/design/EFFECTIVE-STACK-EMC-939.md",
+      "target": "design/EFFECTIVE-STACK-EMC-939.md",
+      "donor_blob": "23a6dd97391cf544cf9c426277bda9c8207a97af",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/ApprovedExclusionsMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/ApprovedExclusionsMapper.java",
+      "donor_blob": "c14c16f372a6dd4495d86b571ece1e4ae938e678",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/audit/ApotheosisShopGemExport.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/audit/ApotheosisShopGemExport.java",
+      "donor_blob": "a63183331c9426ef8b539a298ce29936d61dbcdc",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/audit/EmcCoverageCommands.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/audit/EmcCoverageCommands.java",
+      "donor_blob": "db65d5624edd7a9a6b2a3a6f901177a2c1b8a514",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ExpansionScrollTabletMixin.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ExpansionScrollTabletMixin.java",
+      "donor_blob": "03fb2356d81d725b6d8d9036e21c6d2356f914b0",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ExpansionTomeCondenserLockMixin.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ExpansionTomeCondenserLockMixin.java",
+      "donor_blob": "88f8d25ad9616786bc0b798ff0bcfc775ff4f91a",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollKnowledgeMixin.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollKnowledgeMixin.java",
+      "donor_blob": "bf8f69210ff51cc3962b537fa1d3321240fb8ad1",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollOutputMixin.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollOutputMixin.java",
+      "donor_blob": "9c66eabec1ac7be6c43560b305009f6a3de95b05",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollQuickMoveMixin.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ScrollQuickMoveMixin.java",
+      "donor_blob": "3ea44a1b743d1cbf1b3cbef508f5ced8088e3288",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/StoredResourceGuardMixin.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/StoredResourceGuardMixin.java",
+      "donor_blob": "0cb6686891e4ca264f24de96845137150c66e312",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/TomeCondenserLockMixin.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/TomeCondenserLockMixin.java",
+      "donor_blob": "974077d7ff1aac8c9957efaeb980ffe2cb50eb8b",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/AnvilEnchantmentEmc.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/valuation/AnvilEnchantmentEmc.java",
+      "donor_blob": "063b467f3d5b9708ba635c7c05f264b47d6640f4",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/ApotheosisReferenceState.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/valuation/ApotheosisReferenceState.java",
+      "donor_blob": "7dacb7bc6738073c0e19d0f72613b433c71c7263",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/ApotheosisUpgradeEmc.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/valuation/ApotheosisUpgradeEmc.java",
+      "donor_blob": "4e10efa3a3ec8eb45907c065423c13118cdeceab",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EconomicEmcBreakdown.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EconomicEmcBreakdown.java",
+      "donor_blob": "ab9c0b9fff357999c81f74a9ce22bd9755682c04",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EconomicStackEmc.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EconomicStackEmc.java",
+      "donor_blob": "b66cd5e9cf5d8cb4f50730ff0217c08831b280d5",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EffectiveStackEmc.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EffectiveStackEmc.java",
+      "donor_blob": "91682922f5772d83d9bcfff237be07f2cfb7cfa3",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EnchantmentUpgradeEmc.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/valuation/EnchantmentUpgradeEmc.java",
+      "donor_blob": "03d52a79eea14cc67e05b0fa6abb352c303a823c",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/ExperienceEmc.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/valuation/ExperienceEmc.java",
+      "donor_blob": "d36e5f150c58f1e88975d662d05e43b9ac8a8a76",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/StackEmcValue.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/valuation/StackEmcValue.java",
+      "donor_blob": "8c8df26d265fa0920867067c4811035a3df6c106",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/UpgradeProjection.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/valuation/UpgradeProjection.java",
+      "donor_blob": "00412386c14c57fe98e81bfe8488351ce19cc012",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/valuation/UpgradeResourceEmc.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/valuation/UpgradeResourceEmc.java",
+      "donor_blob": "ce1a60bfe49590f6e665973d41d3daee0d441b27",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/test/java/io/github/heatwaveqc/tmm/economy/valuation/AnvilEnchantmentEmcTest.java",
+      "target": "src/test/java/io/github/heatwaveqc/tmm/economy/valuation/AnvilEnchantmentEmcTest.java",
+      "donor_blob": "34d91192d6c9e61f057e32ab57c46739049d0b8d",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/test/java/io/github/heatwaveqc/tmm/economy/valuation/EconomicEmcBreakdownTest.java",
+      "target": "src/test/java/io/github/heatwaveqc/tmm/economy/valuation/EconomicEmcBreakdownTest.java",
+      "donor_blob": "a9bc3bd281f2a87c0ebc2e5253bfc657e12aa75c",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/test/java/io/github/heatwaveqc/tmm/economy/valuation/StackEmcValueTest.java",
+      "target": "src/test/java/io/github/heatwaveqc/tmm/economy/valuation/StackEmcValueTest.java",
+      "donor_blob": "a122dd2fe1b1ca35a67a189adf3ca63bf20c388f",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/test/java/io/github/heatwaveqc/tmm/economy/valuation/UpgradeResourceEmcTest.java",
+      "target": "src/test/java/io/github/heatwaveqc/tmm/economy/valuation/UpgradeResourceEmcTest.java",
+      "donor_blob": "8301580e5f2b888f9147c65e6a13f872f7c74576",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/build.gradle",
+      "target": "build.gradle",
+      "donor_blob": "eadbaaa969bde7f1f9e7f573ca155875e7ca0664",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/docs/RECIPE-TYPE-CROSSWALK.md",
+      "target": "docs/RECIPE-TYPE-CROSSWALK.md",
+      "donor_blob": "837010526a2bb8d022a6898b5b2f159ce4987030",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/docs/RITUAL-VALUATION.md",
+      "target": "docs/RITUAL-VALUATION.md",
+      "donor_blob": "297ee4ba02467927ae1892189680cd30edfed586",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/BotaniaManaMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/BotaniaManaMapper.java",
+      "donor_blob": "27f511bb00d40212e83e6049eb93731c7edb1137",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/BotaniaPetalMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/BotaniaPetalMapper.java",
+      "donor_blob": "d02dc86718d40130f3789d54e9279bf7e7d5dae7",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/BotaniaPureDaisyMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/BotaniaPureDaisyMapper.java",
+      "donor_blob": "8be64d4de95c21c7b2098ae7aa8fcdf663417201",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/EidolonRecipeMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/EidolonRecipeMapper.java",
+      "donor_blob": "e92113c410b4c773152e00b5d2a9607f9f16c9ab",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/EnchantedCircleRiteMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/EnchantedCircleRiteMapper.java",
+      "donor_blob": "a221bc19a1de85628cd6a870ddac689d6a49b3b0",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/EnchantedRecipeMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/EnchantedRecipeMapper.java",
+      "donor_blob": "adec77b2d239de08f89917e15671049a5d1c1e85",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/FeywildAltarMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/FeywildAltarMapper.java",
+      "donor_blob": "65ca7361a9f4a2d9c773dd4c14f2aa88fc26b2db",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/HexereiRecipeMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/HexereiRecipeMapper.java",
+      "donor_blob": "613431295bdc35e0f42b6461e5221a0f6d2c7448",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/OccultismRitualMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/OccultismRitualMapper.java",
+      "donor_blob": "3ac73ca28bb137d981a42dd9aabf442f8862aa8a",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/OccultismSpiritFireMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/OccultismSpiritFireMapper.java",
+      "donor_blob": "a41808e60317c26d3dd9fc1f3094ab4be77613bf",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/OrdinaryRitualMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/OrdinaryRitualMapper.java",
+      "donor_blob": "f4d4e8f6e006ccf06deb5722cdfe57513cff1e12",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/PlainBlockHarvest.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/PlainBlockHarvest.java",
+      "donor_blob": "d8b00ceac26ae8a36e7e10bc7f5ca3fa78cb78de",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/PlainRecipeCosts.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/PlainRecipeCosts.java",
+      "donor_blob": "98ffaac1784afd8bb20434c94ebc829125261b49",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/RitualChoiceGraph.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/RitualChoiceGraph.java",
+      "donor_blob": "6a4df80c0591fbcd8caf445eebb528c215fe157a",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/RootsRitualMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/RootsRitualMapper.java",
+      "donor_blob": "bdd79121d7e058d602a29956b90620112340cf95",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/TotemicCeremonyMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/TotemicCeremonyMapper.java",
+      "donor_blob": "1129f00bfe2481c8893d98e0375a8ae8e804877c",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/main/java/io/github/heatwaveqc/tmm/economy/WitcheryRitualMapper.java",
+      "target": "src/main/java/io/github/heatwaveqc/tmm/economy/WitcheryRitualMapper.java",
+      "donor_blob": "87a076a85b4d40f4708d5d3ac42cec63e00a5208",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/test/java/io/github/heatwaveqc/tmm/economy/PlainBlockHarvestTest.java",
+      "target": "src/test/java/io/github/heatwaveqc/tmm/economy/PlainBlockHarvestTest.java",
+      "donor_blob": "44d288a54ccd1446c6e5f94b5be0611d8d8b3275",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/src/test/java/io/github/heatwaveqc/tmm/economy/RitualChoiceGraphTest.java",
+      "target": "src/test/java/io/github/heatwaveqc/tmm/economy/RitualChoiceGraphTest.java",
+      "donor_blob": "f41f3bb2aac1c23411049bbfa601946be975e3e7",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/tools/fetch_compile_classpath.py",
+      "target": "tools/fetch_compile_classpath.py",
+      "donor_blob": "f275d73793e9d2d3047d790ce166b8f515adf178",
+      "disposition": "adapted explicit reviewed Packwiz root; retained prefab and new provider slugs"
+    },
+    {
+      "source": "compat/economy/tools/recipe_coverage.py",
+      "target": "tools/recipe_coverage.py",
+      "donor_blob": "e29aef351eab2d3b730db11700014bc26bb6919f",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/tools/recipe_type_crosswalk.py",
+      "target": "tools/recipe_type_crosswalk.py",
+      "donor_blob": "1ea3dcaf19a0ca78192163c87925fb0ada1b3755",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/tools/recipe_type_families.txt",
+      "target": "tools/recipe_type_families.txt",
+      "donor_blob": "de63ce71a1b75b29d424e9ba52cd8251e6b99e3b",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/tools/test_recipe_coverage.py",
+      "target": "tools/test_recipe_coverage.py",
+      "donor_blob": "3aa6920a29166bb92c7b73e2f0ab83be0e3fcc57",
+      "disposition": "exact blob"
+    },
+    {
+      "source": "compat/economy/tools/test_recipe_type_crosswalk.py",
+      "target": "tools/test_recipe_type_crosswalk.py",
+      "donor_blob": "1f87151326013ddb718942ec6b2c13be2a2c209f",
+      "disposition": "exact blob"
+    }
+  ],
+  "residual": {
+    "pack_pr_890": "97d6b3cd3408098c4c5bb615fb484702d5c66d59",
+    "progression_pr_845": "533f03ccfe4835bf7fe96644bed493c51bb20429",
+    "pack_policy": "Do not cut over or activate; pack-owned paths stay in TMM. Legacy hardcoded module policy retained pending separation."
+  }
+}

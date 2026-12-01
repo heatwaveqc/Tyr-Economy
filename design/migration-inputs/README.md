@@ -1,0 +1,15 @@
+# Frozen valuation source migration (#4)
+
+Owner authorized source reconciliation after freeze, 2026-12-01. The Tyr Dev ecosystem integration manager now owns this standalone migration. #954 c492a8455d2c0b9dcd542bb0de1de17f450d1569 and #965 7d2544a5d61ce0817010724b1926d1416ba81c11 are the exact frozen inputs, previously preserved at 5e1a790dec7160004c722cbc81f1d03dbdfebca9 (54/54 source blobs verified). Their original TMM refs remain intact. This branch activates the source in the standalone module source sets; no pack changes, artifact publication or dependency cutover.
+
+## Reconciliation
+
+- 41 new files and 13 existing paths: all 12 existing source/build paths except the resolver match the original a9ccb9783ba0c2677f9b68cff414aebcff5bccec base exactly. The resolver additionally carried `prefab` at the integrated donor baseline; the #965 version preserves it and adds the new provider pins. Reconciled resolver takes an explicit reviewed Packwiz checkout root instead of assuming its old location under compat/economy. No moving download or provider versions; existing hash/host checks retained. No other donor files changed.
+- Seven pack-owned paths from #954 remain in TMM; #890 denomination (16 EMC coin, 1 EMC penny) and coordinated scroll exceptions remain with the pack. The three #890 module paths (design/TAG-SHOP-CATALOGUE-523.md, shop/DiamondStockPricing.java, DiamondStockPricingTest.java) remain frozen donor policy inputs, not a standalone default denomination change. #845 belongs to Progression, already staged in its migration.
+- Keep legacy `tmm_economy` mod ID, Java package, recipe/block IDs and existing safety behavior during extraction. Hardcoded rates, excluded IDs, TMM shop rules, ProjectE-required metadata and unrelated Utilities/Progression functionality are deliberate remaining legacy debt; do not call this a general standalone release. Source migration precedes policy refactor.
+
+## Validation
+
+Minecraft 1.21.1, NeoForge 21.1.265, Java 21, ModDevGradle 2.0.148. From an exact hash-verified reviewed TMM checkout with all required metafiles (the #965 head is an input, not an instruction to change the pack), run `python tools/fetch_compile_classpath.py /path/to/pack /path/to/fresh-mods` then `gradle test -PtmmCompileModsDir=/path/to/fresh-mods` with approved Gradle 8.x/JDK 21. Source-only tests `python -m unittest discover -s tools -p 'test_recipe*.py'`; inspect other tests for old TMM paths. No game boot. Exact prospective merge CI required before merging. #965 frozen head had 7/7 quick CI success; #954 exact frozen head unavailable (previous head 6/6). Need exact combined module compile/test, provider ABI and conversion call-site audit, runtime acceptance separately. No new release or full build authorized.
+
+Next: independent review of this source candidate; extract Utilities/Progression and pack policy using approved ownership map; build configurable resource and valuation provider boundaries with extension fixture, then immutable versioned artifact and coordinated consumer handoff. No donor branch retirement.

@@ -18,7 +18,7 @@ import java.util.Locale;
 import java.util.TreeSet;
 import moze_intel.projecte.api.ItemInfo;
 import moze_intel.projecte.emc.EMCMappingHandler;
-import moze_intel.projecte.emc.components.DataComponentManager;
+import io.github.heatwaveqc.tmm.economy.valuation.EffectiveStackEmc;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -77,7 +77,8 @@ final class ApotheosisShopGemExport {
             row.addProperty("status", "missing_emc");
             return;
         }
-        long effective = DataComponentManager.getEmcValue(info);
+        var valuation = EffectiveStackEmc.evaluate(stack);
+        long effective = valuation.unitEmc();
         row.addProperty("unit_emc", effective);
         if (effective <= 0 || new ApotheosisGemComponentGuard().recalculateEMC(info, effective) != effective) {
             row.addProperty("status", "invalid_emc");
@@ -112,7 +113,7 @@ final class ApotheosisShopGemExport {
                     || !ItemStack.isSameItemSameComponents(lot, restored)
                     || !lot.getComponentsPatch().equals(restored.getComponentsPatch())
                     || !info.equals(ItemInfo.fromStack(restored))
-                    || DataComponentManager.getEmcValue(ItemInfo.fromStack(restored)) != effective) {
+                    || EffectiveStackEmc.evaluate(restored).unitEmc() != effective) {
                 row.addProperty("status", "codec_mismatch");
                 return;
             }

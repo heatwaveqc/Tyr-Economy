@@ -1,6 +1,7 @@
 package io.github.heatwaveqc.tmm.economy.mixin;
 
 import io.github.heatwaveqc.tmm.economy.ScrollKnowledgePolicy;
+import io.github.heatwaveqc.tmm.economy.valuation.UpgradeProjection;
 import moze_intel.projecte.gameObjs.container.slots.transmutation.SlotOutput;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
@@ -14,10 +15,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ScrollOutputMixin {
     @Inject(method = "remove", at = @At("HEAD"), cancellable = true)
     private void tmm$denyStaleTake(int amount, CallbackInfoReturnable<ItemStack> cir) {
-        if (ScrollKnowledgePolicy.isScroll(((Slot)(Object)this).getItem())) cir.setReturnValue(ItemStack.EMPTY);
+        if ((ScrollKnowledgePolicy.isScroll(((Slot)(Object)this).getItem()) || UpgradeProjection.upgradedOutput(((Slot)(Object)this).getItem()))) cir.setReturnValue(ItemStack.EMPTY);
     }
     @Inject(method = "mayPickup", at = @At("HEAD"), cancellable = true)
     private void tmm$denyStalePickup(Player player, CallbackInfoReturnable<Boolean> cir) {
-        if (ScrollKnowledgePolicy.isScroll(((Slot)(Object)this).getItem())) cir.setReturnValue(false);
+        if ((ScrollKnowledgePolicy.isScroll(((Slot)(Object)this).getItem()) || UpgradeProjection.upgradedOutput(((Slot)(Object)this).getItem()))) cir.setReturnValue(false);
     }
 }

@@ -1,0 +1,99 @@
+name: Economy Module CI (exact pins, no game boot)
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout exact Economy candidate
+        uses: actions/checkout@v4
+        with:
+          path: economy
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record exact prospective merge evidence
+        working-directory: economy
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -eu
+          git log -1 --format='candidate=%H tree=%T parents=%P'
+          if [ "$EVENT_NAME" = pull_request ]; then
+            test "$(git rev-parse HEAD^1)" = "$EXPECTED_BASE"
+            test "$(git rev-parse HEAD^2)" = "$EXPECTED_HEAD"
+          fi
+      - name: Checkout immutable public dependency lock
+        uses: actions/checkout@v4
+        with:
+          repository: heatwaveqc/Too-Much-Magic-Modpack
+          ref: 7d2544a5d61ce0817010724b1926d1416ba81c11
+          path: donor
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+          cache-read-only: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify immutable dependency input and fetch scoped classpath
+        run: |
+          set -eu
+          test "$(git -C donor rev-parse HEAD)" = 7d2544a5d61ce0817010724b1926d1416ba81c11
+          python3 economy/tools/fetch_compile_classpath.py donor "$RUNNER_TEMP/economy-compile-mods"
+      - name: Run standalone resolver fixture and recipe census regressions
+        working-directory: economy
+        run: |
+          python3 -m unittest discover -s tools -p 'test_fetch_compile_classpath.py' -v
+          python3 -m unittest discover -s tools -p 'test_recipe*.py' -v
+      - name: Prepare isolated legacy audit layout
+        run: |
+          set -eu
+          # Only the temporary read-only test fixture is overlaid; no repository or pack refs change.
+          rsync -a --delete economy/src/ donor/compat/economy/src/
+          rsync -a --delete economy/tools/ donor/compat/economy/tools/
+      - name: Legacy module source checks and exact provider ABI audits
+        working-directory: donor
+        run: |
+          set -eu
+          python3 compat/economy/tools/verify_converter_contract.py
+          python3 -m unittest discover -s compat/economy/tools -p 'test_*.py' -v
+          python3 compat/economy/tools/audit_goety_remainder_abi.py "$RUNNER_TEMP/economy-compile-mods"
+          python3 compat/economy/tools/audit_portable_anvil_abi.py "$RUNNER_TEMP/economy-compile-mods"
+          python3 compat/economy/tools/audit_portable_storage.py
+          python3 compat/economy/tools/audit_portable_storage_abi.py "$RUNNER_TEMP/economy-compile-mods"
+          python3 compat/economy/tools/audit_native_emc_link_offline.py "$RUNNER_TEMP/economy-compile-mods/projectexpansion-1.21.1-1.0.6.jar"
+          python3 compat/economy/tools/audit_repair_talisman_charm.py "$RUNNER_TEMP/economy-compile-mods/ProjectE-1.21.1-PE1.1.0.jar" "$RUNNER_TEMP/economy-compile-mods/Apotheosis-1.21.1-8.9.0.jar"
+          python3 compat/economy/tools/audit_potion_charm_recipe.py "$RUNNER_TEMP/economy-compile-mods/Apotheosis-1.21.1-8.9.0.jar"
+          python3 compat/economy/tools/audit_multidose_flask_consumers.py "$RUNNER_TEMP/economy-compile-mods/irons_spellbooks-1.21.1-3.16.3.jar" "$RUNNER_TEMP/economy-compile-mods/occultism-1.21.1-neoforge-1.227.0.jar" "$RUNNER_TEMP/economy-compile-mods/neovitae-1.21.1-1.1.54.jar"
+      - name: Audit frozen valuation conversion hook ABI (Type A only)
+        run: python3 economy/tools/audit_valuation_hook_abi.py "$RUNNER_TEMP/economy-compile-mods"
+      - name: Compile standalone module and execute JUnit tests
+        working-directory: economy
+        run: gradle --no-daemon "-PtmmCompileModsDir=$RUNNER_TEMP/economy-compile-mods" clean build
+      - name: Verify module identity and pinned Jade dependency closure
+        run: |
+          set -eu
+          python3 economy/tools/verify_client_dependency_closure.py --module-jar economy/build/libs/tmm_economy-0.1.0-dev.jar --provider-jar "$RUNNER_TEMP/economy-compile-mods/Jade-1.21.1-NeoForge-15.10.6.jar" --pin donor/mods/jade.pw.toml
+          python3 - <<'PY'
+          import pathlib, tomllib, zipfile
+          jar = pathlib.Path("economy/build/libs/tmm_economy-0.1.0-dev.jar")
+          with zipfile.ZipFile(jar) as z:
+              meta = tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode("utf-8"))
+              assert [row["modId"] for row in meta["mods"]] == ["tmm_economy"]
+          print("PASS Economy module identity; no game boot")
+          PY
