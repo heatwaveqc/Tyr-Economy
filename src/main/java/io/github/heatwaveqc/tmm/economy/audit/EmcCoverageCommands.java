@@ -50,7 +50,66 @@ public final class EmcCoverageCommands {
             .then(Commands.literal("audit_emc")
                 .then(Commands.argument("source_sha", StringArgumentType.word())
                     .executes(ctx -> export(ctx.getSource(),
-                        StringArgumentType.getString(ctx, "source_sha"))))));
+                        StringArgumentType.getString(ctx, "source_sha")))))
+            .then(Commands.literal("inspect_emc")
+                .executes(ctx -> inspect(ctx.getSource())))
+            .then(Commands.literal("inspect_apothic_upgrade_emc")
+                .executes(ctx -> inspectApothic(ctx.getSource())))
+            .then(Commands.literal("inspect_enchantment_emc")
+                .executes(ctx -> inspectEnchantments(ctx.getSource())))
+            .then(Commands.literal("inspect_economic_emc")
+                .executes(ctx -> inspectEconomic(ctx.getSource()))));
+    }
+
+    private static int inspectEconomic(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var stack = source.getPlayerOrException().getMainHandItem();
+        var result = io.github.heatwaveqc.tmm.economy.valuation.EconomicStackEmc.evaluate(stack,
+            source.getServer().getRecipeManager());
+        var q = result.breakdown();
+        long conversion = moze_intel.projecte.api.proxy.IEMCProxy.INSTANCE.getValue(stack);
+        source.sendSuccess(() -> Component.literal("Economic EMC: " + result.status()
+            + "; " + (q == null ? result.detail() : "base=" + q.base() + "; enchantments=" + q.enchantments()
+                + "; reforge=" + q.reforge() + "; gems=" + q.gems() + "; unit=" + q.unit() + "; total=" + q.total())
+            + "; native conversion unit EMC (before covalence loss)=" + conversion), false);
+        return result.settleable() ? 1 : 0;
+    }
+
+    private static int inspectEnchantments(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var stack = source.getPlayerOrException().getMainHandItem();
+        var result = io.github.heatwaveqc.tmm.economy.valuation.EnchantmentUpgradeEmc.evaluate(stack);
+        source.sendSuccess(() -> Component.literal("Enchantment economic premium ONLY: " + result.status()
+            + "; premium=" + result.premium()), false);
+        for (var line : result.lines()) {
+            source.sendSuccess(() -> Component.literal(line.id() + " " + line.enchantmentLevel()
+                + ": levels=" + line.anvilLevels() + "; raw XP=" + line.xpPoints()
+                + "; EMC=" + line.emc() + "; gold compatible=" + line.goldCompatible()
+                + "; below vanilla cap=" + line.withinVanillaLimit()
+                + "; within definition max=" + line.withinDefinitionMax()), false);
+        }
+        return result.valued() ? 1 : 0;
+    }
+
+    private static int inspectApothic(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        if (!net.neoforged.fml.ModList.get().isLoaded("apotheosis")) {
+            source.sendFailure(Component.literal("Apotheosis is not loaded."));
+            return 0;
+        }
+        var stack = source.getPlayerOrException().getMainHandItem();
+        var result = io.github.heatwaveqc.tmm.economy.valuation.ApotheosisUpgradeEmc.evaluate(
+            stack, source.getServer().getRecipeManager());
+        source.sendSuccess(() -> Component.literal("Apotheosis economic upgrade premium ONLY: " + result.status()
+            + "; reforge=" + result.reforgeEmc() + "; gems=" + result.gemEmc()
+            + "; premium=" + result.totalPremium() + "; mapping generation=" + result.generation()), false);
+        return result.valued() ? 1 : 0;
+    }
+
+    private static int inspect(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var stack = source.getPlayerOrException().getMainHandItem();
+        var result = io.github.heatwaveqc.tmm.economy.valuation.EffectiveStackEmc.evaluate(stack);
+        source.sendSuccess(() -> Component.literal("Effective EMC: " + result.status()
+            + "; unit=" + result.unitEmc() + "; total=" + result.totalEmc()
+            + "; mapping generation=" + result.mappingGeneration()), false);
+        return result.valued() ? 1 : 0;
     }
 
     private static int export(CommandSourceStack source, String sha) {

@@ -15,7 +15,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 /** Fixed zero on intrinsically excluded base items, even after new recipe mappers. */
 @EMCMapper
 public final class ApprovedExclusionsMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
-    static final List<String> IDS = List.of("minecraft:enchanted_book", "minecraft:written_book",
+    static final List<String> IDS = List.of("minecraft:enchanted_book", "minecraft:written_book", "apotheosis:sigil_of_supremacy",
         "astralsorcery:rock_crystal", "astralsorcery:attuned_rock_crystal",
         "astralsorcery:celestial_crystal", "astralsorcery:attuned_celestial_crystal",
         "astralsorcery:starlight_focus_rock_crystal", "astralsorcery:starlight_focus_celestial_crystal");

@@ -12,23 +12,22 @@ import tomllib
 from urllib.parse import quote, urlparse
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[3]
 SLUGS = """
 projecte apotheosis placebo botania-revived extra-botany-revived evilcraft ars-nouveau draconic-evolution
 brandons-core neovitae malum lodestonelib theurgy forbidden-arcanus valhelsia-core
 embers-re-ignited goety primal-magick astral-sorcery pastel irons-spells-n-spellbooks
 irons-lib project-expansion projecte-energy-converters apothic-spawners
 apothic-attributes apothic-enchanting relics artifacts reliquary-reincarnations
-jade titanium replication occultism observerlib cyclops-core curios geckolib patchouli
+jade titanium replication occultism roots-classic fenns_totemic enchanted-witchcraft hexerei eidolon-repraised modopedia stateobserver just-another-witchery-remake modonomicon feywild observerlib cyclops-core curios geckolib patchouli
 architectury-api resourceful-lib resourceful-config caelus playeranimator
 codechicken-lib-1-8 cloth-config puzzles-lib smartbrainlib bookshelf improvable-skills hammer-lib q-shop
 ftb-quests-forge ftb-library-forge ftb-teams-forge prefab
 """.split()
 HOSTS = {"cdn.modrinth.com", "edge.forgecdn.net", "mediafilez.forgecdn.net"}
 
-def read_lock():
-    pack = tomllib.loads((ROOT / "pack.toml").read_text(encoding="utf-8"))
-    index = ROOT / "index.toml"
+def read_lock(root):
+    pack = tomllib.loads((root / "pack.toml").read_text(encoding="utf-8"))
+    index = root / "index.toml"
     raw = index.read_bytes()
     if pack["index"]["hash-format"] != "sha256" or hashlib.sha256(raw).hexdigest() != pack["index"]["hash"]:
         raise ValueError("Packwiz index is not hash-locked")
@@ -38,7 +37,7 @@ def read_lock():
     for slug in SLUGS:
         path = f"mods/{slug}.pw.toml"
         row = rows[path]
-        raw = (ROOT / path).read_bytes()
+        raw = (root / path).read_bytes()
         if not row.get("metafile") or hashlib.sha256(raw).hexdigest() != row["hash"]:
             raise ValueError(f"Invalid locked metafile: {path}")
         pins.append(tomllib.loads(raw.decode("utf-8")))
@@ -88,11 +87,12 @@ def fetch(pin, dest):
     raise ValueError(f"Cannot obtain reviewed compile pin: {name}")
 
 def main():
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: fetch_compile_classpath.py <fresh temporary directory>")
-    dest = Path(sys.argv[1]).resolve()
+    if len(sys.argv) != 3:
+        raise SystemExit("usage: fetch_compile_classpath.py <reviewed Packwiz checkout root> <fresh temporary directory>")
+    root = Path(sys.argv[1]).resolve(strict=True)
+    pins = read_lock(root)
+    dest = Path(sys.argv[2]).resolve()
     dest.mkdir(parents=True, exist_ok=False)
-    pins = read_lock()
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(lambda pin: fetch(pin, dest), pins))
     print(f"PASS: {len(pins)} hash-verified Economy compile dependencies; no game execution.")

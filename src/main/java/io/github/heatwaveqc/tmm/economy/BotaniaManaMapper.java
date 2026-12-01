@@ -19,6 +19,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import org.slf4j.Logger;
 import velrondevs.botania.common.crafting.ManaInfusionRecipe;
 import velrondevs.botania.common.crafting.RunicAltarRecipe;
+import velrondevs.botania.common.crafting.RecipeTerraPlate;
 import velrondevs.botania.common.item.material.RuneItem;
 
 /** Source-aligned to Botania Revived 2.0.2. Only ordinary concrete recipe
@@ -30,7 +31,7 @@ public final class BotaniaManaMapper implements IEMCMapper<NormalizedSimpleStack
     private static final int MAX_ALTERNATIVES = 512;
     @Override public String getName() { return "TMM Botania Mana Mapper"; }
     @Override public String getTranslationKey() { return "tmm_economy.mapper.botania_mana"; }
-    @Override public String getDescription() { return "Map ordinary mana infusions and runic altar recipes with consumed mana."; }
+    @Override public String getDescription() { return "Map ordinary mana infusions, runic altar and terra plate recipes with consumed mana."; }
 
     @Override public void addMappings(IMappingCollector<NormalizedSimpleStack, Long> mapper,
             ReloadableServerResources resources, RegistryAccess registries, ResourceManager resourceManager) {
@@ -40,8 +41,23 @@ public final class BotaniaManaMapper implements IEMCMapper<NormalizedSimpleStack
         for (var holder : resources.getRecipeManager().getRecipes()) {
             var recipe = holder.value();
             if (!(recipe instanceof velrondevs.botania.api.recipe.ManaInfusionRecipe)
-                    && !(recipe instanceof velrondevs.botania.api.recipe.RunicAltarRecipe)) continue;
+                    && !(recipe instanceof velrondevs.botania.api.recipe.RunicAltarRecipe)
+                    && !(recipe instanceof velrondevs.botania.api.recipe.TerrestrialAgglomerationRecipe)) continue;
             try {
+                if (recipe instanceof velrondevs.botania.api.recipe.TerrestrialAgglomerationRecipe) {
+                    if (recipe.getClass() != RecipeTerraPlate.class)
+                        throw new IllegalArgumentException("special terra plate implementation");
+                    var terra = (RecipeTerraPlate) recipe;
+                    if (terra.getMana() <= 0 || terra.getIngredients().isEmpty())
+                        throw new IllegalArgumentException("invalid terra plate debit");
+                    var plan = new RecipeGraphPlan();
+                    for (var ingredient : terra.getIngredients()) plan.consumed(ingredient, 1, false);
+                    // Native matching requires one item per entity/slot, success
+                    // clears each input and resets the actual mana buffer.
+                    plan.contribute(graph, terra.getResultItem(registries), ResourceAccounting.Rate.MANA.of(terra.getMana()));
+                    mapped++;
+                    continue;
+                }
                 boolean runic = recipe.getClass() == RunicAltarRecipe.class;
                 boolean returnRunes = false;
                 int mana;

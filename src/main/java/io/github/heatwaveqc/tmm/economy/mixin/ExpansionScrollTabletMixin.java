@@ -1,6 +1,7 @@
 package io.github.heatwaveqc.tmm.economy.mixin;
 
 import io.github.heatwaveqc.tmm.economy.ScrollKnowledgePolicy;
+import io.github.heatwaveqc.tmm.economy.valuation.UpgradeProjection;
 import cool.furry.mc.neoforge.projectexpansion.util.Util;
 import moze_intel.projecte.api.ItemInfo;
 import moze_intel.projecte.api.capabilities.IKnowledgeProvider;
@@ -27,8 +28,9 @@ public abstract class ExpansionScrollTabletMixin {
     }
     @Inject(method = "quickMoveStack", at = @At("HEAD"), cancellable = true)
     private void tmm$denyStaleOutput(Player player, int slot, CallbackInfoReturnable<ItemStack> cir) {
-        if (slot >= 11 && slot <= 26 && ScrollKnowledgePolicy.isScroll(
-                ((AbstractContainerMenu)(Object)this).getSlot(slot).getItem())) cir.setReturnValue(ItemStack.EMPTY);
+        if (slot >= 11 && slot <= 26 && (ScrollKnowledgePolicy.isScroll(
+                ((AbstractContainerMenu)(Object)this).getSlot(slot).getItem()) ||
+                UpgradeProjection.upgradedOutput(((AbstractContainerMenu)(Object)this).getSlot(slot).getItem()))) cir.setReturnValue(ItemStack.EMPTY);
     }
     @Redirect(method = "clearCrafting", at = @At(value = "INVOKE",
             target = "Lcool/furry/mc/neoforge/projectexpansion/util/Util;addKnowledge(Lnet/minecraft/world/entity/player/Player;Lmoze_intel/projecte/api/capabilities/IKnowledgeProvider;Lnet/minecraft/world/item/ItemStack;)Lcool/furry/mc/neoforge/projectexpansion/util/Util$AddKnowledgeResult;"))
