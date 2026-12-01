@@ -1,0 +1,61 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:nether_gold_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:nether_quartz_ore",
+      "required": false
+    },
+    {
+      "id": "minecraft:glowstone_dust",
+      "required": false
+    },
+    {
+      "id": "relics:ghostly_mantle",
+      "required": false
+    },
+    {
+      "id": "relics:shield_of_retaliation",
+      "required": false
+    },
+    {
+      "id": "relics:reflective_necklace",
+      "required": false
+    },
+    {
+      "id": "relics:piglin_mask",
+      "required": false
+    },
+    {
+      "id": "relics:sphere_of_self_sacrifice",
+      "required": false
+    },
+    {
+      "id": "artifacts:withered_bracelet",
+      "required": false
+    },
+    {
+      "id": "artifacts:obsidian_skull",
+      "required": false
+    },
+    {
+      "id": "artifacts:strider_shoes",
+      "required": false
+    },
+    {
+      "id": "artifacts:feral_claws",
+      "required": false
+    },
+    {
+      "id": "artifacts:fire_gauntlet",
+      "required": false
+    },
+    {
+      "id": "artifacts:flame_pendant",
+      "required": false
+    }
+  ]
+}
