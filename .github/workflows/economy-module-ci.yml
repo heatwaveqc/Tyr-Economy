@@ -55,10 +55,14 @@ jobs:
           set -eu
           test "$(git -C donor rev-parse HEAD)" = 7d2544a5d61ce0817010724b1926d1416ba81c11
           python3 economy/tools/fetch_compile_classpath.py donor "$RUNNER_TEMP/economy-compile-mods"
+      - name: Fetch and verify published Tyr Library
+        working-directory: economy
+        run: python3 tools/fetch_tyr_library.py
       - name: Run standalone resolver fixture and recipe census regressions
         working-directory: economy
         run: |
           python3 -m unittest discover -s tools -p 'test_fetch_compile_classpath.py' -v
+          python3 -m unittest discover -s tools -p 'test_fetch_tyr_library.py' -v
           python3 -m unittest discover -s tools -p 'test_recipe*.py' -v
       - name: Prepare isolated legacy audit layout
         run: |
@@ -90,10 +94,15 @@ jobs:
           set -eu
           python3 economy/tools/verify_client_dependency_closure.py --module-jar economy/build/libs/tmm_economy-0.1.0-dev.jar --provider-jar "$RUNNER_TEMP/economy-compile-mods/Jade-1.21.1-NeoForge-15.10.6.jar" --pin donor/mods/jade.pw.toml
           python3 - <<'PY'
-          import pathlib, tomllib, zipfile
+          import json, pathlib, tomllib, zipfile
           jar = pathlib.Path("economy/build/libs/tmm_economy-0.1.0-dev.jar")
           with zipfile.ZipFile(jar) as z:
               meta = tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode("utf-8"))
               assert [row["modId"] for row in meta["mods"]] == ["tmm_economy"]
+              pin = json.loads(pathlib.Path("economy/dependencies/tyr-library.json").read_text())
+              required = [d for d in meta["dependencies"]["tmm_economy"] if d["modId"] == "tyr_library"]
+              assert len(required) == 1 and required[0]["type"] == "required" and required[0]["versionRange"] == "[" + pin["version"] + "]" and required[0]["side"] == "BOTH"
+              assert not any(n.startswith("io/github/heatwaveqc/tyr/library/") or n.endswith("tyr_library-0.1.0.jar") for n in z.namelist())
+              print("PASS required external Tyr Library metadata; not bundled")
           print("PASS Economy module identity; no game boot")
           PY
