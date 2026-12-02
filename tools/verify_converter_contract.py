@@ -20,13 +20,13 @@ CONVERTER_JAVA = ECONOMY / "src/main/java/io/github/heatwaveqc/tmm/economy/conve
 CONTRACTS = {
     "emc_catalyst": {
         "ingredients": {"botania:conjuration_catalyst", "projectexpansion:basic_emc_link"},
-        "mods": {"botania", "projectexpansion"},
+        "mods": {"botania", "projectexpansion", "projecte"},
         "source": "ManaConverters.java",
         "rate": r"AccountRefill\.tick\(server,\s*owner,.*?\b20,\s*1\s*\)",
     },
     "emc_source_jar": {
         "ingredients": {"ars_nouveau:source_jar", "projectexpansion:basic_emc_link"},
-        "mods": {"ars_nouveau", "projectexpansion"},
+        "mods": {"ars_nouveau", "projectexpansion", "projecte"},
         "source": "SourceConverters.java",
         "rate": r"AccountRefill\.tick\(server,\s*owner,.*?\b4,\s*3\s*\)",
     },
@@ -52,8 +52,8 @@ def validate_recipe(recipe: object, *, name: str) -> None:
     if recipe.get("result") != {"id": f"tmm_economy:{name}", "count": 1}:
         raise ValueError(f"{name}: incorrect output or count")
     conditions = recipe.get("neoforge:conditions")
-    if not isinstance(conditions, list) or len(conditions) != 2:
-        raise ValueError(f"{name}: must gate exactly the two required optional mods")
+    if not isinstance(conditions, list) or len(conditions) != len(contract["mods"]):
+        raise ValueError(f"{name}: must gate exactly the required provider mods")
     if any(not isinstance(c, dict) or set(c) != {"type", "modid"}
            or c["type"] != "neoforge:mod_loaded"
            or not isinstance(c["modid"], str) for c in conditions):

@@ -26,7 +26,7 @@ def verifyTyrLibrary = tasks.register('verifyTyrLibrary') {
 // Temporary, non-distributable source-reference mode for the new Library APIs.
 def developmentLibrary = providers.gradleProperty('tyrLibraryDevelopmentJar')
 def developmentDigest = providers.gradleProperty('tyrLibraryDevelopmentSha256')
-def developmentSource = 'ac9e7cdfe554512ce0d519a010f599ae7bd98ce0'
+def developmentSource = '6afaf0323c729b55ad79fd6ee06e611ee08a0073'
 if (developmentLibrary.isPresent() != developmentDigest.isPresent())
     throw new GradleException('Supply both source-reference JAR and its SHA-256')
 def compileLibrary = developmentLibrary.isPresent() ? file(developmentLibrary.get()) : libraryJar

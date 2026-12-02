@@ -73,8 +73,12 @@ class ConverterRecipeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validator.validate_recipe(obj, name="emc_source_jar")
         obj = recipe("emc_source_jar")
+        obj["neoforge:conditions"] = [c for c in obj["neoforge:conditions"] if c["modid"] != "projecte"]
+        with self.assertRaises(ValueError):
+            validator.validate_recipe(obj, name="emc_source_jar")
+        obj = recipe("emc_source_jar")
         obj["neoforge:conditions"].append({
-            "type": "neoforge:mod_loaded", "modid": "projecte"
+            "type": "neoforge:mod_loaded", "modid": "unrelated"
         })
         with self.assertRaises(ValueError):
             validator.validate_recipe(obj, name="emc_source_jar")

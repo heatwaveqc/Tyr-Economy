@@ -1,41 +1,20 @@
 package io.github.heatwaveqc.tmm.economy.mixin;
 
-import io.github.heatwaveqc.tmm.economy.runtime.enchanting.EnchantingFeatureGate;
+import io.github.heatwaveqc.tmm.economy.compat.EconomyMixinRequirements;
+import io.github.heatwaveqc.tyr.library.compat.NeoForgeProviderVersions;
 import java.util.List;
 import java.util.Set;
-import net.neoforged.fml.loading.LoadingModList;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /** Decide before resolving optional target types, not after injection. */
 public final class EconomyEnchantingMixinPlugin implements IMixinConfigPlugin {
+    private static final String PREFIX = "io.github.heatwaveqc.tmm.economy.mixin.";
     @Override public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        // The shop toolbar is client-only and must not resolve absent FTB classes.
-        if (mixinClassName.equals("io.github.heatwaveqc.tmm.economy.mixin.QuestShopToolbarMixin")) {
-            LoadingModList mods = LoadingModList.get();
-            return mods != null && List.of("ftbquests", "ftblibrary", "qshop").stream().allMatch(id ->
-                mods.getMods().stream().anyMatch(mod -> mod.getModId().equals(id)));
-        }
-        if (mixinClassName.equals("io.github.heatwaveqc.tmm.economy.mixin.QShopRegistryCodecMixin")) {
-            LoadingModList mods = LoadingModList.get();
-            return mods != null && mods.getMods().stream().anyMatch(mod ->
-                mod.getModId().equals("qshop") && mod.getVersion().toString().equals("1.8.5"));
-        }
-        boolean eidolon = mixinClassName.equals("io.github.heatwaveqc.tmm.economy.mixin.EidolonPersonalFilterMixin");
-        boolean anvil = mixinClassName.equals("io.github.heatwaveqc.tmm.economy.mixin.PortableAnvilOpenMixin");
-        boolean portable = mixinClassName.startsWith("io.github.heatwaveqc.tmm.economy.mixin.PortableEnchanting");
-        if (!eidolon && !portable && !anvil && !mixinClassName.equals("io.github.heatwaveqc.tmm.economy.mixin.ApothicPersonalFilterMixin"))
-            return true; // No changes to existing unrelated mixins.
-        LoadingModList list = LoadingModList.get();
-        if (list == null) return false;
-        boolean enabled = EnchantingFeatureGate.enabled(id -> list.getMods().stream()
-            .anyMatch(mod -> mod.getModId().equals(id)));
-        if (anvil) return EnchantingFeatureGate.portableAnvilEnabled(id -> list.getMods().stream()
-            .anyMatch(mod -> mod.getModId().equals(id)), list.getMods().stream().anyMatch(mod ->
-            mod.getModId().equals("occultism") && mod.getVersion().toString().equals("1.227.0")));
-        return enabled && (!eidolon || list.getMods().stream().anyMatch(mod ->
-            mod.getModId().equals("eidolon_repraised") && mod.getVersion().toString().equals("0.5.0.8")));
+        return mixinClassName.startsWith(PREFIX)
+            && EconomyMixinRequirements.enabled(mixinClassName.substring(PREFIX.length()),
+                NeoForgeProviderVersions.early());
     }
     @Override public void onLoad(String mixinPackage) {}
     @Override public String getRefMapperConfig() { return null; }
