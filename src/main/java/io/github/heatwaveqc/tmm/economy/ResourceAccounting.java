@@ -1,7 +1,12 @@
 package io.github.heatwaveqc.tmm.economy;
 
 import java.math.BigInteger;
-import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import io.github.heatwaveqc.tmm.economy.valuation.ResourceRateProvider;
+import io.github.heatwaveqc.tmm.economy.valuation.ValuationAmount;
+import io.github.heatwaveqc.tmm.economy.valuation.ValuationProfiles;
 
 /** Shared exact valuation; fractional resource costs are represented by
  * scaling the entire recipe, never by rounding each individual resource. */
@@ -16,23 +21,33 @@ public final class ResourceAccounting {
         Rate(int numerator, int denominator) {
             this.numerator = numerator; this.denominator = denominator;
         }
-        /** Decimal costs are present in native Spiritus recipe objects. Decode
-         * their canonical decimal representation, not the binary float fraction. */
-        public Cost ofDecimal(double units) {
-            if (!Double.isFinite(units) || units < 0)
-                throw new IllegalArgumentException("Invalid resource debit");
-            BigDecimal decimal = BigDecimal.valueOf(units).stripTrailingZeros();
-            int scale = decimal.scale();
-            BigInteger n = decimal.unscaledValue().multiply(BigInteger.valueOf(numerator));
-            BigInteger d = BigInteger.valueOf(denominator);
-            if (scale > 0) d = d.multiply(BigInteger.TEN.pow(scale));
-            else if (scale < 0) n = n.multiply(BigInteger.TEN.pow(-scale));
-            return new Cost(n, d);
+        String resourceId() { return "tmm:" + name().toLowerCase(Locale.ROOT); }
+        /** Preserve native canonical decimal semantics. */
+        public Cost ofDecimal(double units) { return LegacyResourceProfile.quote(this, ValuationAmount.decimal(units)); }
+        public Cost of(long units) { return LegacyResourceProfile.quote(this, ValuationAmount.of(units)); }
+    }
+    /**
+     * Explicit compatibility profile for current TMM recipe mappers. Rates are
+     * unchanged; their future migration into pack data is a separate slice.
+     * No global selection of a market profile can affect native EMC conversion.
+     */
+    private static final class LegacyResourceProfile {
+        private static final String ID = "tmm:legacy_resource_emc";
+        private static final ValuationProfiles<ResourceRateProvider.Debit> PROFILES = create();
+        private static ValuationProfiles<ResourceRateProvider.Debit> create() {
+            var profiles = new ValuationProfiles<ResourceRateProvider.Debit>();
+            profiles.register(ResourceRateProvider.ID, new ResourceRateProvider());
+            var rates = new HashMap<String,String>();
+            for (Rate rate : Rate.values())
+                rates.put(rate.resourceId(), rate.numerator + "/" + rate.denominator);
+            profiles.reload(Map.of(ID, new ValuationProfiles.Definition(ResourceRateProvider.ID, "projecte:emc", rates)));
+            return profiles;
         }
-        public Cost of(long units) {
-            if (units < 0) throw new IllegalArgumentException("Negative resource debit");
-            return new Cost(BigInteger.valueOf(units).multiply(BigInteger.valueOf(numerator)),
-                    BigInteger.valueOf(denominator));
+        static Cost quote(Rate rate, ValuationAmount quantity) {
+            var value = PROFILES.quote(ID, new ResourceRateProvider.Debit(rate.resourceId(), quantity)).value();
+            if (value.status() != ValuationProfiles.Status.VALUED)
+                throw new IllegalStateException("Missing legacy resource valuation: " + rate);
+            return new Cost(value.amount().numerator(), value.amount().denominator());
         }
     }
     public record Cost(BigInteger numerator, BigInteger denominator) {

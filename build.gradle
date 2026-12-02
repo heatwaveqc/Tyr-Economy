@@ -23,9 +23,31 @@ def verifyTyrLibrary = tasks.register('verifyTyrLibrary') {
         logger.lifecycle("Verified Tyr Library ${libraryPin.version} from ${libraryPin.source} SHA-256 ${actual}")
     }
 }
+// Temporary, non-distributable source-reference mode for the new Library APIs.
+def developmentLibrary = providers.gradleProperty('tyrLibraryDevelopmentJar')
+def developmentDigest = providers.gradleProperty('tyrLibraryDevelopmentSha256')
+def developmentSource = 'ac9e7cdfe554512ce0d519a010f599ae7bd98ce0'
+if (developmentLibrary.isPresent() != developmentDigest.isPresent())
+    throw new GradleException('Supply both source-reference JAR and its SHA-256')
+def compileLibrary = developmentLibrary.isPresent() ? file(developmentLibrary.get()) : libraryJar
+def verifyDevelopmentLibrary = tasks.register('verifyDevelopmentLibrary') {
+    dependsOn verifyTyrLibrary
+    doLast {
+        if (!developmentLibrary.isPresent()) throw new GradleException("Valuation profiles require new Library contracts; published v0.1.0 lacks them. Use the exact source reference for development checks only.")
+        if (!compileLibrary.isFile()) throw new GradleException('Missing source-reference JAR')
+        def actual = java.security.MessageDigest.getInstance('SHA-256').digest(compileLibrary.bytes).encodeHex().toString()
+        if (actual != developmentDigest.get()) throw new GradleException('Source-reference JAR digest mismatch')
+        logger.lifecycle("Development-only Library reference ${developmentSource}, SHA-256 ${actual}")
+    }
+}
 dependencies {
-    compileOnly files(libraryJar)
-    testImplementation files(libraryJar)
+    compileOnly files(compileLibrary)
+    testImplementation files(compileLibrary)
+}
+tasks.named('compileJava') { dependsOn verifyDevelopmentLibrary }
+tasks.named('compileTestJava') { dependsOn verifyDevelopmentLibrary }
+tasks.named('jar') {
+    doFirst { throw new GradleException('Non-distributable source-reference candidate; adopt a separately published Library version before creating an Economy mod JAR.') }
 }
 tasks.named('compileJava') { dependsOn verifyTyrLibrary }
 tasks.named('compileTestJava') { dependsOn verifyTyrLibrary }
