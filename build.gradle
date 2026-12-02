@@ -11,6 +11,26 @@ neoForge {
     mods { "${mod_id}" { sourceSet(sourceSets.main) } }
 }
 repositories { mavenCentral() }
+// Published, independently versioned Library. No bundled copy or moving main.
+def libraryPin = new groovy.json.JsonSlurper().parse(file('dependencies/tyr-library.json'))
+def libraryJar = file(providers.gradleProperty('tyrLibraryJar').getOrElse(".gradle/tyr-deps/${libraryPin.filename}"))
+def verifyTyrLibrary = tasks.register('verifyTyrLibrary') {
+    doLast {
+        if (!libraryJar.isFile()) throw new GradleException("Missing reviewed Tyr Library JAR: ${libraryJar}. Run tools/fetch_tyr_library.py first.")
+        def actual = java.security.MessageDigest.getInstance('SHA-256').digest(libraryJar.bytes).encodeHex().toString()
+        if (actual != libraryPin.sha256 || libraryJar.length() != libraryPin.size)
+            throw new GradleException('Tyr Library artifact does not match the reviewed release digest')
+        logger.lifecycle("Verified Tyr Library ${libraryPin.version} from ${libraryPin.source} SHA-256 ${actual}")
+    }
+}
+dependencies {
+    compileOnly files(libraryJar)
+    testImplementation files(libraryJar)
+}
+tasks.named('compileJava') { dependsOn verifyTyrLibrary }
+tasks.named('compileTestJava') { dependsOn verifyTyrLibrary }
+tasks.named('test') { dependsOn verifyTyrLibrary }
+tasks.named('jar') { dependsOn verifyTyrLibrary }
 // Use the hash-verified installed mod directory supplied by the integration
 // writer, never download a moving version or redistribute upstream jars.
 def modsDir = providers.gradleProperty('tmmCompileModsDir')
@@ -34,7 +54,8 @@ tasks.named('test', Test) { useJUnitPlatform() }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 tasks.named('processResources') {
     inputs.property 'mod_version', mod_version
-    filesMatching('META-INF/neoforge.mods.toml') { expand(mod_version: mod_version) }
+    inputs.property 'tyr_library_version', libraryPin.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand(mod_version: mod_version, tyr_library_version: libraryPin.version) }
 }
 
 tasks.named('jar', Jar) {
