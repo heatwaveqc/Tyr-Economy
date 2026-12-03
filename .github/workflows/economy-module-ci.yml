@@ -3,6 +3,8 @@ name: Economy Module CI (exact pins, no game boot)
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -43,29 +45,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Checkout exact Library contract source (development only)
-        uses: actions/checkout@v4
-        with:
-          repository: heatwaveqc/Tyr-Library
-          ref: 94523bb9f181041bb30524a49e989ab29fda7b30
-          path: library-reference
-          persist-credentials: false
-      - name: Set up Library Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.14.3'
-          cache-read-only: true
-      - name: Build isolated Library reference; do not publish
-        working-directory: library-reference
-        run: |
-          set -eu
-          test "$(git rev-parse HEAD)" = 94523bb9f181041bb30524a49e989ab29fda7b30
-          gradle --no-daemon clean check jar
-          ref="$PWD/build/libs/tyr_library-0.1.0.jar"
-          test -f "$ref"
-          echo "TYR_DEV_LIBRARY_JAR=$ref" >> "$GITHUB_ENV"
-          echo "TYR_DEV_LIBRARY_SHA256=$(sha256sum "$ref" | cut -d ' ' -f1)" >> "$GITHUB_ENV"
-          sha256sum "$ref"
       - name: Set up Economy Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -110,19 +89,51 @@ jobs:
           python3 compat/economy/tools/audit_multidose_flask_consumers.py "$RUNNER_TEMP/economy-compile-mods/irons_spellbooks-1.21.1-3.16.3.jar" "$RUNNER_TEMP/economy-compile-mods/occultism-1.21.1-neoforge-1.227.0.jar" "$RUNNER_TEMP/economy-compile-mods/neovitae-1.21.1-1.1.54.jar"
       - name: Audit frozen valuation conversion hook ABI (Type A only)
         run: python3 economy/tools/audit_valuation_hook_abi.py "$RUNNER_TEMP/economy-compile-mods"
-      - name: Compile Economy against exact source reference and run JUnit (no Economy JAR)
+      - name: Compile and test Economy against published Library; build local JAR
         working-directory: economy
-        run: gradle --no-daemon "-PtmmCompileModsDir=$RUNNER_TEMP/economy-compile-mods" "-PtyrLibraryDevelopmentJar=$TYR_DEV_LIBRARY_JAR" "-PtyrLibraryDevelopmentSha256=$TYR_DEV_LIBRARY_SHA256" clean check
-      - name: Verify actual nonempty JUnit results and no distributable Economy artifact
-        working-directory: economy
+        run: gradle --no-daemon "-PtmmCompileModsDir=$RUNNER_TEMP/economy-compile-mods" clean check jar
+      - name: Verify exact JUnit, archive identity, notices and pinned Jade closure
         run: |
           set -eu
+          python3 economy/tools/verify_client_dependency_closure.py --module-jar economy/build/libs/tmm_economy-0.1.0-dev.jar --provider-jar "$RUNNER_TEMP/economy-compile-mods/Jade-1.21.1-NeoForge-15.10.6.jar" --pin donor/mods/jade.pw.toml
           python3 - <<'PY'
-          import pathlib, xml.etree.ElementTree as ET
-          files = list(pathlib.Path("build/test-results/test").glob("TEST-*.xml"))
+          import hashlib, json, pathlib, subprocess, tomllib, zipfile, xml.etree.ElementTree as ET
+          root = pathlib.Path("economy")
+          files = sorted((root/"build/test-results/test").glob("TEST-*.xml"))
           totals = {k: sum(int(ET.parse(p).getroot().get(k, "0")) for p in files) for k in ("tests", "failures", "errors", "skipped")}
-          assert totals["tests"] > totals["skipped"] and not totals["failures"] and not totals["errors"], totals
+          assert totals["tests"] >= 98 and not any(totals[k] for k in ("failures", "errors", "skipped")), totals
           assert any("ValuationProfilesTest" in p.name for p in files)
-          assert not list(pathlib.Path("build/libs").glob("*.jar"))
-          print("PASS development-only Economy JUnit", totals, "no Economy JAR")
+          jars = list((root/"build/libs").glob("*.jar"))
+          assert len(jars) == 1, jars
+          jar = jars[0]
+          props = dict(line.split("=",1) for line in (root/"gradle.properties").read_text().splitlines() if "=" in line and not line.startswith("#"))
+          assert jar.name == props["mod_id"]+"-"+props["mod_version"]+".jar"
+          pin = json.loads((root/"dependencies/tyr-library.json").read_text())
+          assert pin["version"] == "0.2.0"
+          with zipfile.ZipFile(jar) as z:
+              meta = tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode("utf-8"))
+              assert [(row["modId"],row["version"]) for row in meta["mods"]] == [(props["mod_id"],props["mod_version"])]
+              assert meta["license"] == "MIT" and z.testzip() is None
+              required = [d for d in meta["dependencies"][props["mod_id"]] if d["modId"] == "tyr_library"]
+              assert len(required) == 1 and required[0]["type"] == "required" and required[0]["versionRange"] == "[" + pin["version"] + "]" and required[0]["side"] == "BOTH"
+              assert not any(n.startswith("io/github/heatwaveqc/tyr/library/") or n.lower().endswith(".jar") for n in z.namelist())
+              for name in ("LICENSE","THIRD_PARTY_NOTICES.md","ASSET-CREDITS.md","BOTANIA-ASSET-LICENSE.md"):
+                  assert z.read(name) == (root/name).read_bytes()
+                  assert z.read("META-INF/"+name) == (root/name).read_bytes()
+          def git(*args):
+              return subprocess.check_output(["git","-C",str(root),*args],text=True).strip()
+          receipt = dict(commit=git("rev-parse","HEAD"),tree=git("rev-parse","HEAD^{tree}"),parents=git("show","-s","--format=%P","HEAD").split(),library=pin,junit=totals,jar=dict(name=jar.name,size=jar.stat().st_size,sha256=hashlib.sha256(jar.read_bytes()).hexdigest()),scope="local module JAR only; no game boot, distribution or release")
+          out=root/"ci-evidence"
+          out.mkdir(exist_ok=True)
+          (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          print("PASS exact published Library, Economy JUnit, local JAR, notices and archive identity",json.dumps(receipt))
           PY
+      - name: Retain verification evidence only
+        uses: actions/upload-artifact@v4
+        with:
+          name: economy-module-ci-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            economy/ci-evidence/receipt.json
+            economy/build/test-results/test/TEST-*.xml
+          if-no-files-found: error
+          retention-days: 30

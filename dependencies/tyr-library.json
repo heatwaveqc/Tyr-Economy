@@ -1,10 +1,10 @@
 {
   "repository": "heatwaveqc/Tyr-Library",
-  "tag": "v0.1.0",
-  "version": "0.1.0",
-  "source": "1ff8f61a7d7c74fa12eb65a97c86f10a5e8e160a",
-  "filename": "tyr_library-0.1.0.jar",
-  "url": "https://github.com/heatwaveqc/Tyr-Library/releases/download/v0.1.0/tyr_library-0.1.0.jar",
-  "sha256": "72695af7f62176af81ca76ca7b4aca8671129c209928688fd0ace104c58e3c78",
-  "size": 26188
+  "tag": "v0.2.0",
+  "version": "0.2.0",
+  "source": "6dbd2a7bca4f67ca70c67070c1e9e5116b769674",
+  "filename": "tyr_library-0.2.0.jar",
+  "url": "https://github.com/heatwaveqc/Tyr-Library/releases/download/v0.2.0/tyr_library-0.2.0.jar",
+  "sha256": "f2f7d8d5a9d7a6a175090c70e74826ceec0f55e9197a5ee0178aecac5eed03b1",
+  "size": 100033
 }
