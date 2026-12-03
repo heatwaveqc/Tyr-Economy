@@ -8,12 +8,12 @@ import sys
 import tomllib
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
 IS = "org.zeith.improvableskills."
 OCC = "com.klikli_dev.occultism."
 
 def jar(directory, slug):
-    pin = tomllib.loads((ROOT / "mods" / (slug + ".pw.toml")).read_text())
+    pin = tomllib.loads((ROOT / "dependencies/economy-source/mods" / (slug + ".pw.toml")).read_text())
     path = directory / pin["filename"]
     with path.open("rb") as f:
         digest = hashlib.file_digest(f, pin["download"]["hash-format"]).hexdigest()

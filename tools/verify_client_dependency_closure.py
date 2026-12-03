@@ -17,7 +17,7 @@ import re
 import tomllib
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
 PROVIDER = "jade"
 CONSUMER = "tmm_economy"
 MIXIN_TARGET = "snownee/jade/api/view/EnergyView.class"
@@ -141,7 +141,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module-jar", type=Path, required=True)
     parser.add_argument("--provider-jar", type=Path, required=True)
-    parser.add_argument("--pin", type=Path, default=ROOT / "mods/jade.pw.toml")
+    parser.add_argument("--pin", type=Path, default=ROOT / "dependencies/economy-source/mods/jade.pw.toml")
     args = parser.parse_args()
     result = verify(args.module_jar, args.provider_jar, args.pin)
     if result != "matched":

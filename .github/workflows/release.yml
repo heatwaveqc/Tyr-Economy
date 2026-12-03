@@ -1,0 +1,58 @@
+name: Module release
+run-name: Tyr release ${{ github.event_name == 'release' && 'verify' || inputs.mode || 'rehearse' }} ${{ inputs.source_sha || '' }} ${{ inputs.bridge_request || '' }}
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Stage current approved main (default), rehearse, or verify published version
+        type: choice
+        options: [stage, rehearse, verify]
+        default: stage
+      version:
+        description: Optional exact committed SemVer (blank = automatic)
+        type: string
+        default: ''
+      source_sha:
+        description: Optional exact current main SHA (blank = automatic)
+        type: string
+        default: ''
+      ci_run_id:
+        description: Optional exact main CI run ID (blank = automatic)
+        type: string
+        default: ''
+      bridge_request:
+        description: Validated owner-comment receipt ID (blank for manual dispatch)
+        type: string
+        default: ''
+      tag:
+        description: Published v-prefixed version tag (manual verify)
+        type: string
+        default: ''
+  release:
+    types: [published]
+permissions:
+  contents: read
+  actions: read
+  issues: read
+jobs:
+  release:
+    permissions:
+      contents: write
+      actions: read
+      issues: read
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-release.yml@1e1e3985e6ae33bf95cacb5b7404302c7cbce9f8
+    with:
+      mode: ${{ github.event_name == 'release' && 'verify' || inputs.mode || 'rehearse' }}
+      gradle_version: '9.2.1'
+      mod_id: tmm_economy
+      ci_pin: a7d47e9fabad6511c7e1958d24a6c1c1f7a18d22
+      bridge_request: ${{ inputs.bridge_request || '' }}
+      console_issue: ''
+      version: ${{ inputs.version || '' }}
+      source_sha: ${{ inputs.source_sha || '' }}
+      ci_run_id: ${{ inputs.ci_run_id || '' }}
+      tag: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag || '' }}
+      release_id: ${{ github.event_name == 'release' && format('{0}', github.event.release.id) || '' }}

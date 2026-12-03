@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Economy's full product-owned CI/release validation; no game or pack checkout."""
+import hashlib
+import json
+import pathlib
+import subprocess
+import sys
+import tomllib
+import zipfile
+import xml.etree.ElementTree as ET
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+if not __debug__:
+    raise RuntimeError("Archive validation requires Python assertions enabled")
+
+
+def run(*args):
+    subprocess.run([sys.executable, *map(str, args)], cwd=ROOT, check=True)
+
+
+def static(mods):
+    # All former custom CI checks, including the complete Python discovery
+    # suite (formerly partially repeated in a separate step).
+    run("tools/verify_converter_contract.py")
+    run("-m", "unittest", "discover", "-s", "tools", "-p", "test_*.py", "-v")
+    run("tools/audit_goety_remainder_abi.py", str(mods))
+    run("tools/audit_portable_anvil_abi.py", str(mods))
+    run("tools/audit_portable_storage.py")
+    run("tools/audit_portable_storage_abi.py", str(mods))
+    run("tools/audit_native_emc_link_offline.py", str(mods) + "/projectexpansion-1.21.1-1.0.6.jar")
+    run("tools/audit_repair_talisman_charm.py", str(mods) + "/ProjectE-1.21.1-PE1.1.0.jar", str(mods) + "/Apotheosis-1.21.1-8.9.0.jar")
+    run("tools/audit_potion_charm_recipe.py", str(mods) + "/Apotheosis-1.21.1-8.9.0.jar")
+    run("tools/audit_multidose_flask_consumers.py", str(mods) + "/irons_spellbooks-1.21.1-3.16.3.jar", str(mods) + "/occultism-1.21.1-neoforge-1.227.0.jar", str(mods) + "/neovitae-1.21.1-1.1.54.jar")
+    run("tools/audit_valuation_hook_abi.py", str(mods))
+    print("PASS Economy source, Python regressions and native provider ABI checks")
+
+
+def evidence(mods, build):
+    root = ROOT
+    files = sorted((build/"test-results/test").glob("TEST-*.xml"))
+    totals = {k: sum(int(ET.parse(p).getroot().get(k, "0")) for p in files) for k in ("tests", "failures", "errors", "skipped")}
+    assert totals["tests"] >= 99 and not any(totals[k] for k in ("failures", "errors", "skipped")), totals
+    assert any("ValuationProfilesTest" in p.name for p in files)
+    jars = list((build/"libs").glob("*.jar"))
+    assert len(jars) == 1, jars
+    jar = jars[0]
+    props = dict(line.split("=",1) for line in (root/"gradle.properties").read_text().splitlines() if "=" in line and not line.startswith("#"))
+    assert jar.name == props["mod_id"]+"-"+props["mod_version"]+".jar"
+    pin = json.loads((root/"dependencies/tyr-library.json").read_text())
+    assert pin["version"] == "0.2.0"
+    with zipfile.ZipFile(jar) as z:
+        meta = tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode("utf-8"))
+        assert [(row["modId"],row["version"]) for row in meta["mods"]] == [(props["mod_id"],props["mod_version"])]
+        assert meta["license"] == "MIT" and z.testzip() is None
+        required = [d for d in meta["dependencies"][props["mod_id"]] if d["modId"] == "tyr_library"]
+        assert len(required) == 1 and required[0]["type"] == "required" and required[0]["versionRange"] == "[" + pin["version"] + "]" and required[0]["side"] == "BOTH"
+        assert not any(n.startswith("io/github/heatwaveqc/tyr/library/") or n.lower().endswith(".jar") for n in z.namelist())
+        for name in ("LICENSE","THIRD_PARTY_NOTICES.md","ASSET-CREDITS.md","BOTANIA-ASSET-LICENSE.md"):
+            assert z.read(name) == (root/name).read_bytes()
+            assert z.read("META-INF/"+name) == (root/name).read_bytes()
+    run("tools/verify_client_dependency_closure.py", "--module-jar", jar,
+        "--provider-jar", mods / "Jade-1.21.1-NeoForge-15.10.6.jar",
+        "--pin", ROOT / "dependencies/economy-source/mods/jade.pw.toml")
+    print("PASS exact published Library, Economy JUnit, local JAR, notices and archive identity",
+          json.dumps(dict(library=pin, junit=totals, jar=dict(name=jar.name,
+              size=jar.stat().st_size, sha256=hashlib.sha256(jar.read_bytes()).hexdigest()))))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "static":
+        static(pathlib.Path(sys.argv[2]).resolve(strict=True))
+    elif len(sys.argv) == 4 and sys.argv[1] == "evidence":
+        evidence(pathlib.Path(sys.argv[2]).resolve(strict=True),
+                 pathlib.Path(sys.argv[3]).resolve(strict=True))
+    else:
+        raise SystemExit("usage: verify_module_checks.py static <provider-dir> | evidence <provider-dir> <build-dir>")

@@ -20,6 +20,12 @@ class CompileClasspathTests(unittest.TestCase):
         (root / 'index.toml').write_bytes(index)
         (root / 'pack.toml').write_text(f'[index]\nhash-format = "sha256"\nhash = "{hashlib.sha256(index).hexdigest()}"\n')
 
+    def test_committed_lock_has_exact_reviewed_scope(self):
+        pins = resolver.read_lock(resolver.LOCAL_LOCK)
+        self.assertEqual(66, len(pins))
+        self.assertEqual(66, len({p["filename"] for p in pins}))
+        self.assertIn("Jade-1.21.1-NeoForge-15.10.6.jar", {p["filename"] for p in pins})
+
     def test_explicit_root_and_order(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / 'external-pack'

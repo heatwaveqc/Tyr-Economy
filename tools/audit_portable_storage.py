@@ -2,21 +2,21 @@
 """Offline structural audit of TMM's native-first portable-storage safety slice.
 
 This is coverage/metadata validation only, NOT an exact-JAR or gameplay pass.
-Run: python compat/economy/tools/audit_portable_storage.py
+Run: python3 tools/audit_portable_storage.py
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-MODULE = ROOT / "compat/economy/src/main/resources"
+ROOT = Path(__file__).resolve().parents[1]
+MODULE = ROOT / "src/main/resources"
 TAGS = MODULE / "data/tmm/tags/item"
 RISK = TAGS / "non_nestable_embedded_containers.json"
 REFERENCE = TAGS / "reference_backed_storage.json"
 ARS = MODULE / "data/ars_elemental/tags/item/blacklist_bag_item.json"
 MIXINS = MODULE / "tmm_economy.mixins.json"
-OLD_ARS = ROOT / "kubejs/data/ars_elemental/tags/item/blacklist_bag_item.json"
+OLD_ARS = ROOT / "dependencies/economy-source/kubejs/data/ars_elemental/tags/item/blacklist_bag_item.json"
 
 EXPECTED_RISK = {
     "ars_elemental:curio_bag", "ars_elemental:caster_bag",

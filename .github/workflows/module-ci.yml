@@ -1,0 +1,30 @@
+name: Module CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  module:
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/standalone-module-ci.yml@a7d47e9fabad6511c7e1958d24a6c1c1f7a18d22
+    with:
+      gradle_version: '9.2.1'
+      mod_id: tmm_economy
+      required_dependency_id: tyr_library
+      required_dependency_range: '[0.2.0]'
+  # Preserve the existing enforced check context. Complete product checks now
+  # execute in the shared read-only module job. Fail closed on any other result.
+  compile-and-test:
+    needs: module
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Require successful shared module verification
+        env:
+          MODULE_RESULT: ${{ needs.module.result }}
+        run: test "$MODULE_RESULT" = success

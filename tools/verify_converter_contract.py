@@ -12,8 +12,8 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-ECONOMY = ROOT / "compat/economy"
+ROOT = Path(__file__).resolve().parents[1]
+ECONOMY = ROOT
 RECIPES = ECONOMY / "src/main/resources/data/tmm_economy/recipe"
 CONVERTER_JAVA = ECONOMY / "src/main/java/io/github/heatwaveqc/tmm/economy/converter"
 

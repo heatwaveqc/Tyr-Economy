@@ -14,8 +14,8 @@ import sys
 import tomllib
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-PIN = ROOT / "mods/project-expansion.pw.toml"
+ROOT = Path(__file__).resolve().parents[1]
+PIN = ROOT / "dependencies/economy-source/mods/project-expansion.pw.toml"
 UTIL = "cool.furry.mc.neoforge.projectexpansion.util.Util"
 LINK = "cool.furry.mc.neoforge.projectexpansion.block.entity.BlockEntityEMCLink"
 

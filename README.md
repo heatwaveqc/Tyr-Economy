@@ -14,6 +14,10 @@ Tyr Utilities owns its 19 transferred compatibility mixins and Goety capability.
 
 Owner approval 2026-11-18: leave Impetus on native recipe/durability/repair behavior; blacklist filled Malum Spirit Jars, and implement finite Apotheosis gem EMC by type and purity. Do not change Malum mechanics. This independent module slice is a draft; #320 owns broader rates and exclusions. No active pack pin, index change, full build, assembly, server or client boot.
 
+## Standalone build and validation
+
+Run `gradle --no-daemon --rerun-tasks check jar` with Java 21 and Gradle 9.2.1; prerequisites and exact provider provenance are in [the product-owned lock](dependencies/economy-source/PROVENANCE.md). No TMM checkout or external compile classpath is required or accepted. Historical donor build commands below are provenance only, not current instructions.
+
 ## Sources and pricing
 ProjectE mc1.21.1 public IEMCMapper / IMappingCollector / IDataComponentProcessor APIs and DataComponentManager; exact installed PE1.1.0 file 6611984. Apotheosis source 84e27e7031c7e2ab2f2e8328daf491c88203fcbc (pinned 8.9.0, Placebo 9.9.4). Malum 1.21.1 source SpiritJarContentsComponent / MalumDataComponents; installed 1.8.2. No copied upstream implementation. Verify exact pinned binary signatures before promotion.
 

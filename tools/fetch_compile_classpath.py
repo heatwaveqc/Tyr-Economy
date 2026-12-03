@@ -8,7 +8,6 @@ import hashlib
 from pathlib import Path
 import subprocess
 import sys
-import tempfile
 import tomllib
 from urllib.parse import quote, urlparse
 import zipfile
@@ -25,8 +24,8 @@ codechicken-lib-1-8 cloth-config puzzles-lib smartbrainlib bookshelf improvable-
 ftb-quests-forge ftb-library-forge ftb-teams-forge prefab
 """.split()
 HOSTS = {"cdn.modrinth.com", "edge.forgecdn.net", "mediafilez.forgecdn.net"}
-DONOR_URL = "https://github.com/heatwaveqc/Too-Much-Magic-Modpack.git"
-DONOR_SHA = "7d2544a5d61ce0817010724b1926d1416ba81c11"
+ROOT = Path(__file__).resolve().parents[1]
+LOCAL_LOCK = ROOT / "dependencies/economy-source"
 
 def read_lock(root):
     pack = tomllib.loads((root / "pack.toml").read_text(encoding="utf-8"))
@@ -89,29 +88,10 @@ def fetch(pin, dest):
         return
     raise ValueError(f"Cannot obtain reviewed compile pin: {name}")
 
-def read_pinned_donor():
-    """Read only reviewed Packwiz lock inputs from the immutable donor commit."""
-    with tempfile.TemporaryDirectory(prefix="economy-compile-lock-") as work:
-        root = Path(work)
-        subprocess.run(["git", "init", "--quiet", str(root)], check=True)
-        git = ["git", "-C", str(root)]
-        subprocess.run([*git, "-c", "credential.helper=", "fetch", "--quiet", "--depth=1",
-                        "--no-tags", DONOR_URL, DONOR_SHA], check=True)
-        actual = subprocess.check_output([*git, "rev-parse", "FETCH_HEAD"], text=True).strip()
-        if actual != DONOR_SHA:
-            raise ValueError("Unexpected pinned donor commit")
-        for name in ["pack.toml", "index.toml", *(f"mods/{slug}.pw.toml" for slug in SLUGS)]:
-            path = root / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(subprocess.check_output([*git, "show", f"{DONOR_SHA}:{name}"]))
-        return read_lock(root)
-
-
 def main():
     if len(sys.argv) != 3:
-        raise SystemExit("usage: fetch_compile_classpath.py <reviewed Packwiz checkout root|--pinned-donor> <fresh temporary directory>")
-    pins = (read_pinned_donor() if sys.argv[1] == "--pinned-donor"
-            else read_lock(Path(sys.argv[1]).resolve(strict=True)))
+        raise SystemExit("usage: fetch_compile_classpath.py <--local-lock|reviewed fixture root> <fresh temporary directory>")
+    pins = read_lock(LOCAL_LOCK if sys.argv[1] == "--local-lock" else Path(sys.argv[1]).resolve(strict=True))
     dest = Path(sys.argv[2]).resolve()
     dest.mkdir(parents=True, exist_ok=False)
     with ThreadPoolExecutor(max_workers=4) as pool:
