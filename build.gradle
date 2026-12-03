@@ -11,10 +11,20 @@ neoForge {
     mods { "${mod_id}" { sourceSet(sourceSets.main) } }
 }
 repositories { mavenCentral() }
+def python = providers.gradleProperty('pythonCommand').orElse(org.gradle.internal.os.OperatingSystem.current().isWindows() ? 'python' : 'python3')
 // Published, independently versioned Library. No bundled copy or moving main.
 def libraryPin = new groovy.json.JsonSlurper().parse(file('dependencies/tyr-library.json'))
 def libraryJar = file(providers.gradleProperty('tyrLibraryJar').getOrElse(".gradle/tyr-deps/${libraryPin.filename}"))
+def prepareTyrLibrary = tasks.register('prepareTyrLibrary', Exec) {
+    onlyIf { !providers.gradleProperty('tyrLibraryJar').isPresent() }
+    inputs.file('dependencies/tyr-library.json')
+    inputs.file('tools/fetch_tyr_library.py')
+    outputs.file(libraryJar)
+    outputs.upToDateWhen { false }
+    commandLine python.get(), 'tools/fetch_tyr_library.py', libraryJar.absolutePath
+}
 def verifyTyrLibrary = tasks.register('verifyTyrLibrary') {
+    dependsOn prepareTyrLibrary
     doLast {
         if (!libraryJar.isFile()) throw new GradleException("Missing reviewed Tyr Library JAR: ${libraryJar}. Run tools/fetch_tyr_library.py first.")
         def actual = java.security.MessageDigest.getInstance('SHA-256').digest(libraryJar.bytes).encodeHex().toString()
@@ -32,18 +42,28 @@ tasks.named('compileJava') { dependsOn verifyTyrLibrary }
 tasks.named('compileTestJava') { dependsOn verifyTyrLibrary }
 tasks.named('test') { dependsOn verifyTyrLibrary }
 tasks.named('jar') { dependsOn verifyTyrLibrary }
-// Use the hash-verified installed mod directory supplied by the integration
-// writer, never download a moving version or redistribute upstream jars.
-def modsDir = providers.gradleProperty('tmmCompileModsDir')
-def exactJars = ['qshop-neoforge-1.21.1-1.8.5.jar', 'ProjectE-1.21.1-PE1.1.0.jar', 'Apotheosis-1.21.1-8.9.0.jar', 'Placebo-1.21.1-9.9.4.jar', 'Botania-Revived-1.21.1-2.0.2-NeoForge.jar', 'evilcraft-1.21.1-neoforge-1.2.102.jar', 'ars_nouveau-1.21.1-5.13.5.jar', 'Draconic-Evolution-1.21.1-3.1.4.633.jar', 'BrandonsCore-1.21.1-3.2.1.309.jar', 'neovitae-1.21.1-1.1.54.jar', 'malum-1.21.1-1.8.2.jar', 'lodestone-1.21.1-1.8.2.jar', 'theurgy-1.21.1-neoforge-1.79.0.jar', 'forbidden_arcanus-2.6.1.jar', 'valhelsia_core-neoforge-1.21.1-1.1.4.jar', 'embers-reignited-1.21.1-1.5.9.jar', 'goety-3.2.3.jar', 'primalmagick-neoforge-1.21.1-6.0.7.jar', 'AstralSorcery-2.0.3.59.jar', 'Pastel-1.1.5.5.jar', 'irons_spellbooks-1.21.1-3.16.3.jar', 'irons_lib-1.21.1-2.3.0.jar', 'projectexpansion-1.21.1-1.0.6.jar', 'projecte-energy-0.1.4.jar', 'ApothicEnchanting-1.21.1-1.6.4.jar', 'ImprovableSkills-1.21-21.0.2.jar', 'HammerLib-1.21-21.0.17.jar', 'occultism-1.21.1-neoforge-1.227.0.jar', 'RootsClassic-1.21.1-1.5.10.jar', 'feywild-1.21.1-5.6.4.jar', 'Totemic-neoforge-1.21.1-0.12.18.jar', 'enchanted-neoforge-1.21.1-4.2.7.jar', 'hexerei-0.5.0.3.jar', 'eidolon_repraised-1.21.1-0.5.0.8.jar', 'witchery-0.5.39+mc1.21.1.jar', 'modonomicon-1.21.1-neoforge-1.123.0.jar', 'ftb-quests-neoforge-2101.1.38.jar', 'ftb-library-neoforge-2101.1.39.jar', 'ftb-teams-neoforge-2101.1.12.jar']
-if (modsDir.isPresent()) {
-    exactJars.each { name ->
-        if (!file("${modsDir.get()}/${name}").isFile()) throw new GradleException("Missing pinned compile dependency: ${name}")
-    }
-    dependencies { compileOnly fileTree(dir: modsDir.get(), include: ['*.jar']) }
+// Default to product-owned preparation of the exact reviewed compile classpath.
+// An explicitly supplied hash-verified directory remains a local audit override.
+def externalModsDir = providers.gradleProperty('tmmCompileModsDir')
+def preparedModsDir = layout.buildDirectory.dir('verified-compile-providers')
+def modsDir = externalModsDir.getOrElse(preparedModsDir.get().asFile.absolutePath)
+def prepareCompileProviders = tasks.register('prepareCompileProviders', Exec) {
+    onlyIf { !externalModsDir.isPresent() }
+    inputs.file('tools/fetch_compile_classpath.py')
+    outputs.dir(preparedModsDir)
+    outputs.upToDateWhen { false }
+    doFirst { project.delete(preparedModsDir.get().asFile) }
+    commandLine python.get(), 'tools/fetch_compile_classpath.py', '--pinned-donor', preparedModsDir.get().asFile.absolutePath
 }
+def exactJars = ['qshop-neoforge-1.21.1-1.8.5.jar', 'ProjectE-1.21.1-PE1.1.0.jar', 'Apotheosis-1.21.1-8.9.0.jar', 'Placebo-1.21.1-9.9.4.jar', 'Botania-Revived-1.21.1-2.0.2-NeoForge.jar', 'evilcraft-1.21.1-neoforge-1.2.102.jar', 'ars_nouveau-1.21.1-5.13.5.jar', 'Draconic-Evolution-1.21.1-3.1.4.633.jar', 'BrandonsCore-1.21.1-3.2.1.309.jar', 'neovitae-1.21.1-1.1.54.jar', 'malum-1.21.1-1.8.2.jar', 'lodestone-1.21.1-1.8.2.jar', 'theurgy-1.21.1-neoforge-1.79.0.jar', 'forbidden_arcanus-2.6.1.jar', 'valhelsia_core-neoforge-1.21.1-1.1.4.jar', 'embers-reignited-1.21.1-1.5.9.jar', 'goety-3.2.3.jar', 'primalmagick-neoforge-1.21.1-6.0.7.jar', 'AstralSorcery-2.0.3.59.jar', 'Pastel-1.1.5.5.jar', 'irons_spellbooks-1.21.1-3.16.3.jar', 'irons_lib-1.21.1-2.3.0.jar', 'projectexpansion-1.21.1-1.0.6.jar', 'projecte-energy-0.1.4.jar', 'ApothicEnchanting-1.21.1-1.6.4.jar', 'ImprovableSkills-1.21-21.0.2.jar', 'HammerLib-1.21-21.0.17.jar', 'occultism-1.21.1-neoforge-1.227.0.jar', 'RootsClassic-1.21.1-1.5.10.jar', 'feywild-1.21.1-5.6.4.jar', 'Totemic-neoforge-1.21.1-0.12.18.jar', 'enchanted-neoforge-1.21.1-4.2.7.jar', 'hexerei-0.5.0.3.jar', 'eidolon_repraised-1.21.1-0.5.0.8.jar', 'witchery-0.5.39+mc1.21.1.jar', 'modonomicon-1.21.1-neoforge-1.123.0.jar', 'ftb-quests-neoforge-2101.1.38.jar', 'ftb-library-neoforge-2101.1.39.jar', 'ftb-teams-neoforge-2101.1.12.jar']
+dependencies { compileOnly fileTree(dir: modsDir, include: ['*.jar']) }
 tasks.named('compileJava') {
-    doFirst { if (!modsDir.isPresent()) throw new GradleException('Supply -PtmmCompileModsDir=<hash-verified installed mods directory>') }
+    dependsOn prepareCompileProviders
+    doFirst {
+        exactJars.each { name ->
+            if (!file("${modsDir}/${name}").isFile()) throw new GradleException("Missing pinned compile dependency: ${name}")
+        }
+    }
 }
 dependencies {
     // Minecraft provides Gson at runtime; declare it explicitly for isolated JUnit.
