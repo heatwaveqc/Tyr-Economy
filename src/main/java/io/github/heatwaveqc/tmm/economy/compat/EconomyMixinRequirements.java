@@ -7,13 +7,14 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 /** Early metadata-only activation. The mixin JSON still owns physical side.
- * Legacy transfer hooks keep their existing behavior until destination acceptance.
+ * Utilities-owned hooks are retained as inactive donor references only.
+ * The published Utilities module is their sole activation owner.
  * New/unknown names are never implicitly enabled.
  */
 public final class EconomyMixinRequirements {
     private EconomyMixinRequirements() {}
     private static final Map<String, Predicate<ProviderVersions>> REQUIREMENTS = build();
-    private static final Set<String> LEGACY_TRANSFER = Set.of(
+    private static final Set<String> UTILITIES_TRANSFER = Set.of(
         "RepairTalismanCharmMixin",
         "ApotheosisPotionCharmRecipeMixin",
         "ApotheosisPotionCharmEligibilityMixin",
@@ -31,7 +32,8 @@ public final class EconomyMixinRequirements {
         "EvilCraftSpiritFurnaceMixin",
         "EvilCraftSpiritReanimatorMixin",
         "ReliquaryCaptureMixin",
-        "ReliquaryFragmentEggMixin"
+        "ReliquaryFragmentEggMixin",
+        "QShopRegistryCodecMixin"
     );
     private static Map<String, Predicate<ProviderVersions>> build() {
         var rules = new LinkedHashMap<String, Predicate<ProviderVersions>>();
@@ -47,8 +49,6 @@ public final class EconomyMixinRequirements {
             "PortableAnvilOpenMixin");
         add(rules, EconomyProviderPolicy::eidolon,
             "EidolonPersonalFilterMixin");
-        add(rules, EconomyProviderPolicy::shopCodec,
-            "QShopRegistryCodecMixin");
         add(rules, EconomyProviderPolicy::shopToolbar,
             "QuestShopToolbarMixin");
         add(rules, EconomyProviderPolicy::jade,
@@ -65,8 +65,9 @@ public final class EconomyMixinRequirements {
     }
     public static boolean enabled(String name, ProviderVersions versions) {
         var requirement = REQUIREMENTS.get(name);
-        return requirement == null ? LEGACY_TRANSFER.contains(name) : requirement.test(versions);
+        // Fail closed for transferred and unknown names, regardless of installed providers.
+        return requirement != null && requirement.test(versions);
     }
     public static Set<String> gatedNames() { return REQUIREMENTS.keySet(); }
-    public static Set<String> legacyTransferNames() { return LEGACY_TRANSFER; }
+    public static Set<String> utilitiesTransferNames() { return UTILITIES_TRANSFER; }
 }

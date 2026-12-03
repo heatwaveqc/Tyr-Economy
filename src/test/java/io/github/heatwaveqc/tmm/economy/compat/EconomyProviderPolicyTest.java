@@ -20,11 +20,11 @@ class EconomyProviderPolicyTest {
             for (String side : new String[]{"mixins", "client"})
                 for (var name : config.getAsJsonArray(side)) assertTrue(names.add(name.getAsString()));
             var classified = new HashSet<>(EconomyMixinRequirements.gatedNames());
-            assertTrue(java.util.Collections.disjoint(classified, EconomyMixinRequirements.legacyTransferNames()));
-            classified.addAll(EconomyMixinRequirements.legacyTransferNames());
+            assertTrue(java.util.Collections.disjoint(classified, EconomyMixinRequirements.utilitiesTransferNames()));
+            classified.addAll(EconomyMixinRequirements.utilitiesTransferNames());
             assertEquals(names, classified);
-            assertEquals(30, EconomyMixinRequirements.gatedNames().size());
-            assertEquals(18, EconomyMixinRequirements.legacyTransferNames().size());
+            assertEquals(29, EconomyMixinRequirements.gatedNames().size());
+            assertEquals(19, EconomyMixinRequirements.utilitiesTransferNames().size());
             var client = new HashSet<String>();
             for (var name : config.getAsJsonArray("client")) client.add(name.getAsString());
             assertEquals(Set.of("JadeOpDisplayMixin","TitaniumOpDisplayMixin","QuestShopToolbarMixin"), client);
@@ -59,7 +59,7 @@ class EconomyProviderPolicyTest {
             assertTrue(EconomyMixinRequirements.enabled(name,v));
         assertTrue(EconomyMixinRequirements.enabled("JadeOpDisplayMixin",v));
         assertTrue(EconomyMixinRequirements.enabled("TitaniumOpDisplayMixin",v));
-        assertTrue(EconomyMixinRequirements.enabled("QShopRegistryCodecMixin",v));
+        assertFalse(EconomyMixinRequirements.enabled("QShopRegistryCodecMixin",v));
         mods.remove("projecte");
         assertFalse(EconomyProviderPolicy.energy(v));
         assertTrue(EconomyProviderPolicy.jade(v));
@@ -74,15 +74,43 @@ class EconomyProviderPolicyTest {
         assertFalse(EconomyProviderPolicy.shopCodec(v));
     }
 
-    @Test void unknownMetadataAndNewHooksFailClosedExceptNamedTransferDebt() {
+    @Test void unknownMetadataAndTransferredHooksFailClosed() {
         var unavailable = ProviderVersions.from(id -> null);
         for (var name : EconomyMixinRequirements.gatedNames())
             assertFalse(EconomyMixinRequirements.enabled(name, unavailable), name);
-        for (var name : EconomyMixinRequirements.legacyTransferNames())
-            assertTrue(EconomyMixinRequirements.enabled(name, unavailable), name);
+        for (var name : EconomyMixinRequirements.utilitiesTransferNames())
+            assertFalse(EconomyMixinRequirements.enabled(name, unavailable), name);
         assertFalse(EconomyMixinRequirements.enabled("NewUnclassifiedMixin",unavailable));
         assertFalse(EconomyProviderPolicy.manaConverter(unavailable));
         assertFalse(EconomyProviderPolicy.sourceConverter(unavailable));
+    }
+
+    @Test void utilitiesOwnTransferredHooksEvenWithAllProvidersInstalled() {
+        var all = ProviderVersions.from(id -> switch (id) {
+            case "qshop" -> "1.8.5";
+            case "projecte" -> "1.1.0";
+            case "neovitae" -> "1.1.54";
+            case "apotheosis" -> "8.9.0";
+            case "evilcraft" -> "1.2.102";
+            case "tmm_safe_spawn" -> "0.1.0-dev";
+            default -> "present";
+        });
+        var expected = Set.of(
+            "RepairTalismanCharmMixin", "ApotheosisPotionCharmRecipeMixin",
+            "ApotheosisPotionCharmEligibilityMixin", "IronsAlchemistFlaskSafetyMixin",
+            "OccultismPartnerFlaskSafetyMixin", "PortableStorageShulkerSlotMixin",
+            "PortableStorageShulkerHopperMixin", "PortableStorageBundleInsertionMixin",
+            "PortableStorageOccultismSatchelMixin", "PortableStorageMalumPouchMixin",
+            "PortableStorageBotaniaBackedInventoryMixin", "PortableStorageMiniHandbagMenuMixin",
+            "EvilCraftVengeanceSpiritMixin", "EvilCraftRandomSpiritMixin",
+            "EvilCraftSpiritFurnaceMixin", "EvilCraftSpiritReanimatorMixin",
+            "ReliquaryCaptureMixin", "ReliquaryFragmentEggMixin", "QShopRegistryCodecMixin");
+        assertEquals(expected, EconomyMixinRequirements.utilitiesTransferNames());
+        for (var name : expected) {
+            assertFalse(EconomyMixinRequirements.enabled(name, all), name);
+            assertFalse(EconomyMixinRequirements.enabled(name, ProviderVersions.from(id -> null)), name);
+        }
+        assertTrue(EconomyMixinRequirements.enabled("StoredResourceGuardMixin", all));
     }
 
     @Test void originalEnchantingRequirementsAndExactCompanionsPreserved() {

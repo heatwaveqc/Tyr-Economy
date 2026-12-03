@@ -22,7 +22,6 @@ public final class EconomyMod {
             io.github.heatwaveqc.tmm.economy.shop.DiamondShopStock.register();
         if (EconomyProviderPolicy.manaConverter(versions)) ManaConverters.register(bus);
         if (EconomyProviderPolicy.sourceConverter(versions)) SourceConverters.register(bus);
-        if (versions.present("goety"))
-            io.github.heatwaveqc.tmm.economy.compat.GoetySoulAbsorberCapability.register(bus);
+        // Goety insertion-only capability is exclusively owned by Tyr Utilities.
     }
 }
