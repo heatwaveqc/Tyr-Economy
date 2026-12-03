@@ -13,7 +13,8 @@ import subprocess
 import tomllib
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
+LOCK = ROOT / "dependencies/economy-source/mods"
 
 
 def require(text: str, needle: str, context: str) -> None:
@@ -22,8 +23,8 @@ def require(text: str, needle: str, context: str) -> None:
 
 
 def exact_jar(path: Path, slug: str) -> None:
-    metafile = ROOT / "mods" / f"{slug}.pw.toml"
-    pin = tomllib.loads(metafile.read_text())
+    metafile = LOCK / f"{slug}.pw.toml"
+    pin = tomllib.loads(metafile.read_text(encoding="utf-8"))
     if path.name != pin["filename"]:
         raise SystemExit(f"FAIL {slug}: wrong JAR filename {path.name}")
     algo = pin["download"]["hash-format"]
