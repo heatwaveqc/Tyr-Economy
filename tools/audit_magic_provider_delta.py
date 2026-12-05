@@ -58,6 +58,14 @@ def metadata(jar):
     with zipfile.ZipFile(jar) as z:
         return tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode("utf-8"))
 
+def normalize_javap_line(line):
+    # Ignore constant-pool indices and alignment, not resolved operands,
+    # branch targets, literal values or member names.
+    instruction, marker, comment = line.partition("//")
+    instruction = re.sub(r"#\d+", "#", instruction).rstrip()
+    return instruction + (" // " + comment.lstrip() if marker else "")
+
+
 def methods(jar, name):
     out = subprocess.run(["javap","-classpath",str(jar),"-p","-c","-s",name],
                          check=True,text=True,capture_output=True,timeout=60).stdout
@@ -73,7 +81,7 @@ def methods(jar, name):
         elif line.startswith("  ") and not line.startswith("    "):
             current = None
         elif current is not None:
-            result[current].append(re.sub(r"#\d+", "#", line))
+            result[current].append(normalize_javap_line(line))
     require(bool(result), "no javap methods found")
     return result
 
@@ -120,6 +128,72 @@ def audit_display_targets(mods, research_dir):
     print("PASS candidate Titanium/FTB target descriptors and bounded call shape; runtime application not tested", flush=True)
 
 
+def audit_recipe_changes(baseline, candidate, changes, namespace):
+    """Report native recipe content, including type transitions and additions.
+    JSON equality is semantic equality of serialized data, not execution."""
+    with zipfile.ZipFile(baseline) as old, zipfile.ZipFile(candidate) as new:
+        for path in changes["changed"] + changes["added"] + changes["removed"]:
+            before = json.loads(old.read(path)) if path in old.namelist() else None
+            after = json.loads(new.read(path)) if path in new.namelist() else None
+            if before != after:
+                print("REVIEW", namespace, "recipe", path,
+                      json.dumps({"old": before, "new": after}, sort_keys=True), flush=True)
+
+
+def audit_execution_classes(baseline, candidate, old, new, label, simple_names):
+    # Classpath inventory is explicit in the log. Do not claim unchanged
+    # execution when an expected native implementation is absent.
+    matched = sorted(n for n in set(old) | set(new)
+                     if n.rsplit("/", 1)[-1].removesuffix(".class") in simple_names)
+    print("REVIEW", label, "native execution class coverage", matched, flush=True)
+    require(bool(matched), "no native execution class candidates: " + label)
+    for name in matched:
+        if name not in old or name not in new:
+            print("REVIEW", label, "native execution class added/removed", name, flush=True)
+            continue
+        if old[name] == new[name]:
+            print("PASS", label, "execution class byte identical", name, flush=True)
+            continue
+        clazz = name.removesuffix(".class").replace("/", ".")
+        a, b = methods(baseline, clazz), methods(candidate, clazz)
+        changed = changed_methods(a, b)
+        print("REVIEW", label, "execution class changed", name, json.dumps(changed), flush=True)
+        for declaration in changed:
+            print("REVIEW", label, "execution method", declaration,
+                  *difflib.unified_diff(a.get(declaration, []), b.get(declaration, []),
+                                        fromfile="baseline", tofile="candidate", lineterm=""),
+                  sep="\n", flush=True)
+
+
+def audit_ars(mods, research_dir):
+    old = {"filename": "ars_nouveau-1.21.1-5.13.5.jar",
+           "download": {"hash-format": "sha1", "hash": "cdc946c63e1eb676f0e29e4640335c0ce68d7de3",
+                        "mode": "metadata:curseforge"},
+           "update": {"curseforge": {"project-id": 401955, "file-id": 9521184}}}
+    pin = tomllib.loads((LOCAL_LOCK/"mods/ars-nouveau.pw.toml").read_text())
+    fetch(old, research_dir)
+    baseline, candidate = research_dir/old["filename"], mods/pin["filename"]
+    require(file_hash(candidate) == "24cb2ec429f830428fb7d133c6240605431d3ea6dfa0a0e5dc513a0f52b22092",
+            "Ars candidate bytes differ from reviewed target")
+    old_classes = members(baseline, lambda n: n.endswith(".class"))
+    new_classes = members(candidate, lambda n: n.endswith(".class"))
+    classes = set()
+    for src in ("ArsSourceMapper.java", "converter/SourceConverters.java"):
+        classes |= direct_classes((JAVA/src).read_text(), "com.hollingsworth.arsnouveau")
+    require(bool(classes), "empty Ars direct class inventory")
+    for name in sorted(classes):
+        require(name in old_classes and name in new_classes, "Ars direct class missing: " + name)
+        print("REVIEW Ars direct class", name, "identical" if old_classes[name] == new_classes[name] else "changed", flush=True)
+    audit_execution_classes(baseline, candidate, old_classes, new_classes, "Ars",
+        ("ImbuementRecipe", "EnchantingApparatusRecipe", "GlyphRecipe", "SourceJar",
+         "SourceJarTile", "BlockFillContents", "CapabilityRegistry", "ImbuementTile",
+         "EnchantingApparatusTile", "ScribesTile", "ScribesTableTile", "SourceUtil"))
+    recipe = lambda n: n.startswith("data/") and "/recipe/" in n and n.endswith(".json")
+    changes = delta(members(baseline, recipe), members(candidate, recipe))
+    print("REVIEW Ars recipe delta counts", counts(changes), flush=True)
+    audit_recipe_changes(baseline, candidate, changes, "ars_nouveau")
+
+
 def audit(mods):
     research = json.loads(MANIFEST.read_text())["research"]
     with tempfile.TemporaryDirectory(prefix="economy-provider-research-") as d:
@@ -146,6 +220,12 @@ def audit(mods):
             if slug=="neovitae":
                 require(not (recipes["changed"] or recipes["added"] or recipes["removed"]),"Neo Vitae recipe data changed")
             print("Economy review recipe delta",slug,json.dumps(recipes,sort_keys=True),flush=True)
+            if slug=="botania-revived":
+                audit_recipe_changes(baseline, candidate, recipes, "botania")
+                audit_execution_classes(baseline, candidate, old, new, "Botania",
+                    ("RunicAltarBlockEntity", "ManaPoolBlockEntity", "TerrestrialAgglomerationPlateBlockEntity",
+                     "TerraPlateBlockEntity", "PureDaisyBlockEntity", "PetalApothecaryBlockEntity",
+                     "RunicAltarTile", "ManaPoolTile", "TerraPlateTile", "PureDaisyTile", "PetalApothecaryTile"))
             if slug=="neovitae":
                 clazz="com.breakinblocks.neovitae.common.blockentity.AthanorBlockEntity"
                 a,b=methods(baseline,clazz),methods(candidate,clazz)
@@ -160,13 +240,14 @@ def audit(mods):
                     added=sorted(refs(b.get(name,[]))-refs(a.get(name,[])))
                     removed=sorted(refs(a.get(name,[]))-refs(b.get(name,[])))
                     print("Athanor reference delta",name,json.dumps({"added":added,"removed":removed},sort_keys=True),flush=True)
-                    if "tryDisenchant(" in name:
-                        print("REVIEW Athanor disenchant bytecode delta",
+                    if name in a and name in b:
+                        print("REVIEW Athanor method bytecode delta", name,
                               *difflib.unified_diff(a.get(name, []), b.get(name, []),
                                                    fromfile="baseline", tofile="candidate", lineterm=""),
                               sep="\n", flush=True)
             print("PASS byte-identical direct class contract",slug,counts(class_delta),flush=True)
         audit_display_targets(mods, Path(d))
+        audit_ars(mods, Path(d))
     print("TYPE A: direct class/recipe evidence only; changed execution and installed recipe behavior still require review.")
 
 if __name__=="__main__":
