@@ -23,13 +23,13 @@ class EconomyProviderPolicyTest {
             assertTrue(java.util.Collections.disjoint(classified, EconomyMixinRequirements.utilitiesTransferNames()));
             classified.addAll(EconomyMixinRequirements.utilitiesTransferNames());
             assertEquals(names, classified);
-            assertEquals(54, EconomyMixinRequirements.gatedNames().size());
+            assertEquals(56, EconomyMixinRequirements.gatedNames().size());
             assertEquals(6, EconomyMixinRequirements.progressionTransferNames().size());
             assertTrue(java.util.Collections.disjoint(names, EconomyMixinRequirements.progressionTransferNames()));
             assertEquals(19, EconomyMixinRequirements.utilitiesTransferNames().size());
             var client = new HashSet<String>();
             for (var name : config.getAsJsonArray("client")) client.add(name.getAsString());
-            assertEquals(Set.of("JadeOpDisplayMixin","TitaniumOpDisplayMixin","QuestShopToolbarMixin","DenominationInfiniteFuelTooltipMixin","DenominationInfiniteSteakTooltipMixin"), client);
+            assertEquals(Set.of("JadeOpDisplayMixin","TitaniumOpDisplayMixin","QuestShopToolbarMixin","DenominationInfiniteFuelTooltipMixin","DenominationInfiniteSteakTooltipMixin","DenominationBookScreenMixin"), client);
             assertTrue(config.get("required").getAsBoolean());
             assertEquals(1, config.getAsJsonObject("injectors").get("defaultRequire").getAsInt());
         }
@@ -55,7 +55,7 @@ class EconomyProviderPolicyTest {
                 boolean expected = pe.equals("1.1.0") && expansion.equals("1.0.6");
                 assertEquals(expected, EconomyMixinRequirements.enabled("DenominationExpansionMatterMixin", versions));
                 assertEquals(expected, EconomyMixinRequirements.enabled("DenominationPowerFlowerCapacityMixin", versions));
-                for (String hook : Set.of("DenominationExpansionStorageMixin", "DenominationExpansionStarMixin", "DenominationInfiniteFuelMixin", "DenominationInfiniteSteakMixin", "DenominationBookTeleportMixin", "DenominationInfiniteFuelTooltipMixin", "DenominationInfiniteSteakTooltipMixin"))
+                for (String hook : Set.of("DenominationExpansionStorageMixin", "DenominationExpansionStarMixin", "DenominationInfiniteFuelMixin", "DenominationInfiniteSteakMixin", "DenominationBookTeleportMixin", "DenominationBookPacketMixin", "DenominationBookScreenMixin", "DenominationInfiniteFuelTooltipMixin", "DenominationInfiniteSteakTooltipMixin"))
                     assertEquals(expected, EconomyMixinRequirements.enabled(hook, versions), hook);
             }
     }

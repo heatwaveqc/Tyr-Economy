@@ -53,6 +53,7 @@
     "DenominationInfiniteFuelMixin",
     "DenominationInfiniteSteakMixin",
     "DenominationBookTeleportMixin",
+    "DenominationBookPacketMixin",
     "RepairTalismanCharmMixin",
     "ApotheosisPotionCharmRecipeMixin",
     "ApotheosisPotionCharmEligibilityMixin",
@@ -77,6 +78,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "DenominationBookScreenMixin",
     "DenominationInfiniteFuelTooltipMixin",
     "DenominationInfiniteSteakTooltipMixin",
     "JadeOpDisplayMixin",

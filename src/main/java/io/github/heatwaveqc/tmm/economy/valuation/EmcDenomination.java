@@ -82,8 +82,12 @@ public record EmcDenomination(int multiplier) {
     public double intCostBeforeCeil(double baseCost) {
         double scaled = fixedRate(baseCost);
         if (Math.ceil(scaled) > Integer.MAX_VALUE)
-            throw new ArithmeticException("EMC cost exceeds native int ABI");
+            throw new TeleportCostOverflow();
         return scaled;
+    }
+    /** Distinguish a rejected teleport quote from unrelated arithmetic failures. */
+    public static final class TeleportCostOverflow extends ArithmeticException {
+        public TeleportCostOverflow() { super("EMC cost exceeds native int ABI"); }
     }
     public boolean useLegacyCache(boolean requested) { return multiplier == 1 && requested; }
 

@@ -56,7 +56,7 @@ public final class EconomyMixinRequirements {
             "DenominationEntityFireProjectileMixin", "DenominationEntityLavaProjectileMixin", "DenominationEntitySWRGProjectileMixin", "DenominationEntityMobRandomizerMixin", "DenominationInternalAbilitiesMixin");
         add(rules, EconomyProviderPolicy::denominationExpansion,
             "DenominationExpansionMatterMixin", "DenominationPowerFlowerCapacityMixin",
-            "DenominationExpansionStorageMixin", "DenominationExpansionStarMixin", "DenominationInfiniteFuelMixin", "DenominationInfiniteSteakMixin", "DenominationBookTeleportMixin", "DenominationInfiniteFuelTooltipMixin", "DenominationInfiniteSteakTooltipMixin");
+            "DenominationExpansionStorageMixin", "DenominationExpansionStarMixin", "DenominationInfiniteFuelMixin", "DenominationInfiniteSteakMixin", "DenominationBookTeleportMixin", "DenominationBookPacketMixin", "DenominationBookScreenMixin", "DenominationInfiniteFuelTooltipMixin", "DenominationInfiniteSteakTooltipMixin");
         add(rules, EconomyProviderPolicy::expansion,
             "ExpansionScrollImportMixin", "ExpansionScrollTabletMixin", "ExpansionScrollReturnMixin", "ExpansionScrollCollectionMixin", "ExpansionTomeCondenserLockMixin");
         add(rules, EconomyProviderPolicy::energy,

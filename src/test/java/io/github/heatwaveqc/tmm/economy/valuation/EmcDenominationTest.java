@@ -77,7 +77,10 @@ class EmcDenominationTest {
         assertThrows(IllegalArgumentException.class, () -> SCALE.fixedRate(Double.NaN));
         assertThrows(ArithmeticException.class, () -> SCALE.fixedRate(Double.MAX_VALUE));
         assertEquals(5, (int)Math.ceil(SCALE.intCostBeforeCeil(0.05)));
-        assertThrows(ArithmeticException.class, () -> SCALE.intCostBeforeCeil(Integer.MAX_VALUE));
+        assertEquals(Integer.MAX_VALUE, (int)Math.ceil(new EmcDenomination(2).intCostBeforeCeil(Integer.MAX_VALUE / 2.0)));
+        assertEquals(0, (int)Math.ceil(SCALE.intCostBeforeCeil(0)));
+        assertThrows(EmcDenomination.TeleportCostOverflow.class, () -> SCALE.intCostBeforeCeil(Integer.MAX_VALUE));
+        assertThrows(EmcDenomination.TeleportCostOverflow.class, () -> new EmcDenomination(2).intCostBeforeCeil((Integer.MAX_VALUE + 1.0) / 2));
     }
 
     @Test void absoluteItemAbilityCostsPreserveNativeThresholdsAndDebits() {

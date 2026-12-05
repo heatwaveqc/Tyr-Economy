@@ -151,7 +151,21 @@ def verify_expansion_ingress(jar):
     teleport = prefix + "capability.CapabilityAlchemicalBookLocations$TeleportLocation"
     require_method(methods(jar, teleport), teleport, "getCost",
         "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/BlockPos;)I", (("Math.ceil:(D)D", 2),))
-    print("PASS exact Expansion base/derived rate, storage and fixed-cost contract; no runtime activation")
+    player_cost = "TeleportLocation.getCost:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)I"
+    packet = prefix + "net.packets.to_server.PacketTeleportToLocation"
+    packet_methods = methods(jar, packet)
+    handle_desc = "(Lnet/neoforged/neoforge/network/handling/IPayloadContext;)V"
+    require_method(packet_methods, packet, "handle", handle_desc, ((player_cost, 1),))
+    body = packet_methods[("handle", handle_desc)]
+    if "BookError" not in body or body.index(player_cost) >= body.index("IKnowledgeProvider.setEmc:"):
+        raise ValueError("Teleport overflow must be rejected inside native BookError handling before debit")
+    screen = prefix + "gui.GUIAlchemicalBook"
+    screen_methods = methods(jar, screen)
+    location_desc = "Lcool/furry/mc/neoforge/projectexpansion/capability/CapabilityAlchemicalBookLocations$TeleportLocation;"
+    require_method(screen_methods, screen, "canTeleport", "(" + location_desc + ")Z", ((player_cost, 1),))
+    require_method(screen_methods, screen, "getTeleportationTooltip", "(" + location_desc + "Z)Lnet/minecraft/network/chat/Component;", ((player_cost, 1),))
+    require_method(screen_methods, screen, "getItemStack", "()Lnet/minecraft/world/item/ItemStack;", (("getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;", 1),))
+    print("PASS exact Expansion base/derived rate, storage, fixed-cost and teleport caller contract; no runtime activation")
 
 
 def scan(jar):
