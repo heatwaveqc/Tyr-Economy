@@ -36,10 +36,16 @@ def verify_pin(directory, name):
 def methods(jar, cls):
     result = subprocess.run(["javap", "-p", "-s", "-c", "-classpath", str(jar), cls],
                             check=True, text=True, capture_output=True, timeout=60).stdout
-    parts = re.split(r"(?m)(?=^  [^\s].*\([^\n]*\);$)", result)
+    return parse_methods(result)
+
+
+def parse_methods(result):
+    # javap includes checked exceptions in source-like declarations, but
+    # the JVM descriptor is unchanged. Split each method before its body.
+    parts = re.split(r"(?m)(?=^  [^\s].*\([^\n]*\)(?: throws [^\n;]+)?;$)", result)
     found = {}
     for part in parts:
-        header = re.match(r"^  .*?([\w$]+)\([^\n]*\);\n\s+descriptor: (\S+)", part)
+        header = re.match(r"^  .*?([\w$]+)\([^\n]*\)(?: throws [^\n;]+)?;\n\s+descriptor: (\S+)", part)
         if header:
             found[header.groups()] = part
     return found
