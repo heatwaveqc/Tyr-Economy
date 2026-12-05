@@ -8,6 +8,13 @@ import io.github.heatwaveqc.tyr.library.compat.ProviderVersions;
  */
 public final class EconomyProviderPolicy {
     private EconomyProviderPolicy() {}
+    /** Preserve reviewed layout compatibility gates on both early and runtime sides. */
+    public static boolean curiousLayout(ProviderVersions v) {
+        return v.exact("curios", "9.6.1+1.21.1")
+            && (!v.present("cataclysm") || v.exact("cataclysm", "3.33"))
+            && (!v.present("enigmaticlegacyplus") || v.exact("enigmaticlegacyplus", "1.21.1-1.1.2"))
+            && (!v.present("goety") || v.exact("goety", "3.2.3"));
+    }
     public static boolean projectE(ProviderVersions v) { return v.present("projecte"); }
     public static boolean denominationGraph(ProviderVersions v) { return v.exact("projecte", "1.1.0"); }
     public static boolean denominationExpansion(ProviderVersions v) {

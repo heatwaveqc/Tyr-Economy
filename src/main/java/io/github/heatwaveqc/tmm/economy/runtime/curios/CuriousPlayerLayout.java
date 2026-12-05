@@ -44,7 +44,10 @@ public final class CuriousPlayerLayout {
         }
     }
 
-    public static boolean enabled() { return OptIn.ENABLED; }
+    public static boolean enabled() {
+        return OptIn.ENABLED && io.github.heatwaveqc.tmm.economy.compat.EconomyProviderPolicy.curiousLayout(
+            io.github.heatwaveqc.tyr.library.compat.NeoForgeProviderVersions.runtime());
+    }
 
     private static final class Binding {
         static final Api API = load();

@@ -91,8 +91,11 @@ def evidence(mods, build):
         assert len(scrolls) == 21 and len({e["slot"] for e in scrolls}) == 21
         assert "io/github/heatwaveqc/tmm/economy/runtime/curios/CuriousScrollRegistration.class" in z.namelist()
         assert "tmm_economy_curious_layout.mixins.json" in z.namelist()
+        scroll_locale = json.loads(z.read("assets/tyr_curios/lang/en_us.json"))
+        assert len(scroll_locale) == 27
         for entry in scrolls:
             assert "assets/tyr_progression/models/item/curious_scroll_" + entry["slot"] + ".json" in z.namelist()
+            assert "item.tyr_progression.curious_scroll_" + entry["slot"] in scroll_locale
         assert z.read("assets/tyr_progression/textures/item/curious_scroll/parchment.png") == (root/"src/main/resources/assets/tyr_progression/textures/item/curious_scroll/parchment.png").read_bytes()
         for name in ("LICENSE","THIRD_PARTY_NOTICES.md","ASSET-CREDITS.md","BOTANIA-ASSET-LICENSE.md"):
             assert z.read(name) == (root/name).read_bytes()
