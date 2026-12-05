@@ -2,7 +2,6 @@ package io.github.heatwaveqc.tmm.economy;
 
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import com.mojang.logging.LogUtils;
 import java.io.IOException;
 import java.io.Reader;
 import java.math.BigInteger;
@@ -12,27 +11,23 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import org.slf4j.Logger;
 
 /** Startup-only pack policy. No live rate changes while ProjectE mapping or
  * native converter state is active. Missing file uses standalone legacy
  * defaults; present-but-invalid file must stop startup, not silently reprice. */
 public final class ResourceRateConfig {
     public static final String FILE = "tyr-economy-resource-rates.json";
-    private static final Logger LOG = LogUtils.getLogger();
     private ResourceRateConfig() {}
 
-    public static void loadAtStartup(Path configDir) {
+    /** Return true only after an explicit file is validated and published. */
+    public static boolean loadAtStartup(Path configDir) {
         Path file = configDir.resolve(FILE);
         try {
-            if (Files.notExists(file)) {
-                LOG.info("Tyr Economy resource rates: standalone defaults ({} absent)", file);
-                return;
-            }
+            if (Files.notExists(file)) return false;
             try (Reader reader = Files.newBufferedReader(file)) {
                 var rates = parse(reader);
                 ResourceAccounting.configureAtStartup(rates);
-                LOG.info("Tyr Economy loaded {} resource rates from {}", rates.size(), file);
+                return true;
             }
         } catch (IOException | RuntimeException e) {
             throw new IllegalStateException("Invalid Tyr Economy resource rate configuration: " + file, e);

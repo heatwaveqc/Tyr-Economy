@@ -43,8 +43,24 @@ class ResourceRateConfigTest {
             assertThrows(Exception.class, () -> ResourceRateConfig.parse(new StringReader(bad)));
     }
 
+    @Test void actualFilePublishesAndInvalidReplacementPreservesRates(@TempDir Path dir) throws Exception {
+        var defaults = ResourceAccounting.defaultRates();
+        var file = dir.resolve(ResourceRateConfig.FILE);
+        var sample = Files.readString(Path.of(SAMPLE));
+        try {
+            Files.writeString(file, sample.replace("\"tmm:ember\": \"1/2\"", "\"tmm:ember\": \"3/2\""));
+            assertTrue(ResourceRateConfig.loadAtStartup(dir));
+            assertEquals(3, ResourceAccounting.Rate.EMBER.of(2).emcUnits());
+            Files.writeString(file, "{}");
+            assertThrows(IllegalStateException.class, () -> ResourceRateConfig.loadAtStartup(dir));
+            assertEquals(3, ResourceAccounting.Rate.EMBER.of(2).emcUnits());
+        } finally {
+            ResourceAccounting.configureAtStartup(defaults);
+        }
+    }
+
     @Test void invalidPresentFileFailsClosed(@TempDir Path dir) throws Exception {
-        ResourceRateConfig.loadAtStartup(dir);
+        assertFalse(ResourceRateConfig.loadAtStartup(dir));
         Files.writeString(dir.resolve(ResourceRateConfig.FILE), "{}");
         assertThrows(IllegalStateException.class, () -> ResourceRateConfig.loadAtStartup(dir));
     }

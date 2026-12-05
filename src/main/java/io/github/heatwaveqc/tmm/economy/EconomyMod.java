@@ -11,7 +11,13 @@ import net.neoforged.fml.common.Mod;
 @Mod("tmm_economy")
 public final class EconomyMod {
     public EconomyMod(IEventBus bus) {
-        ResourceRateConfig.loadAtStartup(net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get());
+        var configDir = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get();
+        var file = configDir.resolve(ResourceRateConfig.FILE);
+        var log = com.mojang.logging.LogUtils.getLogger();
+        if (ResourceRateConfig.loadAtStartup(configDir))
+            log.info("Tyr Economy loaded 13 resource rates from {}", file);
+        else
+            log.info("Tyr Economy resource rates: standalone defaults ({} absent)", file);
         var versions = NeoForgeProviderVersions.runtime();
         // Enchanting/anvil registration belongs exclusively to Tyr Progression.
         if (EconomyProviderPolicy.shopStages(versions))
