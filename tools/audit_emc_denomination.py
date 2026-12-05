@@ -216,6 +216,11 @@ ECONOMIC_REFERENCES = (b"getEmc", b"getEMC", b"getValue", b"setEmc", b"setEMC",
                        b"setValueAfter", b"addConversion", b"getMaximumEmc",
                        b"getSellValue", b"emcCost", b"EMCMappingHandler")
 
+def provider_invocation(line):
+    """Match actual PE/Expansion method owners in javap instruction comments."""
+    return bool(re.search(r"\binvoke\w*\b.*// (?:Interface)?Method (?:moze_intel/projecte/|cool/furry/mc/neoforge/projectexpansion/)", line))
+
+
 def scan_addons(directory):
     roster = []
     for jar in sorted(directory.glob("*.jar")):
@@ -236,12 +241,19 @@ def scan_addons(directory):
         roster.append((jar.name, len(referenced), len(candidates)))
         if referenced:
             print("REVIEW addon references", jar.name, json.dumps(referenced), flush=True)
-        for cls in candidates:
+        for cls in referenced:
+            direct = 0
             for (name, desc), body in methods(jar, cls).items():
-                if any(re.search(r"\\binvoke\\w*\\b.*(?:moze_intel/projecte/|cool/furry/mc/neoforge/projectexpansion/)", line)
-                       for line in body.splitlines()):
+                if any(provider_invocation(line) for line in body.splitlines()):
+                    direct += 1
                     print("REVIEW addon direct invocation", jar.name, cls, name, desc, flush=True)
                     print(body, flush=True)
+            print("REVIEW addon direct invocation count", jar.name, cls, direct, flush=True)
+            if cls.rsplit(".", 1)[-1] in {"ChargedProtection", "EnergyEMC", "UpgradeRecipe"}:
+                out = subprocess.run(["javap", "-p", "-s", "-c", "-classpath", str(jar), cls],
+                                     capture_output=True, text=True, check=True, timeout=40).stdout
+                print("REVIEW addon residual class", jar.name, cls, flush=True)
+                print(out, flush=True)
     print("REVIEW addon roster [jar, PE references, economic candidates]", json.dumps(roster), flush=True)
 
 
