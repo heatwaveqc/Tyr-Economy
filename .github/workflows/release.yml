@@ -43,14 +43,14 @@ jobs:
       contents: write
       actions: read
       issues: read
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-release.yml@1e1e3985e6ae33bf95cacb5b7404302c7cbce9f8
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-release.yml@97fa8cda1ebdede3d67cd36e6e02c2b6e8f55cac
     with:
       mode: ${{ github.event_name == 'release' && 'verify' || inputs.mode || 'rehearse' }}
       gradle_version: '9.2.1'
       mod_id: tmm_economy
       ci_pin: a7d47e9fabad6511c7e1958d24a6c1c1f7a18d22
       bridge_request: ${{ inputs.bridge_request || '' }}
-      console_issue: ''
+      console_issue: '14'
       version: ${{ inputs.version || '' }}
       source_sha: ${{ inputs.source_sha || '' }}
       ci_run_id: ${{ inputs.ci_run_id || '' }}
