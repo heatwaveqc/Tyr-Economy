@@ -4,6 +4,7 @@
 Read-only comparison: no class loading, Minecraft boot or valuation changes.
 Old inputs are immutable research-only artifacts, never on the compile path.
 """
+import difflib
 import hashlib
 import json
 from pathlib import Path
@@ -79,6 +80,45 @@ def methods(jar, name):
 def changed_methods(old, new):
     return sorted(k for k in set(old)|set(new) if old.get(k) != new.get(k))
 
+def method_with_descriptor(table, name, descriptor):
+    matches = [lines for declaration, lines in table.items()
+               if re.search(r"\\b" + re.escape(name) + r"\\(", declaration)
+               and any(line.strip() == "descriptor: " + descriptor for line in lines)]
+    require(len(matches) == 1, "missing or ambiguous native target: " + name + descriptor)
+    return matches[0]
+
+
+def literal_calls(lines):
+    # Same owner and descriptor as TitaniumOpDisplayMixin's @ModifyArg.
+    target = "net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;"
+    return [line.strip() for line in lines if "invokestatic" in line and target in line]
+
+
+def audit_display_targets(mods, research_dir):
+    titanium = tomllib.loads((LOCAL_LOCK/"mods/titanium.pw.toml").read_text())
+    quests = tomllib.loads((LOCAL_LOCK/"mods/ftb-quests-forge.pw.toml").read_text())
+    old = {"filename": "titanium-1.21-4.0.52.jar",
+           "download": {"hash-format": "sha1",
+                        "hash": "b46f625333c9c570eed9962a355f37687d39e731",
+                        "mode": "metadata:curseforge"},
+           "update": {"curseforge": {"project-id": 287342, "file-id": 9439122}}}
+    fetch(old, research_dir)
+    clazz = "com.hrznstudio.titanium.client.screen.addon.EnergyBarScreenAddon"
+    descriptor = "(II)Ljava/util/List;"
+    before = method_with_descriptor(methods(research_dir/old["filename"], clazz), "getTooltip", descriptor)
+    after = method_with_descriptor(methods(mods/titanium["filename"], clazz), "getTooltip", descriptor)
+    require(len(literal_calls(before)) == 2, "historical Titanium tooltip call shape drift")
+    require(len(literal_calls(after)) == 2, "candidate Titanium tooltip ordinal requires correction")
+    print("REVIEW Titanium exact native tooltip method equality", before == after, flush=True)
+    if before != after:
+        print("REVIEW Titanium tooltip old/new bytecode", *difflib.unified_diff(before, after, fromfile=old["filename"], tofile=titanium["filename"], lineterm=""), sep="\\n", flush=True)
+    # TAIL injection needs the exact native target, including the void return.
+    panel = "dev.ftb.mods.ftbquests.client.gui.quests.OtherButtonsPanelTop"
+    body = method_with_descriptor(methods(mods/quests["filename"], panel), "addWidgets", "()V")
+    require(any(re.search(r":\\s+return\\s*$", line) for line in body), "FTB toolbar has no native return")
+    print("PASS candidate Titanium/FTB target descriptors and bounded call shape; runtime application not tested", flush=True)
+
+
 def audit(mods):
     research = json.loads(MANIFEST.read_text())["research"]
     with tempfile.TemporaryDirectory(prefix="economy-provider-research-") as d:
@@ -119,7 +159,13 @@ def audit(mods):
                     added=sorted(refs(b.get(name,[]))-refs(a.get(name,[])))
                     removed=sorted(refs(a.get(name,[]))-refs(b.get(name,[])))
                     print("Athanor reference delta",name,json.dumps({"added":added,"removed":removed},sort_keys=True),flush=True)
+                    if "tryDisenchant(" in name:
+                        print("REVIEW Athanor disenchant bytecode delta",
+                              *difflib.unified_diff(a.get(name, []), b.get(name, []),
+                                                   fromfile="baseline", tofile="candidate", lineterm=""),
+                              sep="\n", flush=True)
             print("PASS byte-identical direct class contract",slug,counts(class_delta),flush=True)
+        audit_display_targets(mods, Path(d))
     print("TYPE A: direct class/recipe evidence only; changed execution and installed recipe behavior still require review.")
 
 if __name__=="__main__":

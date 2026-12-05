@@ -29,6 +29,18 @@ class MagicProviderDeltaTests(unittest.TestCase):
                           "velrondevs/botania/api/recipe/ManaInfusionRecipe.class"},
                          audit.direct_classes(source,"velrondevs.botania"))
 
+    def test_display_probe_rejects_missing_or_wrong_descriptor(self):
+        call = "  12: invokestatic # // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;"
+        lines = ["    descriptor: (II)Ljava/util/List;", call, call, "  15: areturn"]
+        table = {"public java.util.List getTooltip(int, int);": lines,
+                 "public void getTooltip();": ["    descriptor: ()V"]}
+        self.assertEqual(lines, audit.method_with_descriptor(table, "getTooltip", "(II)Ljava/util/List;"))
+        self.assertEqual(2, len(audit.literal_calls(lines)))
+        self.assertEqual([], audit.literal_calls(["  12: invokevirtual # // Method literal:()V"]))
+        for descriptor in ("(I)Ljava/util/List;", "(II)V"):
+            with self.assertRaises(ValueError):
+                audit.method_with_descriptor(table, "getTooltip", descriptor)
+
     def test_method_delta_reports_change_add_remove(self):
         self.assertEqual(["add","change","remove"],audit.changed_methods(
             {"stable":["same"],"change":["before"],"remove":[]},

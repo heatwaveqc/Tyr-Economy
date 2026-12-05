@@ -25,7 +25,7 @@ def pinned_jar(mods, slug):
 
 def candidate_evidence(mods):
     manifest = json.loads((ROOT / "dependencies/economy-source/provider-targets-20261204.json").read_text())
-    for row in manifest["additional_validation_targets"]:
+    for row in manifest["additional_validation_targets"] + manifest["staged_refresh"]["selected"]:
         jar = pinned_jar(mods, row["slug"])
         assert jar.name == row["filename"]
         for algorithm, expected in row["hashes"].items():
