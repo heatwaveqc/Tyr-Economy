@@ -80,6 +80,18 @@ class EmcDenominationTest {
         assertThrows(ArithmeticException.class, () -> SCALE.intCostBeforeCeil(Integer.MAX_VALUE));
     }
 
+    @Test void absoluteItemAbilityCostsPreserveNativeThresholdsAndDebits() {
+        assertEquals(800, SCALE.fixedCost(8));
+        assertEquals(3200, SCALE.fixedCost(32));
+        assertEquals(6400, SCALE.fixedCost(64));
+        assertEquals(SCALE.fixedCost(128), Math.addExact(SCALE.fixedCost(64), SCALE.fixedCost(64)));
+        assertEquals(32.0f, SCALE.fixedFloatRate(0.32f));
+        assertEquals(0.0f, SCALE.fixedFloatRate(0.0f));
+        assertEquals(0.32f, new EmcDenomination(1).fixedFloatRate(0.32f));
+        assertThrows(ArithmeticException.class, () -> SCALE.fixedFloatRate(Float.MAX_VALUE));
+        assertThrows(IllegalArgumentException.class, () -> SCALE.fixedFloatRate(Float.NaN));
+    }
+
     @Test void checkedBoundsAndLegacyIdentity() {
         assertThrows(IllegalArgumentException.class, () -> new EmcDenomination(0));
         assertThrows(IllegalArgumentException.class, () -> new EmcDenomination(-1));

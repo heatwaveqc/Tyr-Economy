@@ -58,6 +58,26 @@ def verify_graph_ingress(jar):
             raise ValueError(f"Furnace absolute EMC constant {name}: expected {count}, got {actual}")
     watch = "moze_intel.projecte.gameObjs.items.rings.TimeWatch"
     require_method(methods(jar, watch), watch, "getEmcPerTick", "(I)D")
+    # Native item calls verified in 47481434239, not a shared consumeFuel hook.
+    for item, name, desc, calls in (
+        ("DestructionCatalyst", "useOn", "(Lnet/minecraft/world/item/context/UseOnContext;)Lnet/minecraft/world/InteractionResult;", (("consumeFuel:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z", 1),)),
+        ("VolcaniteAmulet", "useOn", "(Lnet/minecraft/world/item/context/UseOnContext;)Lnet/minecraft/world/InteractionResult;", (("consumeFuel:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z", 1),)),
+        ("HyperkineticLens", "shootProjectile", "(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/InteractionHand;)Z", (("consumeFuel:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z", 1),)),
+        ("rings.BodyStone", "inventoryTick", "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;IZ)V", (("consumeFuel:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z", 1), ("removeEmc:(Lnet/minecraft/world/item/ItemStack;J)V", 1),)),
+        ("rings.SoulStone", "inventoryTick", "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;IZ)V", (("consumeFuel:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z", 1), ("removeEmc:(Lnet/minecraft/world/item/ItemStack;J)V", 1),)),
+        ("rings.LifeStone", "inventoryTick", "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;IZ)V", (("consumeFuel:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z", 1), ("removeEmc:(Lnet/minecraft/world/item/ItemStack;J)V", 2),)),
+        ("rings.HarvestGoddess", "inventoryTick", "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;IZ)V", (("hasEmc:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z", 1), ("removeEmc:(Lnet/minecraft/world/item/ItemStack;F)V", 1),)),
+        ("rings.Ignition", "inventoryTick", "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;IZ)V", (("hasEmc:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z", 1), ("removeEmc:(Lnet/minecraft/world/item/ItemStack;F)V", 1),)),
+        ("rings.SWRG", "tick", "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)V", (("hasEmc:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z", 1), ("removeEmc:(Lnet/minecraft/world/item/ItemStack;F)V", 1),)),
+    ):
+        cls = "moze_intel.projecte.gameObjs.items." + item
+        require_method(methods(jar, cls), cls, name, desc, calls)
+    # Archangel Smite must keep the mapped arrow value, without denomination again.
+    arrow = "moze_intel.projecte.gameObjs.items.rings.ArchangelSmite"
+    candidates = [(key, body) for key, body in methods(jar, arrow).items()
+                  if "consumeFuel:" in body and "IEMCProxy.getValue:" in body]
+    if len(candidates) != 1 or "Items.ARROW:" not in candidates[0][1]:
+        raise ValueError("Unverified mapped arrow fuel path")
     print("PASS exact native denomination anchor, cache, PE tier/storage and fixed-cost hook cardinality; no runtime activation")
 
 

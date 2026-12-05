@@ -71,6 +71,12 @@ public record EmcDenomination(int multiplier) {
         if (!Double.isFinite(scaled)) throw new ArithmeticException("EMC rate overflow");
         return scaled;
     }
+    /** Preserve the native float debit boundary, but reject non-finite results. */
+    public float fixedFloatRate(float baseRate) {
+        double scaled = fixedRate(baseRate);
+        if (scaled > Float.MAX_VALUE) throw new ArithmeticException("EMC float rate overflow");
+        return (float) scaled;
+    }
     /** Teleport costs are constrained by the native positive int ABI. Round
      * after normalization; reject unrepresentable costs rather than discount. */
     public double intCostBeforeCeil(double baseCost) {

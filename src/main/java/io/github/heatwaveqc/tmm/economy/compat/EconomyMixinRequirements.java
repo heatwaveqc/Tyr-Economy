@@ -51,7 +51,8 @@ public final class EconomyMixinRequirements {
         add(rules, EconomyProviderPolicy::denominationGraph,
             "DenominationAnchorMixin", "DenominationCacheMixin",
             "DenominationCollectorTierMixin", "DenominationRelayTierMixin", "DenominationKleinStarMixin",
-            "DenominationRelayBonusMixin", "DenominationMatterFurnaceMixin", "DenominationTimeWatchMixin");
+            "DenominationRelayBonusMixin", "DenominationMatterFurnaceMixin", "DenominationTimeWatchMixin",
+            "DenominationDestructionCatalystMixin", "DenominationVolcaniteAmuletMixin", "DenominationHyperkineticLensMixin", "DenominationBodyStoneMixin", "DenominationSoulStoneMixin", "DenominationLifeStoneMixin", "DenominationHarvestGoddessMixin", "DenominationIgnitionMixin", "DenominationSWRGMixin");
         add(rules, EconomyProviderPolicy::denominationExpansion,
             "DenominationExpansionMatterMixin", "DenominationPowerFlowerCapacityMixin",
             "DenominationExpansionStorageMixin", "DenominationExpansionStarMixin", "DenominationInfiniteFuelMixin", "DenominationInfiniteSteakMixin", "DenominationBookTeleportMixin", "DenominationInfiniteFuelTooltipMixin", "DenominationInfiniteSteakTooltipMixin");
