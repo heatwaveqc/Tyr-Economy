@@ -12,9 +12,7 @@ import net.neoforged.fml.common.Mod;
 public final class EconomyMod {
     public EconomyMod(IEventBus bus) {
         var versions = NeoForgeProviderVersions.runtime();
-        // Native-only optional compatibility: no IS3 classes loaded when absent.
-        if (EconomyProviderPolicy.enchanting(versions))
-            io.github.heatwaveqc.tmm.economy.runtime.enchanting.ArcaneDiscriminationRegistration.register(bus);
+        // Enchanting/anvil registration belongs exclusively to Tyr Progression.
         if (EconomyProviderPolicy.shopStages(versions))
             io.github.heatwaveqc.tmm.economy.shop.ShopDimensionUnlocks.register();
         if (EconomyProviderPolicy.projectE(versions)) EmcCoverageCommands.registerIfProjectEInstalled();

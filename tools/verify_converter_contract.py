@@ -90,11 +90,11 @@ def validate_arcane_recipe(recipe: object) -> None:
 
 def verify() -> None:
     actual_files = {p.name for p in RECIPES.glob("*.json")}
-    expected_files = {f"{name}.json" for name in CONTRACTS} | {"arcane_discrimination.json"}
+    expected_files = {f"{name}.json" for name in CONTRACTS}
     if actual_files != expected_files:
         raise ValueError(f"Unexpected Economy recipe set: {actual_files ^ expected_files}")
-    validate_arcane_recipe(json.loads((RECIPES / "arcane_discrimination.json").read_text(encoding="utf-8")))
-    print("PASS arcane_discrimination: exact optional native parchment contract")
+    validate_arcane_recipe(json.loads((ROOT / "design/progression-transfer/arcane_discrimination.json").read_text(encoding="utf-8")))
+    print("PASS arcane_discrimination: retained inactive migration reference only")
     for name, contract in CONTRACTS.items():
         recipe = json.loads((RECIPES / f"{name}.json").read_text(encoding="utf-8"))
         validate_recipe(recipe, name=name)

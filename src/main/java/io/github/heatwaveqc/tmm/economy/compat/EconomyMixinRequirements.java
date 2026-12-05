@@ -9,6 +9,7 @@ import java.util.function.Predicate;
 /** Early metadata-only activation. The mixin JSON still owns physical side.
  * Utilities-owned hooks are retained as inactive donor references only.
  * The published Utilities module is their sole activation owner.
+ * Progression-owned hooks are likewise retired, regardless of provider presence.
  * New/unknown names are never implicitly enabled.
  */
 public final class EconomyMixinRequirements {
@@ -35,6 +36,14 @@ public final class EconomyMixinRequirements {
         "ReliquaryFragmentEggMixin",
         "QShopRegistryCodecMixin"
     );
+    private static final Set<String> PROGRESSION_TRANSFER = Set.of(
+        "ApothicPersonalFilterMixin",
+        "EidolonPersonalFilterMixin",
+        "PortableEnchantingOpenMixin",
+        "PortableEnchantingLegacyMenuMixin",
+        "PortableEnchantingLegacyBooksMixin",
+        "PortableAnvilOpenMixin"
+    );
     private static Map<String, Predicate<ProviderVersions>> build() {
         var rules = new LinkedHashMap<String, Predicate<ProviderVersions>>();
         add(rules, EconomyProviderPolicy::projectE,
@@ -43,12 +52,6 @@ public final class EconomyMixinRequirements {
             "ExpansionScrollImportMixin", "ExpansionScrollTabletMixin", "ExpansionScrollReturnMixin", "ExpansionScrollCollectionMixin", "ExpansionTomeCondenserLockMixin");
         add(rules, EconomyProviderPolicy::energy,
             "OpConverterConfigMixin", "OpConverterLedgerMixin", "OpConverterTierMixin", "OpConverterStatusMixin", "OpConverterTooltipMixin");
-        add(rules, EconomyProviderPolicy::enchanting,
-            "ApothicPersonalFilterMixin", "PortableEnchantingOpenMixin", "PortableEnchantingLegacyMenuMixin", "PortableEnchantingLegacyBooksMixin");
-        add(rules, EconomyProviderPolicy::anvil,
-            "PortableAnvilOpenMixin");
-        add(rules, EconomyProviderPolicy::eidolon,
-            "EidolonPersonalFilterMixin");
         add(rules, EconomyProviderPolicy::shopToolbar,
             "QuestShopToolbarMixin");
         add(rules, EconomyProviderPolicy::jade,
@@ -70,4 +73,5 @@ public final class EconomyMixinRequirements {
     }
     public static Set<String> gatedNames() { return REQUIREMENTS.keySet(); }
     public static Set<String> utilitiesTransferNames() { return UTILITIES_TRANSFER; }
+    public static Set<String> progressionTransferNames() { return PROGRESSION_TRANSFER; }
 }

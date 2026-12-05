@@ -42,12 +42,6 @@
     "EvilCraftSpiritReanimatorMixin",
     "ReliquaryCaptureMixin",
     "ReliquaryFragmentEggMixin",
-    "ApothicPersonalFilterMixin",
-    "EidolonPersonalFilterMixin",
-    "PortableEnchantingOpenMixin",
-    "PortableEnchantingLegacyMenuMixin",
-    "PortableEnchantingLegacyBooksMixin",
-    "PortableAnvilOpenMixin",
     "QShopRegistryCodecMixin"
   ],
   "injectors": {

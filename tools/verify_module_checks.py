@@ -75,6 +75,14 @@ def evidence(mods, build):
         required = [d for d in meta["dependencies"][props["mod_id"]] if d["modId"] == "tyr_library"]
         assert len(required) == 1 and required[0]["type"] == "required" and required[0]["versionRange"] == "[" + pin["version"] + "]" and required[0]["side"] == "BOTH"
         assert not any(n.startswith("io/github/heatwaveqc/tyr/library/") or n.lower().endswith(".jar") for n in z.namelist())
+        retired = ["ApothicPersonalFilterMixin","EidolonPersonalFilterMixin","PortableEnchantingOpenMixin","PortableEnchantingLegacyMenuMixin","PortableEnchantingLegacyBooksMixin","PortableAnvilOpenMixin"] 
+        config = json.loads(z.read("tmm_economy.mixins.json"))
+        assert not set(retired).intersection(config["mixins"] + config["client"])
+        assert "data/tmm_economy/recipe/arcane_discrimination.json" not in z.namelist()
+        assert not {"improvableskills", "apothic_enchanting"}.intersection(d["modId"] for d in meta["dependencies"][props["mod_id"]])
+        language = json.loads(z.read("assets/tmm_economy/lang/en_us.json"))
+        reference = json.loads((root/"design/progression-transfer/en_us.json").read_text())
+        assert not set(reference).intersection(language)
         for name in ("LICENSE","THIRD_PARTY_NOTICES.md","ASSET-CREDITS.md","BOTANIA-ASSET-LICENSE.md"):
             assert z.read(name) == (root/name).read_bytes()
             assert z.read("META-INF/"+name) == (root/name).read_bytes()

@@ -23,7 +23,9 @@ class EconomyProviderPolicyTest {
             assertTrue(java.util.Collections.disjoint(classified, EconomyMixinRequirements.utilitiesTransferNames()));
             classified.addAll(EconomyMixinRequirements.utilitiesTransferNames());
             assertEquals(names, classified);
-            assertEquals(29, EconomyMixinRequirements.gatedNames().size());
+            assertEquals(23, EconomyMixinRequirements.gatedNames().size());
+            assertEquals(6, EconomyMixinRequirements.progressionTransferNames().size());
+            assertTrue(java.util.Collections.disjoint(names, EconomyMixinRequirements.progressionTransferNames()));
             assertEquals(19, EconomyMixinRequirements.utilitiesTransferNames().size());
             var client = new HashSet<String>();
             for (var name : config.getAsJsonArray("client")) client.add(name.getAsString());
@@ -118,6 +120,22 @@ class EconomyProviderPolicyTest {
             assertFalse(EconomyMixinRequirements.enabled(name, ProviderVersions.from(id -> null)), name);
         }
         assertTrue(EconomyMixinRequirements.enabled("StoredResourceGuardMixin", all));
+    }
+
+    @Test void progressionHooksNeverActivateEvenWithEveryProviderPresent() {
+        var expected = Set.of("ApothicPersonalFilterMixin", "EidolonPersonalFilterMixin", "PortableEnchantingOpenMixin", "PortableEnchantingLegacyMenuMixin", "PortableEnchantingLegacyBooksMixin", "PortableAnvilOpenMixin");
+        assertEquals(expected, EconomyMixinRequirements.progressionTransferNames());
+        for (String name : expected) {
+            assertFalse(EconomyMixinRequirements.enabled(name, ProviderVersions.from(id -> null)), name);
+            assertFalse(EconomyMixinRequirements.enabled(name, ProviderVersions.from(id -> switch (id) {
+                case "improvableskills" -> "21.0.2";
+                case "apotheosis" -> "8.9.0";
+                case "apothic_enchanting" -> "1.6.4";
+                case "occultism" -> "1.227.0";
+                case "eidolon_repraised" -> "0.5.0.8";
+                default -> "present";
+            })), name);
+        }
     }
 
     @Test void originalEnchantingRequirementsAndExactCompanionsPreserved() {
