@@ -86,6 +86,7 @@ def evidence(mods, build):
         for name in ("LICENSE","THIRD_PARTY_NOTICES.md","ASSET-CREDITS.md","BOTANIA-ASSET-LICENSE.md"):
             assert z.read(name) == (root/name).read_bytes()
             assert z.read("META-INF/"+name) == (root/name).read_bytes()
+    run("tools/verify_storage_guard.py", "--module-jar", jar)
     run("tools/verify_client_dependency_closure.py", "--module-jar", jar,
         "--provider-jar", mods / "Jade-1.21.1-NeoForge-15.10.6.jar",
         "--pin", ROOT / "dependencies/economy-source/mods/jade.pw.toml")

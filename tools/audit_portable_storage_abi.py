@@ -7,6 +7,8 @@ classes, runs Minecraft, rewrites JARs, or claims Mixin application PASS.
 from pathlib import Path
 import subprocess
 import sys
+import zipfile
+import json
 
 TARGETS = {
     "malum-1.21.1-1.8.2.jar": {
@@ -53,6 +55,32 @@ def javap(jar: Path, cls: str, *, code: bool = False) -> str:
     return run.stdout
 
 
+def audit_botania_payload(jar: Path) -> None:
+    """Read actual item and block storage call sites, not only insertion ABI."""
+    prefix = "velrondevs.botania."
+    targets = ("common.item.ItemBackedInventory",
+               "common.item.PetalPouchItem",
+               "common.item.PetalPouchItem$1",
+               "common.item.FlowerPouchItem",
+               "common.block.block_entity.PetalApothecaryBlockEntity",
+               "common.block.PetalApothecaryBlock")
+    for target in targets:
+        body = javap(jar, prefix + target, code=True)
+        print("REVIEW Botania storage payload " + target, flush=True)
+        print(body, flush=True)
+    with zipfile.ZipFile(jar) as z:
+        candidates = sorted(n for n in z.namelist() if n.endswith(".class") and
+                            any(x in n.rsplit("/", 1)[-1].lower() for x in
+                                ("datacomponent", "fluidhandler", "fluidstorage", "apothecary", "tankitem")))
+        print("REVIEW Botania native payload/registration class inventory", json.dumps(candidates), flush=True)
+        for n in candidates:
+            if "datacomponent" not in n.rsplit("/", 1)[-1].lower() or "$" in n:
+                continue
+            print("REVIEW Botania component declarations " + n, flush=True)
+            print(javap(jar, n.removesuffix(".class").replace("/", "."), code=True), flush=True)
+    print("TYPE A storage payload inspection only: no native conversion or save behavior inferred.", flush=True)
+
+
 def audit(dir_path: Path) -> None:
     if not dir_path.is_dir():
         raise ValueError(f"Missing verified JAR directory: {dir_path}")
@@ -72,6 +100,7 @@ def audit(dir_path: Path) -> None:
                 if "MiniHandbagItem.getInventory" not in code:
                     raise AssertionError("MiniHandbagMenu no longer opens the expected item inventory")
             print(f"PASS source ABI {jarname}!{cls}", flush=True)
+    audit_botania_payload(dir_path / "Botania-Revived-1.21.1-3.0.1-NeoForge.jar")
     print("PASS: exact-JAR signatures still match planned targeted hooks; "
           "does NOT establish Mixin application or gameplay safety.")
 
