@@ -16,6 +16,7 @@ SURFACES = {
     "generation": (b"Collector", b"Relay", b"emcPerTick", b"emcGen", b"getEmcGen", b"getGeneration"),
     "storage": (b"getStoredEmc", b"getEMC", b"getEmc", b"setEmc", b"getMaxEmc", b"getMaximumEmc", b"maxEmc", b"KleinStar"),
     "conversion": (b"getSellValue", b"getEmcValue", b"reverseRatio", b"emcPerEnergy", b"energyPerEmc"),
+    "fixed_cost_candidates": (b"consumeFuel", b"hasEmc", b"removeFractionalEMC", b"consumePlayerFuel", b"getEmcPerTick", b"infiniteFuelCost", b"infiniteSteakCost", b"getCost", b"getEMCPerDurability"),
     "persistence": (b"CompoundTag", b"serializeNBT", b"deserializeNBT", b"saveAdditional", b"loadAdditional"),
 }
 FOCUS = re.compile(r"(EMCMappingHandler|.*MappingCollector.*|.*GraphMapper.*|.*CustomEMC.*|.*APICustomEMC.*|.*Default.*EMC.*|.*Default.*Mapper.*|.*Fraction.*|.*EMCMapper.*|.*CollectorBlockEntity.*|.*RelayBlockEntity.*|.*KleinStar.*|.*Config.*|.*EMCStorage.*|.*EmcStorage.*)$")
@@ -39,7 +40,25 @@ def verify_graph_ingress(jar):
         found = methods(jar, cls)
         for name, descriptor in selectors:
             require_method(found, cls, name, descriptor)
-    print("PASS exact native denomination anchor, cache and PE tier/storage hook cardinality; no runtime activation")
+    for tier in ("MK1", "MK2", "MK3"):
+        relay = "moze_intel.projecte.gameObjs.block_entities.Relay" + tier + "BlockEntity"
+        require_method(methods(jar, relay), relay, "getBonusToAdd", "()D")
+    furnace = "moze_intel.projecte.gameObjs.block_entities.DMFurnaceBlockEntity"
+    found = methods(jar, furnace)
+    tick = "(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lmoze_intel/projecte/gameObjs/block_entities/DMFurnaceBlockEntity;)V"
+    for name, desc, constant, count in (
+        ("getEmcInsertLimit","()J",2,1), ("tickServer",tick,2,4),
+        ("DMFurnaceBlockEntity","(Lmoze_intel/projecte/gameObjs/registration/impl/BlockEntityTypeRegistryObject;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)V",64,1),
+    ):
+        # javap constructor headers use the qualified class name but the
+        # methods parser records its final simple name.
+        require_method(found, furnace, name, desc)
+        actual = len(re.findall(r"(?m)^\s*\d+:\s+ldc2_w\s+.*// long " + str(constant) + r"l$", found[(name,desc)]))
+        if actual != count:
+            raise ValueError(f"Furnace absolute EMC constant {name}: expected {count}, got {actual}")
+    watch = "moze_intel.projecte.gameObjs.items.rings.TimeWatch"
+    require_method(methods(jar, watch), watch, "getEmcPerTick", "(I)D")
+    print("PASS exact native denomination anchor, cache, PE tier/storage and fixed-cost hook cardinality; no runtime activation")
 
 
 def verify_expansion_ingress(jar):
@@ -71,7 +90,30 @@ def verify_expansion_ingress(jar):
         (("Matter.getCollectorOutput:()Ljava/math/BigInteger;", 1),))
     flower = prefix + "block.entity.BlockEntityPowerFlower"
     require_method(methods(jar, flower), flower, "getMaximumEmcBigInteger", "()Ljava/math/BigInteger;")
-    print("PASS exact Expansion base/derived rate contract; no runtime activation")
+    storage = prefix + "block.entity.BlockEntityEMC"
+    star = prefix + "item.ItemStar"
+    require_method(methods(jar, storage), storage, "getMaximumEmcBigInteger", "()Ljava/math/BigInteger;")
+    require_method(methods(jar, star), star, "getMaximumEmc", "(Lnet/minecraft/world/item/ItemStack;)J")
+    for kind, checks in (
+        ("Fuel", (("getBurnTime", "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/crafting/RecipeType;)I"),
+                  ("getCraftingRemainingItem", "(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;"))),
+        ("Steak", (("use", "(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;"),
+                   ("finishUsingItem", "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;"))),
+    ):
+        item = prefix + "item.ItemInfinite" + kind
+        table = methods(jar, item)
+        for name, desc in checks:
+            require_method(table, item, name, desc, (("BigInteger.valueOf:(J)Ljava/math/BigInteger;", 1),))
+            if "infinite" + kind + "Cost:" not in table[(name, desc)]:
+                raise ValueError("Unverified absolute configured cost: " + item + "." + name)
+        tooltip = [key for key in table if key[0] == "appendHoverText"]
+        if len(tooltip) != 1:
+            raise ValueError("Ambiguous native tooltip " + item)
+        require_method(table, item, *tooltip[0], (("EMCFormat.getComponent:(J)Lnet/minecraft/network/chat/MutableComponent;", 1),))
+    teleport = prefix + "capability.CapabilityAlchemicalBookLocations$TeleportLocation"
+    require_method(methods(jar, teleport), teleport, "getCost",
+        "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/BlockPos;)I", (("Math.ceil:(D)D", 2),))
+    print("PASS exact Expansion base/derived rate, storage and fixed-cost contract; no runtime activation")
 
 
 def scan(jar):
@@ -93,12 +135,13 @@ def scan(jar):
             for key, needles in SURFACES.items():
                 if any(n in data for n in needles):
                     groups[key].append(cls)
-            if FOCUS.fullmatch(cls.rsplit(".", 1)[-1]) or cls.rsplit(".", 1)[-1] in {
+            if (cls.startswith("moze_intel.projecte.gameObjs.items.") and any(n in data for n in SURFACES["fixed_cost_candidates"])) or FOCUS.fullmatch(cls.rsplit(".", 1)[-1]) or cls.rsplit(".", 1)[-1] in {
                 "EnumCollectorTier", "EnumRelayTier", "CollectorMK1BlockEntity", "CollectorMK2BlockEntity", "CollectorMK3BlockEntity",
                 "RelayMK1BlockEntity", "RelayMK2BlockEntity", "RelayMK3BlockEntity", "EmcBlockEntity",
                 "BlockEntityCollector", "BlockEntityRelay", "BlockEntityPowerFlower", "BlockEntityEMC", "BlockEntityEMCLink", "BlockEntityCondenserMK3",
                 "ItemCompressedCollector", "PowerFlowerCollector", "ItemMatterUpgrader", "BlockCollector", "BlockRelay", "BlockEMCLink",
-                "Matter", "Fuel", "IRelay", "IRelayBigInteger", "BlockEntityEMCLink$EMCHandler", "BlockEntityEMCLink$ItemHandler", "BlockEntityEMCLink$FluidHandler"}:
+                "Matter", "Fuel", "IRelay", "IRelayBigInteger", "BlockEntityEMCLink$EMCHandler", "BlockEntityEMCLink$ItemHandler", "BlockEntityEMCLink$FluidHandler",
+                "DMFurnaceBlockEntity", "TimeWatch", "ItemPE", "EMCHelper", "PregeneratedEMC", "ItemStar", "ItemInfiniteFuel", "ItemInfiniteSteak", "CapabilityAlchemicalBookLocations$TeleportLocation", "PacketTeleportToLocation"}:
                 focus.append(cls)
         print("REVIEW denomination inventory", jar.name, json.dumps(groups), flush=True)
         print("REVIEW native EMC JSON members", jar.name, json.dumps(resources), flush=True)
@@ -114,14 +157,14 @@ def scan(jar):
             # Include full handler, declarations for other candidates, and selected
             # method bodies where units or quantization may cross the native boundary.
             print("REVIEW denomination class", cls, flush=True)
-            if cls.endswith((".EMCMappingHandler", ".Matter", ".Fuel", ".RelayMK1BlockEntity", ".RelayMK2BlockEntity", ".RelayMK3BlockEntity", ".KleinStar")):
+            if cls.endswith((".EMCMappingHandler", ".Matter", ".Fuel", ".RelayMK1BlockEntity", ".RelayMK2BlockEntity", ".RelayMK3BlockEntity", ".KleinStar", ".DMFurnaceBlockEntity", ".ItemPE", ".EMCHelper", ".PregeneratedEMC", ".ItemStar", ".ItemInfiniteFuel", ".ItemInfiniteSteak", "$TeleportLocation", ".PacketTeleportToLocation")):
                 print(out, flush=True)
             else:
                 chunks = re.split(r"(?m)(?=^  \S.*(?:;|\{)$)", out)
                 for chunk in chunks:
                     if len(chunk.splitlines()) <= 3 or re.search(
                         r"setValueBefore|setValueAfter|addConversion|Fraction|longValue|intValue|"
-                        r"getEmc|setEmc|EMC|emc|KleinStar|Collector|Relay|PowerFlower|BonusToAdd", chunk):
+                        r"getEmc|setEmc|EMC|emc|KleinStar|Collector|Relay|PowerFlower|BonusToAdd|consumeFuel|hasEmc|removeFractional|consumePlayerFuel|getCost", chunk):
                         print(chunk[:14000], flush=True)
 
 

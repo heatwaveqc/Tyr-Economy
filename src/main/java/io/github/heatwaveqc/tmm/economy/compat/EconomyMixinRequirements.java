@@ -50,9 +50,11 @@ public final class EconomyMixinRequirements {
             "GoetyProjectERemainderMixin", "ScrollKnowledgeMixin", "ScrollConsumeMixin", "ScrollQuickMoveMixin", "ScrollOutputMixin", "RelicTemplateMixin", "TomeTemplateMixin", "TomeMaterializationMixin", "TomeCondenserLockMixin", "StoredResourceGuardMixin");
         add(rules, EconomyProviderPolicy::denominationGraph,
             "DenominationAnchorMixin", "DenominationCacheMixin",
-            "DenominationCollectorTierMixin", "DenominationRelayTierMixin", "DenominationKleinStarMixin");
+            "DenominationCollectorTierMixin", "DenominationRelayTierMixin", "DenominationKleinStarMixin",
+            "DenominationRelayBonusMixin", "DenominationMatterFurnaceMixin", "DenominationTimeWatchMixin");
         add(rules, EconomyProviderPolicy::denominationExpansion,
-            "DenominationExpansionMatterMixin", "DenominationPowerFlowerCapacityMixin");
+            "DenominationExpansionMatterMixin", "DenominationPowerFlowerCapacityMixin",
+            "DenominationExpansionStorageMixin", "DenominationExpansionStarMixin", "DenominationInfiniteFuelMixin", "DenominationInfiniteSteakMixin", "DenominationBookTeleportMixin", "DenominationInfiniteFuelTooltipMixin", "DenominationInfiniteSteakTooltipMixin");
         add(rules, EconomyProviderPolicy::expansion,
             "ExpansionScrollImportMixin", "ExpansionScrollTabletMixin", "ExpansionScrollReturnMixin", "ExpansionScrollCollectionMixin", "ExpansionTomeCondenserLockMixin");
         add(rules, EconomyProviderPolicy::energy,

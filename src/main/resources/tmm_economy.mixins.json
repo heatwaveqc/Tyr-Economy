@@ -31,6 +31,14 @@
     "DenominationKleinStarMixin",
     "DenominationExpansionMatterMixin",
     "DenominationPowerFlowerCapacityMixin",
+    "DenominationRelayBonusMixin",
+    "DenominationMatterFurnaceMixin",
+    "DenominationTimeWatchMixin",
+    "DenominationExpansionStorageMixin",
+    "DenominationExpansionStarMixin",
+    "DenominationInfiniteFuelMixin",
+    "DenominationInfiniteSteakMixin",
+    "DenominationBookTeleportMixin",
     "RepairTalismanCharmMixin",
     "ApotheosisPotionCharmRecipeMixin",
     "ApotheosisPotionCharmEligibilityMixin",
@@ -55,6 +63,8 @@
     "defaultRequire": 1
   },
   "client": [
+    "DenominationInfiniteFuelTooltipMixin",
+    "DenominationInfiniteSteakTooltipMixin",
     "JadeOpDisplayMixin",
     "TitaniumOpDisplayMixin",
     "QuestShopToolbarMixin"

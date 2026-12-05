@@ -59,6 +59,27 @@ class EmcDenominationTest {
         assertEquals(BigInteger.valueOf(9000), SCALE.quantizeRate(new java.math.BigDecimal("1.5")).multiply(BigInteger.valueOf(60)));
     }
 
+    @Test void fixedNativeCostsAndCapacities() {
+        assertEquals(200, SCALE.fixedCost(2));
+        assertEquals(0, SCALE.fixedCost(0));
+        assertEquals(12800, SCALE.fixedCost(128));
+        assertEquals(6400, SCALE.fixedCost(64));
+        assertEquals(5.0, SCALE.fixedRate(0.05), 1e-12);
+        assertEquals(15.0, SCALE.fixedRate(0.15), 1e-12);
+        assertEquals(50.0, SCALE.fixedRate(0.5), 1e-12);
+        assertEquals(150.0, SCALE.fixedRate(1.5), 1e-12);
+        assertEquals(6400, SCALE.longCapacity(64));
+        assertEquals(Long.MAX_VALUE, SCALE.longCapacity(3_518_437_208_883_200_000L));
+        assertEquals(Long.MAX_VALUE - 7, new EmcDenomination(1).longCapacity(Long.MAX_VALUE - 7));
+        assertThrows(ArithmeticException.class, () -> SCALE.fixedCost(Long.MAX_VALUE));
+        assertThrows(IllegalArgumentException.class, () -> SCALE.fixedCost(-1));
+        assertThrows(IllegalArgumentException.class, () -> SCALE.longCapacity(-1));
+        assertThrows(IllegalArgumentException.class, () -> SCALE.fixedRate(Double.NaN));
+        assertThrows(ArithmeticException.class, () -> SCALE.fixedRate(Double.MAX_VALUE));
+        assertEquals(5, (int)Math.ceil(SCALE.intCostBeforeCeil(0.05)));
+        assertThrows(ArithmeticException.class, () -> SCALE.intCostBeforeCeil(Integer.MAX_VALUE));
+    }
+
     @Test void checkedBoundsAndLegacyIdentity() {
         assertThrows(IllegalArgumentException.class, () -> new EmcDenomination(0));
         assertThrows(IllegalArgumentException.class, () -> new EmcDenomination(-1));

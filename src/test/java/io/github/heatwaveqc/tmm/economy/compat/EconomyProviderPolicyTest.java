@@ -23,13 +23,13 @@ class EconomyProviderPolicyTest {
             assertTrue(java.util.Collections.disjoint(classified, EconomyMixinRequirements.utilitiesTransferNames()));
             classified.addAll(EconomyMixinRequirements.utilitiesTransferNames());
             assertEquals(names, classified);
-            assertEquals(30, EconomyMixinRequirements.gatedNames().size());
+            assertEquals(40, EconomyMixinRequirements.gatedNames().size());
             assertEquals(6, EconomyMixinRequirements.progressionTransferNames().size());
             assertTrue(java.util.Collections.disjoint(names, EconomyMixinRequirements.progressionTransferNames()));
             assertEquals(19, EconomyMixinRequirements.utilitiesTransferNames().size());
             var client = new HashSet<String>();
             for (var name : config.getAsJsonArray("client")) client.add(name.getAsString());
-            assertEquals(Set.of("JadeOpDisplayMixin","TitaniumOpDisplayMixin","QuestShopToolbarMixin"), client);
+            assertEquals(Set.of("JadeOpDisplayMixin","TitaniumOpDisplayMixin","QuestShopToolbarMixin","DenominationInfiniteFuelTooltipMixin","DenominationInfiniteSteakTooltipMixin"), client);
             assertTrue(config.get("required").getAsBoolean());
             assertEquals(1, config.getAsJsonObject("injectors").get("defaultRequire").getAsInt());
         }
@@ -40,6 +40,8 @@ class EconomyProviderPolicyTest {
             var provider = ProviderVersions.from(id -> id.equals("projecte") ? version : null);
             assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled("DenominationAnchorMixin", provider));
             assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled("DenominationCacheMixin", provider));
+            for (String hook : Set.of("DenominationRelayBonusMixin", "DenominationMatterFurnaceMixin", "DenominationTimeWatchMixin"))
+                assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled(hook, provider), hook);
         }
     }
 
@@ -53,6 +55,8 @@ class EconomyProviderPolicyTest {
                 boolean expected = pe.equals("1.1.0") && expansion.equals("1.0.6");
                 assertEquals(expected, EconomyMixinRequirements.enabled("DenominationExpansionMatterMixin", versions));
                 assertEquals(expected, EconomyMixinRequirements.enabled("DenominationPowerFlowerCapacityMixin", versions));
+                for (String hook : Set.of("DenominationExpansionStorageMixin", "DenominationExpansionStarMixin", "DenominationInfiniteFuelMixin", "DenominationInfiniteSteakMixin", "DenominationBookTeleportMixin", "DenominationInfiniteFuelTooltipMixin", "DenominationInfiniteSteakTooltipMixin"))
+                    assertEquals(expected, EconomyMixinRequirements.enabled(hook, versions), hook);
             }
     }
 

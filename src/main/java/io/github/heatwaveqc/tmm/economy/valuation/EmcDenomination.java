@@ -53,11 +53,37 @@ public record EmcDenomination(int multiplier) {
         if (baseRate.signum() < 0) throw new IllegalArgumentException("negative base EMC rate");
         return baseRate.multiply(BigDecimal.valueOf(multiplier)).toBigInteger();
     }
+    /** Absolute, finite native base cost. Never use on a mapped value or a stored balance. */
+    public long fixedCost(long baseCost) {
+        if (baseCost < 0) throw new IllegalArgumentException("negative base EMC cost");
+        return Math.multiplyExact(baseCost, (long) multiplier);
+    }
+    /** A long-backed storage API cannot express higher capacities. Saturate
+     * capacity only (never item prices/debits), preserving monotonic tiers. */
+    public long longCapacity(long baseCapacity) {
+        if (baseCapacity < 0) throw new IllegalArgumentException("negative base EMC capacity");
+        return BigInteger.valueOf(baseCapacity).multiply(BigInteger.valueOf(multiplier))
+                .min(BigInteger.valueOf(Long.MAX_VALUE)).longValueExact();
+    }
+    public double fixedRate(double baseRate) {
+        if (!Double.isFinite(baseRate) || baseRate < 0) throw new IllegalArgumentException("invalid base EMC rate");
+        double scaled = baseRate * multiplier;
+        if (!Double.isFinite(scaled)) throw new ArithmeticException("EMC rate overflow");
+        return scaled;
+    }
+    /** Teleport costs are constrained by the native positive int ABI. Round
+     * after normalization; reject unrepresentable costs rather than discount. */
+    public double intCostBeforeCeil(double baseCost) {
+        double scaled = fixedRate(baseCost);
+        if (Math.ceil(scaled) > Integer.MAX_VALUE)
+            throw new ArithmeticException("EMC cost exceeds native int ABI");
+        return scaled;
+    }
     public boolean useLegacyCache(boolean requested) { return multiplier == 1 && requested; }
 
     public void requireLegacyRuntime() {
         if (multiplier != 1)
             throw new IllegalArgumentException("EMC denomination " + multiplier
-                    + " is not yet safe to activate: native graph/flows/save migration pending (#12)");
+                    + " is not yet safe to activate: native flow and exact provider acceptance pending (#12)");
     }
 }
