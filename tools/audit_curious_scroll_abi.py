@@ -29,7 +29,7 @@ def verify(jar):
             ("removeModifier", "(Lnet/minecraft/resources/ResourceLocation;)V")],
         "api.type.ISlotType": [("writeNbt", "()" + TAG), ("getIdentifier", "()Ljava/lang/String;"),
                                ("getSize", "()I"), ("getOrder", "()I"), ("useNativeGui", "()Z")],
-        "common.slottype.SlotType": [("from", "(" + TAG + ")Ltop/theillusivec4/curios/common/slottype/SlotType;")],
+        "common.slottype.SlotType": [("from", "(" + TAG + ")Ltop/theillusivec4/curios/api/type/ISlotType;")],
         "common.data.CuriosEntityManager": [("getEntitySlots", "(Lnet/minecraft/world/entity/EntityType;)Ljava/util/Map;")],
     }
     for suffix, checks in targets.items():
