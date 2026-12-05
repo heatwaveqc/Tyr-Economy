@@ -18,6 +18,11 @@ def run(*args):
     subprocess.run([sys.executable, *map(str, args)], cwd=ROOT, check=True)
 
 
+def pinned_jar(mods, slug):
+    pin = tomllib.loads((ROOT / 'dependencies/economy-source/mods' / (slug + '.pw.toml')).read_text(encoding='utf-8'))
+    return mods / pin['filename']
+
+
 def static(mods):
     # All former custom CI checks, including the complete Python discovery
     # suite (formerly partially repeated in a separate step).
@@ -30,7 +35,7 @@ def static(mods):
     run("tools/audit_native_emc_link_offline.py", str(mods) + "/projectexpansion-1.21.1-1.0.6.jar")
     run("tools/audit_repair_talisman_charm.py", str(mods) + "/ProjectE-1.21.1-PE1.1.0.jar", str(mods) + "/Apotheosis-1.21.1-8.9.0.jar")
     run("tools/audit_potion_charm_recipe.py", str(mods) + "/Apotheosis-1.21.1-8.9.0.jar")
-    run("tools/audit_multidose_flask_consumers.py", str(mods) + "/irons_spellbooks-1.21.1-3.16.3.jar", str(mods) + "/occultism-1.21.1-neoforge-1.227.0.jar", str(mods) + "/neovitae-1.21.1-1.1.54.jar")
+    run("tools/audit_multidose_flask_consumers.py", pinned_jar(mods, "irons-spells-n-spellbooks"), pinned_jar(mods, "occultism"), pinned_jar(mods, "neovitae"))
     run("tools/audit_valuation_hook_abi.py", str(mods))
     print("PASS Economy source, Python regressions and native provider ABI checks")
 

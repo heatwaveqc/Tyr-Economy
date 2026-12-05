@@ -66,7 +66,7 @@ def main() -> None:
         "GLASS_BOTTLE",
         "FillAlchemistCauldronRecipe",
     ):
-        require(irons, needle, "Iron's 3.16.3 unsafe generic cauldron fill")
+        require(irons, needle, "Iron's exact pinned unsafe generic cauldron fill")
 
     partner = javap(
         args.occultism,

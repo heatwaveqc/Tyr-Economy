@@ -11,7 +11,7 @@ import audit_multidose_flask_consumers as audit
 class MultidosePinTests(unittest.TestCase):
     def test_standalone_lock_location_and_filenames(self):
         for slug, name in (
-            ("irons-spells-n-spellbooks", "irons_spellbooks-1.21.1-3.16.3.jar"),
+            ("irons-spells-n-spellbooks", "irons_spellbooks-1.21.1-3.16.4.jar"),
             ("occultism", "occultism-1.21.1-neoforge-1.227.0.jar"),
             ("neovitae", "neovitae-1.21.1-1.1.54.jar"),
         ):

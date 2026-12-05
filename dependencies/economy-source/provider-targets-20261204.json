@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "status": "compile-validation-candidate-not-pack-freeze",
+  "tmm_matrix_revision": "dc983103d661a7903ae24697e6f84b8b7d11fad0",
+  "tmm_matrix_path": "docs/qa/provider-targets-20261204.json",
+  "tmm_binary_audit_run": 47465070833,
+  "tmm_binary_audit_job": 145499712132,
+  "selected": [
+    {
+      "slug": "curios",
+      "previous": "curios-neoforge-9.5.1+1.21.1.jar",
+      "filename": "curios-neoforge-9.6.1+1.21.1.jar",
+      "project": "vvuO3ImH",
+      "version": "8lywiRts",
+      "sha256": "84188457b9ef22e74113f1856fca7ffeb1195445627bfdf976f2e3006f0f3f5b",
+      "sha512": "da2b98fac6c9c01cddbc37e35392f9ba4ef430b580549297bfbff2f04632d31b63da66f5db281e28bc7828f7a0f31672c0a71008ac8f2f530fe43e78ae0c4bc0"
+    },
+    {
+      "slug": "cyclops-core",
+      "previous": "cyclopscore-1.21.1-neoforge-1.30.1.jar",
+      "filename": "cyclopscore-1.21.1-neoforge-1.30.2.jar",
+      "project": "Z9DM0LJ4",
+      "version": "mbABgx56",
+      "sha256": "c1108e0544e12d5ebb09c890e45fe412875b6a5844b36e8e08077aa6d1996034",
+      "sha512": "c5e7d8680963501908eec19b009e2f8b7265768a13f69bb4d581ad71d16c2e2aa11497da64ac7bae9a561009663fea7fc655a7029a68e3d2579a53f63419564b"
+    },
+    {
+      "slug": "evilcraft",
+      "previous": "evilcraft-1.21.1-neoforge-1.2.102.jar",
+      "filename": "evilcraft-1.21.1-neoforge-1.2.103.jar",
+      "project": "3ANq2btA",
+      "version": "Xq3b1K2q",
+      "sha256": "ae5cc1e7c01468cd7ab587007cb7e70d4cd406bc021c582ba177e02079ad5bc2",
+      "sha512": "10d3b323b695bcce153ef4dacad7c78c7589b03ddb5ef38c17463ec086b6066c033a84f243ecd4064dcc64ef8a8f9511d33a37b32050cc32dbd553353e032049"
+    },
+    {
+      "slug": "irons-lib",
+      "previous": "irons_lib-1.21.1-2.3.0.jar",
+      "filename": "irons_lib-1.21.1-2.4.0.jar",
+      "project": "9nfaJPtX",
+      "version": "26w23ufT",
+      "sha256": "bb283384114f1f872b982b2abceed073e69eb345451af2b14a966a532662a3cd",
+      "sha512": "48d6996d935be45c6da1013a493559fcc781d994662e4d51b8bf2086ae77e80f92831b885c5f413fd2640bad15b32abd935af327daabc9e8497dae1ec12027ed"
+    },
+    {
+      "slug": "irons-spells-n-spellbooks",
+      "previous": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "filename": "irons_spellbooks-1.21.1-3.16.4.jar",
+      "project": "s4OWxYQQ",
+      "version": "Gzh2DpBL",
+      "sha256": "c4db1ace9dc8b7440e53186c1f481d967af23a936abbcca372f6317cd354f9fd",
+      "sha512": "05309957ea3fee35c337b001b8a6d9d457a2d299f1c36ab376de18fae10a8d7ae61688b0a746ddde15667bab532627999e7c8ae140f23e9af721c4a0e642d957"
+    },
+    {
+      "slug": "just-another-witchery-remake",
+      "previous": "witchery-0.5.39+mc1.21.1.jar",
+      "filename": "witchery-0.5.42+mc1.21.1.jar",
+      "project": "LCO8KZvC",
+      "version": "CiFDLZF3",
+      "sha256": "9846513b24196a811e8230226fbbe54e922c480f101e557bee4a66d2f74415db",
+      "sha512": "ee9a6ef92a6e14a9a1d34ea99630502ccb08012af48b8207a1ba39fa2398dfc9872b4ffd51d96a3d20692b7d98d1562c2e8d4162be0b7f9adcb1215da6d978ea"
+    },
+    {
+      "slug": "puzzles-lib",
+      "previous": "PuzzlesLib-v21.1.60-mc1.21.1-NeoForge.jar",
+      "filename": "puzzleslib-v21.1.66-mc1.21.1+neoforge.jar",
+      "project": "QAGBst4M",
+      "version": "kmN5PWk9",
+      "sha256": "cb02de7e1d4a133746ec7b43a64eddc2cb621122cdc49e134a15272f456c31f2",
+      "sha512": "d265016586d39d7e0ac63b064fcad6fd64df79ce885ae81aa1d7a51ba32b4c6849c4b3021b563667eb392599512fe193adfa52b40d99a101ab411dd0b5c5d484"
+    },
+    {
+      "slug": "reliquary-reincarnations",
+      "previous": "reliquary-1.21.1-2.0.85.1599.jar",
+      "filename": "reliquary-1.21.1-2.0.87.1606.jar",
+      "project": "fQO83PId",
+      "version": "QVuRkPfR",
+      "sha256": "ce07bdd79e49690729f151e49a1c8288ebb4fdb86a6d70859678cd1683a90b9a",
+      "sha512": "284e55322f25add7ae594029b7a6cfb42208041972d44c8efeece3a663604aec392f48bced295df33b503631d74eb773eaf7e6939e4039d259f80f3c0f73e8ba"
+    }
+  ],
+  "held": [
+    {
+      "slug": "neovitae",
+      "filename": "neovitae-1.21.1-1.1.54.jar",
+      "excluded_candidate": "neovitae-1.21.1-1.1.55.jar",
+      "reason": "candidate_dependency_hold"
+    },
+    {
+      "slug": "project-expansion",
+      "filename": "projectexpansion-1.21.1-1.0.6.jar",
+      "excluded_candidate": "projectexpansion-1.21.1-2.0.1.jar",
+      "reason": "candidate_dependency_hold"
+    },
+    {
+      "slug": "theurgy",
+      "filename": "theurgy-1.21.1-neoforge-1.79.0.jar",
+      "excluded_candidate": "theurgy-1.21.1-neoforge-1.80.0.jar",
+      "reason": "candidate_dependency_hold"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 import hashlib
+import json
+import tomllib
 from pathlib import Path
 import tempfile
 import unittest
@@ -25,6 +27,29 @@ class CompileClasspathTests(unittest.TestCase):
         self.assertEqual(66, len(pins))
         self.assertEqual(66, len({p["filename"] for p in pins}))
         self.assertIn("Jade-1.21.1-NeoForge-15.10.6.jar", {p["filename"] for p in pins})
+
+    def test_tmm_candidate_provider_matrix_matches_committed_lock(self):
+        root = resolver.LOCAL_LOCK
+        manifest = json.loads((root / "provider-targets-20261204.json").read_text())
+        self.assertEqual(8, len(manifest["selected"]))
+        self.assertEqual(3, len(manifest["held"]))
+        self.assertEqual("compile-validation-candidate-not-pack-freeze", manifest["status"])
+        pins = resolver.read_lock(root)
+        files = {p["filename"]: p for p in pins}
+        for row in manifest["selected"]:
+            with self.subTest(slug=row["slug"]):
+                pin = tomllib.loads((root / "mods" / (row["slug"] + ".pw.toml")).read_text())
+                self.assertEqual(row["filename"], pin["filename"])
+                self.assertEqual(row["project"], pin["update"]["modrinth"]["mod-id"])
+                self.assertEqual(row["version"], pin["update"]["modrinth"]["version"])
+                self.assertEqual("sha512", pin["download"]["hash-format"])
+                self.assertEqual(row["sha512"], pin["download"]["hash"])
+                self.assertIn(row["filename"], files)
+                self.assertNotIn(row["previous"], files)
+        for row in manifest["held"]:
+            with self.subTest(slug=row["slug"]):
+                self.assertIn(row["filename"], files)
+                self.assertNotIn(row["excluded_candidate"], files)
 
     def test_explicit_root_and_order(self):
         with tempfile.TemporaryDirectory() as tmp:
