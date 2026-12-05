@@ -31,7 +31,15 @@ def verify_graph_ingress(jar):
     require_method(methods(jar, handler), handler, "map",
         "(Lnet/minecraft/server/ReloadableServerResources;Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/server/packs/resources/ResourceManager;)V",
         (("MappingConfig.usePregenerated:()Z", 1),))
-    print("PASS exact native denomination anchor and cache hook cardinality; no runtime activation")
+    for cls, selectors in (
+        ("moze_intel.projecte.gameObjs.EnumCollectorTier", (("getGenRate","()J"),("getStorage","()J"))),
+        ("moze_intel.projecte.gameObjs.EnumRelayTier", (("getChargeRate","()J"),("getStorage","()J"))),
+        ("moze_intel.projecte.gameObjs.items.KleinStar", (("getMaximumEmc","(Lnet/minecraft/world/item/ItemStack;)J"),)),
+    ):
+        found = methods(jar, cls)
+        for name, descriptor in selectors:
+            require_method(found, cls, name, descriptor)
+    print("PASS exact native denomination anchor, cache and PE tier/storage hook cardinality; no runtime activation")
 
 
 def scan(jar):
@@ -55,7 +63,8 @@ def scan(jar):
                 "EnumCollectorTier", "EnumRelayTier", "CollectorMK1BlockEntity", "CollectorMK2BlockEntity", "CollectorMK3BlockEntity",
                 "RelayMK1BlockEntity", "RelayMK2BlockEntity", "RelayMK3BlockEntity", "EmcBlockEntity",
                 "BlockEntityCollector", "BlockEntityRelay", "BlockEntityPowerFlower", "BlockEntityEMC", "BlockEntityEMCLink", "BlockEntityCondenserMK3",
-                "ItemCompressedCollector", "PowerFlowerCollector", "ItemMatterUpgrader", "BlockCollector", "BlockRelay", "BlockEMCLink"}:
+                "ItemCompressedCollector", "PowerFlowerCollector", "ItemMatterUpgrader", "BlockCollector", "BlockRelay", "BlockEMCLink",
+                "Matter", "Fuel", "IRelay", "IRelayBigInteger", "BlockEntityEMCLink$EMCHandler", "BlockEntityEMCLink$ItemHandler", "BlockEntityEMCLink$FluidHandler"}:
                 focus.append(cls)
         print("REVIEW denomination inventory", jar.name, json.dumps(groups), flush=True)
         print("REVIEW native EMC JSON members", jar.name, json.dumps(resources), flush=True)

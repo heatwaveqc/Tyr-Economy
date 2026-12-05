@@ -56,6 +56,29 @@ public final class OpExchange {
         return new Plan(count.multiply(emc), count.multiply(op).longValueExact());
     }
 
+    /** Physical OP rate/capacity derives from base EMC, never from
+     * already-scaled runtime tier throughput. */
+    public static long physicalLimit(long runtimeEmc, boolean forward, EmcDenomination scale) {
+        if (runtimeEmc < 0) throw new IllegalArgumentException("negative EMC limit");
+        return BigInteger.valueOf(runtimeEmc)
+                .multiply(BigInteger.valueOf(forward ? OP_PER_EMC_OUT : OP_PER_EMC_IN))
+                .divide(BigInteger.valueOf(scale.multiplier())).longValueExact();
+    }
+
+    public static long batchInput(boolean forward, EmcDenomination scale) {
+        BigInteger emc = BigInteger.valueOf(scale.multiplier());
+        BigInteger op = BigInteger.valueOf(forward ? OP_PER_EMC_OUT : OP_PER_EMC_IN);
+        return (forward ? emc : op).divide(emc.gcd(op)).longValueExact();
+    }
+
+    public static String ratioText(boolean forward, EmcDenomination scale) {
+        long input = batchInput(forward, scale);
+        long output = forward ? physicalLimit(input, true, scale)
+                : BigInteger.valueOf(input).multiply(BigInteger.valueOf(scale.multiplier()))
+                    .divide(BigInteger.valueOf(OP_PER_EMC_IN)).longValueExact();
+        return forward ? input + " EMC → " + output + " OP" : input + " OP → " + output + " EMC";
+    }
+
     private static Plan plan(BigInteger emcLimit, long opLimit, BigInteger budget, int opPerEmc) {
         Objects.requireNonNull(emcLimit);
         Objects.requireNonNull(budget);

@@ -1,6 +1,7 @@
 package io.github.heatwaveqc.tmm.economy.mixin;
 
 import io.github.heatwaveqc.tmm.economy.converter.OpExchange;
+import io.github.heatwaveqc.tmm.economy.ResourceRateConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
@@ -16,13 +17,18 @@ public abstract class OpConverterTierMixin {
     @Shadow public abstract long emcRate();
     @Shadow public abstract long emcCapacity();
 
+    @Inject(method = "emcRate()J", at = @At("RETURN"), cancellable = true)
+    private void tmm$scaleEmcRate(CallbackInfoReturnable<Long> cir) {
+        cir.setReturnValue(Math.multiplyExact(cir.getReturnValueJ(), (long) ResourceRateConfig.denomination().multiplier()));
+    }
+
     @Inject(method = "energyRate(Z)J", at = @At("HEAD"), cancellable = true)
     private void tmm$opRate(boolean toEnergy, CallbackInfoReturnable<Long> cir) {
-        if (toEnergy) cir.setReturnValue(Math.multiplyExact(emcRate(), (long) OpExchange.OP_PER_EMC_OUT));
+        cir.setReturnValue(OpExchange.physicalLimit(emcRate(), toEnergy, ResourceRateConfig.denomination()));
     }
 
     @Inject(method = "energyCapacity(Z)J", at = @At("HEAD"), cancellable = true)
     private void tmm$opCapacity(boolean toEnergy, CallbackInfoReturnable<Long> cir) {
-        if (toEnergy) cir.setReturnValue(Math.multiplyExact(emcCapacity(), (long) OpExchange.OP_PER_EMC_OUT));
+        cir.setReturnValue(OpExchange.physicalLimit(emcCapacity(), toEnergy, ResourceRateConfig.denomination()));
     }
 }

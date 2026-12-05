@@ -1,6 +1,7 @@
 package io.github.heatwaveqc.tmm.economy.mixin;
 
 import io.github.heatwaveqc.tmm.economy.converter.OpExchange;
+import io.github.heatwaveqc.tmm.economy.ResourceRateConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,11 +16,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class OpConverterConfigMixin {
     @Inject(method = "ratio()J", at = @At("HEAD"), cancellable = true)
     private static void tmm$forwardBatch(CallbackInfoReturnable<Long> cir) {
-        cir.setReturnValue(1L);
+        cir.setReturnValue(OpExchange.batchInput(true, ResourceRateConfig.denomination()));
     }
 
     @Inject(method = "reverseRatio()J", at = @At("HEAD"), cancellable = true)
     private static void tmm$reverseRate(CallbackInfoReturnable<Long> cir) {
-        cir.setReturnValue((long) OpExchange.OP_PER_EMC_IN);
+        cir.setReturnValue(OpExchange.batchInput(false, ResourceRateConfig.denomination()));
     }
 }

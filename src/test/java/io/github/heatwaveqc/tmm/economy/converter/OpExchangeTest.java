@@ -27,6 +27,18 @@ class OpExchangeTest {
         assertEquals(new OpExchange.Plan(n(0),0),OpExchange.reverse(249,n(100),n(16)));
         assertEquals(new OpExchange.Plan(n(1),250),OpExchange.reverse(5000,n(1),n(16)));
     }
+    @Test void physicalLimitsAndDisplayDoNotInflate() {
+        var scale = new io.github.heatwaveqc.tmm.economy.valuation.EmcDenomination(100);
+        assertEquals(16000, OpExchange.physicalLimit(10000,true,scale));
+        assertEquals(25000, OpExchange.physicalLimit(10000,false,scale));
+        assertEquals(5, OpExchange.batchInput(true,scale));
+        assertEquals(5, OpExchange.batchInput(false,scale));
+        assertEquals("5 EMC → 8 OP", OpExchange.ratioText(true,scale));
+        assertEquals("5 OP → 2 EMC", OpExchange.ratioText(false,scale));
+        assertThrows(ArithmeticException.class, () -> OpExchange.physicalLimit(Long.MAX_VALUE,true,
+            new io.github.heatwaveqc.tmm.economy.valuation.EmcDenomination(1)));
+    }
+
     @Test void expandedOpRatiosAndLoss() {
         var scale = new io.github.heatwaveqc.tmm.economy.valuation.EmcDenomination(100);
         assertEquals(new OpExchange.Plan(n(5),8), OpExchange.denominatedForward(n(5),8,n(5),scale));
