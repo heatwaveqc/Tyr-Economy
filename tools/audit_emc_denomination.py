@@ -32,6 +32,23 @@ def verify_graph_ingress(jar):
     require_method(methods(jar, handler), handler, "map",
         "(Lnet/minecraft/server/ReloadableServerResources;Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/server/packs/resources/ResourceManager;)V",
         (("MappingConfig.usePregenerated:()Z", 1),))
+    helper = "moze_intel.projecte.utils.EMCHelper"
+    require_method(methods(jar, helper), helper, "getEMCPerDurability",
+        "(Lnet/minecraft/world/item/ItemStack;)J",
+        (("IEMCProxy.getValue:(Lnet/minecraft/world/item/ItemStack;)J", 1),
+         ("Math.ceil:(D)D", 1), ("Math.max:(JJ)J", 1)))
+    # Read(false) must not deserialize a stale unit-denominated map.
+    cache = "moze_intel.projecte.emc.pregenerated.PregeneratedEMC"
+    read_desc = "(Lnet/minecraft/core/HolderLookup$Provider;Ljava/nio/file/Path;Z)Ljava/util/Optional;"
+    cache_methods = methods(jar, cache)
+    require_method(cache_methods, cache, "read", read_desc,
+        (("PECodecHelper.readFromFile:", 1), ("Optional.empty:()Ljava/util/Optional;", 1)))
+    read = cache_methods[("read", read_desc)]
+    if not re.search(r"(?m)^\s*0:\s+iload_2\s*\n\s*1:\s+ifeq\s+22\s*$", read):
+        raise ValueError("Unverified pregenerated cache false branch")
+    if not re.search(r"(?m)^\s*22:\s+invokestatic.*Optional.empty:", read):
+        raise ValueError("Pregenerated cache false branch does not return empty")
+    print("PASS repair mapped-value boundary and pregenerated cache false branch")
     for cls, selectors in (
         ("moze_intel.projecte.gameObjs.EnumCollectorTier", (("getGenRate","()J"),("getStorage","()J"))),
         ("moze_intel.projecte.gameObjs.EnumRelayTier", (("getChargeRate","()J"),("getStorage","()J"))),
@@ -193,7 +210,8 @@ def scan(jar):
                 "BlockEntityCollector", "BlockEntityRelay", "BlockEntityPowerFlower", "BlockEntityEMC", "BlockEntityEMCLink", "BlockEntityCondenserMK3",
                 "ItemCompressedCollector", "PowerFlowerCollector", "ItemMatterUpgrader", "BlockCollector", "BlockRelay", "BlockEMCLink",
                 "Matter", "Fuel", "IRelay", "IRelayBigInteger", "BlockEntityEMCLink$EMCHandler", "BlockEntityEMCLink$ItemHandler", "BlockEntityEMCLink$FluidHandler",
-                "DMFurnaceBlockEntity", "TimeWatch", "ItemPE", "EMCHelper", "PregeneratedEMC", "ItemStar", "ItemInfiniteFuel", "ItemInfiniteSteak", "CapabilityAlchemicalBookLocations$TeleportLocation", "PacketTeleportToLocation"}:
+                "DMFurnaceBlockEntity", "TimeWatch", "ItemPE", "EMCHelper", "PregeneratedEMC", "ItemStar", "ItemInfiniteFuel", "ItemInfiniteSteak", "CapabilityAlchemicalBookLocations$TeleportLocation", "PacketTeleportToLocation", "RecipesCovalenceRepair"} or (
+                    jar.name == PE and "/command" in name.lower() and any(token in data for token in (b"CustomEMCParser", b"setCustomEMC", b"EMCMappingHandler"))):
                 focus.append(cls)
         print("REVIEW denomination inventory", jar.name, json.dumps(groups), flush=True)
         print("REVIEW native EMC JSON members", jar.name, json.dumps(resources), flush=True)
@@ -209,8 +227,15 @@ def scan(jar):
             # Include full handler, declarations for other candidates, and selected
             # method bodies where units or quantization may cross the native boundary.
             print("REVIEW denomination class", cls, flush=True)
-            if cls.endswith((".EMCMappingHandler", ".Matter", ".Fuel", ".RelayMK1BlockEntity", ".RelayMK2BlockEntity", ".RelayMK3BlockEntity", ".KleinStar", ".DMFurnaceBlockEntity", ".ItemPE", ".EMCHelper", ".PregeneratedEMC", ".ItemStar", ".ItemInfiniteFuel", ".ItemInfiniteSteak", "$TeleportLocation", ".PacketTeleportToLocation")):
+            if cls.endswith((".EMCMappingHandler", ".Matter", ".Fuel", ".RelayMK1BlockEntity", ".RelayMK2BlockEntity", ".RelayMK3BlockEntity", ".KleinStar", ".DMFurnaceBlockEntity", ".ItemPE", ".EMCHelper", ".PregeneratedEMC", ".ItemStar", ".ItemInfiniteFuel", ".ItemInfiniteSteak", "$TeleportLocation", ".PacketTeleportToLocation", ".RecipesCovalenceRepair")) or (jar.name == PE and ".command" in cls.lower()):
                 print(out, flush=True)
+            elif cls.endswith((".CustomEMCMapper", ".CrTCustomEMCMapper")):
+                print(out, flush=True)
+                verbose = subprocess.run(["javap", "-v", "-p", "-classpath", str(jar), cls],
+                                         capture_output=True, text=True, check=True, timeout=40).stdout
+                print("REVIEW mapper method references", cls, flush=True)
+                print("\n".join(line for line in verbose.splitlines()
+                                if "REF_invoke" in line and ("setValue" in line or "forSelfAndEachElement" in line)), flush=True)
             else:
                 chunks = re.split(r"(?m)(?=^  \S.*(?:;|\{)$)", out)
                 for chunk in chunks:

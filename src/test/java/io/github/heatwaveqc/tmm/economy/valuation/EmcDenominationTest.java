@@ -95,6 +95,18 @@ class EmcDenominationTest {
         assertThrows(IllegalArgumentException.class, () -> SCALE.fixedFloatRate(Float.NaN));
     }
 
+    @Test void repairQuoteUsesNativeMappedValueWithExactCeiling() {
+        assertEquals(5, SCALE.repairCostPerDurability(1000, 200));
+        assertEquals(6, SCALE.repairCostPerDurability(1001, 200));
+        assertEquals(1, SCALE.repairCostPerDurability(100, 1561));
+        assertEquals(100, SCALE.repairCostPerDurability(0, 1561));
+        assertEquals(100, SCALE.repairCostPerDurability(-1, 1561));
+        assertEquals(100, SCALE.repairCostPerDurability(1000, 0));
+        assertEquals(Long.MAX_VALUE, SCALE.repairCostPerDurability(Long.MAX_VALUE, 1));
+        assertEquals(Long.MAX_VALUE / 2 + 1, SCALE.repairCostPerDurability(Long.MAX_VALUE, 2));
+        assertEquals(1, new EmcDenomination(1).repairCostPerDurability(0, 10));
+    }
+
     @Test void checkedBoundsAndLegacyIdentity() {
         assertThrows(IllegalArgumentException.class, () -> new EmcDenomination(0));
         assertThrows(IllegalArgumentException.class, () -> new EmcDenomination(-1));

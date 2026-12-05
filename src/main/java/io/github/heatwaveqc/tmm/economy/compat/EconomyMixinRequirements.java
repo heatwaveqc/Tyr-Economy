@@ -49,7 +49,7 @@ public final class EconomyMixinRequirements {
         add(rules, EconomyProviderPolicy::projectE,
             "GoetyProjectERemainderMixin", "ScrollKnowledgeMixin", "ScrollConsumeMixin", "ScrollQuickMoveMixin", "ScrollOutputMixin", "RelicTemplateMixin", "TomeTemplateMixin", "TomeMaterializationMixin", "TomeCondenserLockMixin", "StoredResourceGuardMixin");
         add(rules, EconomyProviderPolicy::denominationGraph,
-            "DenominationAnchorMixin", "DenominationCacheMixin",
+            "DenominationAnchorMixin", "DenominationCacheMixin", "DenominationRepairCostMixin",
             "DenominationCollectorTierMixin", "DenominationRelayTierMixin", "DenominationKleinStarMixin",
             "DenominationRelayBonusMixin", "DenominationMatterFurnaceMixin", "DenominationTimeWatchMixin",
             "DenominationDestructionCatalystMixin", "DenominationVolcaniteAmuletMixin", "DenominationHyperkineticLensMixin", "DenominationBodyStoneMixin", "DenominationSoulStoneMixin", "DenominationLifeStoneMixin", "DenominationHarvestGoddessMixin", "DenominationIgnitionMixin", "DenominationSWRGMixin",

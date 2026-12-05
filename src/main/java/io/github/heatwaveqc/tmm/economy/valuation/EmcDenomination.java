@@ -89,6 +89,14 @@ public record EmcDenomination(int multiplier) {
     public static final class TeleportCostOverflow extends ArithmeticException {
         public TeleportCostOverflow() { super("EMC cost exceeds native int ABI"); }
     }
+    /** Repair consumes already-mapped runtime EMC. Round its per-point price
+     * once in runtime units; the unmapped/non-damageable base fallback is
+     * independently denominated. Never multiply a mapped quote again. */
+    public long repairCostPerDurability(long mappedEmc, int durability) {
+        if (mappedEmc <= 0 || durability <= 0) return fixedCost(1);
+        long quotient = mappedEmc / durability;
+        return quotient + (mappedEmc % durability == 0 ? 0 : 1);
+    }
     public boolean useLegacyCache(boolean requested) { return multiplier == 1 && requested; }
 
     public void requireLegacyRuntime() {
