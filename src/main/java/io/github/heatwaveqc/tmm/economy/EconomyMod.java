@@ -11,6 +11,7 @@ import net.neoforged.fml.common.Mod;
 @Mod("tmm_economy")
 public final class EconomyMod {
     public EconomyMod(IEventBus bus) {
+        ResourceRateConfig.loadAtStartup(net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get());
         var versions = NeoForgeProviderVersions.runtime();
         // Enchanting/anvil registration belongs exclusively to Tyr Progression.
         if (EconomyProviderPolicy.shopStages(versions))

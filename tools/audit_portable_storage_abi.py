@@ -100,8 +100,8 @@ def audit(dir_path: Path) -> None:
                 if snippet not in signature:
                     raise AssertionError(f"{jarname}!{cls}: missing expected ABI: {snippet}")
             if cls.endswith("MiniHandbagItem"):
-            print("REVIEW Extra Botany native handbag payload", javap(jar, cls, code=True), sep="\n", flush=True)
-        if cls.endswith("MiniHandbagMenu"):
+                print("REVIEW Extra Botany native handbag payload", javap(jar, cls, code=True), sep="\n", flush=True)
+            if cls.endswith("MiniHandbagMenu"):
                 code = javap(jar, cls, code=True)
                 if "net/minecraft/world/inventory/Slot" not in code:
                     raise AssertionError("MiniHandbagMenu no longer constructs vanilla Slots")

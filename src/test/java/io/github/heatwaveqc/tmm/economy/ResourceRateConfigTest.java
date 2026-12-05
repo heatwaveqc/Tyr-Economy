@@ -1,0 +1,51 @@
+package io.github.heatwaveqc.tmm.economy;
+
+import java.io.StringReader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashMap;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import static org.junit.jupiter.api.Assertions.*;
+
+class ResourceRateConfigTest {
+    private static final String SAMPLE = "design/config/tyr-economy-resource-rates.json";
+
+    @Test void exactPackReferenceIsCompleteAndMatchesLegacy() throws Exception {
+        try (var reader = Files.newBufferedReader(Path.of(SAMPLE))) {
+            assertEquals(ResourceAccounting.defaultRates(), ResourceRateConfig.parse(reader));
+        }
+    }
+
+    @Test void completeConfigurationActuallyChangesMapperRateAndRestores() {
+        var defaults = ResourceAccounting.defaultRates();
+        var rates = new HashMap<>(defaults);
+        rates.put("tmm:ember","3/2");
+        try {
+            ResourceAccounting.configureAtStartup(rates);
+            assertEquals(3, ResourceAccounting.Rate.EMBER.of(2).emcUnits());
+            assertEquals(1, ResourceAccounting.Rate.EMBER.of(2).batches());
+            assertEquals(1, ResourceAccounting.Rate.MANA.of(20).emcUnits());
+        } finally {
+            ResourceAccounting.configureAtStartup(defaults);
+        }
+    }
+
+    @Test void rejectPartialMalformedUnknownAndInconsistentLinkedRate() throws Exception {
+        var sample = Files.readString(Path.of(SAMPLE));
+        for (String bad : new String[]{sample.replace("\"1/20\"", "\"1/0\""),
+                sample.replace("\"1/20\"", "\"1/21\""),
+                sample.replace("\"tmm:mana\"", "\"tmm:unknown\""),
+                sample.replace("\"tmm:mana\": \"1/20\",", ""),
+                sample.replace("\"tmm:mana\": \"1/20\",", "\"tmm:mana\": \"1/20\", \"tmm:mana\": \"1/20\","),
+                sample.replace("projecte:emc", "other:unit"),
+                sample.replace("\"1/20\"", "20")})
+            assertThrows(Exception.class, () -> ResourceRateConfig.parse(new StringReader(bad)));
+    }
+
+    @Test void invalidPresentFileFailsClosed(@TempDir Path dir) throws Exception {
+        ResourceRateConfig.loadAtStartup(dir);
+        Files.writeString(dir.resolve(ResourceRateConfig.FILE), "{}");
+        assertThrows(IllegalStateException.class, () -> ResourceRateConfig.loadAtStartup(dir));
+    }
+}

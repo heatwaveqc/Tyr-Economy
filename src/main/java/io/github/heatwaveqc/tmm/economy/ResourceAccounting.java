@@ -26,22 +26,29 @@ public final class ResourceAccounting {
         public Cost ofDecimal(double units) { return LegacyResourceProfile.quote(this, ValuationAmount.decimal(units)); }
         public Cost of(long units) { return LegacyResourceProfile.quote(this, ValuationAmount.of(units)); }
     }
-    /**
-     * Explicit compatibility profile for current TMM recipe mappers. Rates are
-     * unchanged; their future migration into pack data is a separate slice.
-     * No global selection of a market profile can affect native EMC conversion.
-     */
+    /** One complete startup configuration; native mappers share the same
+     * immutable profile for the lifetime of the process. */
+    static Map<String,String> defaultRates() {
+        var rates = new HashMap<String,String>();
+        for (Rate rate : Rate.values())
+            rates.put(rate.resourceId(), rate.numerator + "/" + rate.denominator);
+        return Map.copyOf(rates);
+    }
+    static void configureAtStartup(Map<String,String> rates) {
+        LegacyResourceProfile.configure(ResourceRateConfig.validate(rates));
+    }
+    /** No global market-profile selection can affect native EMC conversion. */
     private static final class LegacyResourceProfile {
         private static final String ID = "tmm:legacy_resource_emc";
         private static final ValuationProfiles<ResourceRateProvider.Debit> PROFILES = create();
         private static ValuationProfiles<ResourceRateProvider.Debit> create() {
             var profiles = new ValuationProfiles<ResourceRateProvider.Debit>();
             profiles.register(ResourceRateProvider.ID, new ResourceRateProvider());
-            var rates = new HashMap<String,String>();
-            for (Rate rate : Rate.values())
-                rates.put(rate.resourceId(), rate.numerator + "/" + rate.denominator);
-            profiles.reload(Map.of(ID, new ValuationProfiles.Definition(ResourceRateProvider.ID, "projecte:emc", rates)));
+            profiles.reload(Map.of(ID, new ValuationProfiles.Definition(ResourceRateProvider.ID, "projecte:emc", defaultRates())));
             return profiles;
+        }
+        static void configure(Map<String,String> rates) {
+            PROFILES.reload(Map.of(ID, new ValuationProfiles.Definition(ResourceRateProvider.ID, "projecte:emc", rates)));
         }
         static Cost quote(Rate rate, ValuationAmount quantity) {
             var value = PROFILES.quote(ID, new ResourceRateProvider.Debit(rate.resourceId(), quantity)).value();
