@@ -1,0 +1,50 @@
+{
+  "candidate_targets": [
+    "main"
+  ],
+  "candidate_workflow": "module-ci.yml",
+  "dashboard_issue": 9,
+  "default_branch": "main",
+  "ledger_issue": 15,
+  "ordinary_policy": {
+    "main": {
+      "scope": "production-v1",
+      "workflows": {
+        "module-ci.yml": {
+          "allowed_skipped": [],
+          "blob": "a7a91d77521ec8cb95b44ead68c9ed57e7caff34",
+          "jobs": [
+            "module / verify",
+            "compile-and-test"
+          ]
+        }
+      }
+    }
+  },
+  "packwiz_targets": [],
+  "publishers": [
+    "heatwaveqc"
+  ],
+  "queue_workflow": "integration-inventory.yml",
+  "receipt_policy": {
+    "main": {
+      "fields": [
+        "identity",
+        "freshness"
+      ],
+      "job": "module / verify",
+      "steps": [
+        "Checkout exact candidate",
+        "Verify checkout and toolchain selection",
+        "Compile, run module checks, build local JAR",
+        "Verify tests, JAR metadata and record artifact provenance",
+        "Retain verification evidence"
+      ]
+    }
+  },
+  "repository": "heatwaveqc/Tyr-Economy",
+  "schema": 1,
+  "targets": [
+    "main"
+  ]
+}
