@@ -57,6 +57,69 @@ Repository variable `TYR_NATIVE_INTEGRATION_ENABLED` is verified **unset**, repr
       "verified_by": "heatwaveqc",
       "workstream": "Codex Standards #103 administrative rollout"
     },
+    "actions.variable.TYR_RELEASE_ENABLED": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Economy/issues/6",
+      "evidence": "https://github.com/heatwaveqc/Tyr-Economy/issues/6#issuecomment-7442680185",
+      "kind": "nonsecret",
+      "value": "true",
+      "verified_at": "2026-12-05T17:58:02Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Codex Economy #6 publishing environment correction"
+    },
+    "environment.tyr-release.setting.allowed_deployment_ref": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Economy/issues/6",
+      "evidence": "https://github.com/heatwaveqc/Tyr-Economy/issues/6#issuecomment-7442680185",
+      "kind": "nonsecret",
+      "value": "main",
+      "verified_at": "2026-12-05T17:58:02Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Codex Economy #6 publishing environment correction"
+    },
+    "environment.tyr-release.setting.allowed_deployment_ref_type": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Economy/issues/6",
+      "evidence": "https://github.com/heatwaveqc/Tyr-Economy/issues/6#issuecomment-7442680185",
+      "kind": "nonsecret",
+      "value": "branch",
+      "verified_at": "2026-12-05T17:58:02Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Codex Economy #6 publishing environment correction"
+    },
+    "environment.tyr-release.setting.can_admins_bypass": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Economy/issues/6",
+      "evidence": "https://github.com/heatwaveqc/Tyr-Economy/issues/6#issuecomment-7442680185",
+      "kind": "nonsecret",
+      "value": true,
+      "verified_at": "2026-12-05T17:58:02Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Codex Economy #6 publishing environment correction"
+    },
+    "environment.tyr-release.setting.custom_branch_policies": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Economy/issues/6",
+      "evidence": "https://github.com/heatwaveqc/Tyr-Economy/issues/6#issuecomment-7442680185",
+      "kind": "nonsecret",
+      "value": true,
+      "verified_at": "2026-12-05T17:58:02Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Codex Economy #6 publishing environment correction"
+    },
+    "environment.tyr-release.setting.exists": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Economy/issues/6",
+      "evidence": "https://github.com/heatwaveqc/Tyr-Economy/issues/6#issuecomment-7442680185",
+      "kind": "nonsecret",
+      "value": true,
+      "verified_at": "2026-12-05T17:58:02Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Codex Economy #6 publishing environment correction"
+    },
+    "environment.tyr-release.setting.protected_branches": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Economy/issues/6",
+      "evidence": "https://github.com/heatwaveqc/Tyr-Economy/issues/6#issuecomment-7442680185",
+      "kind": "nonsecret",
+      "value": false,
+      "verified_at": "2026-12-05T17:58:02Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Codex Economy #6 publishing environment correction"
+    },
     "repository.allow_auto_merge": {
       "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
       "evidence": "https://github.com/heatwaveqc/Tyr-Economy/issues/9#issuecomment-7426368875",
@@ -83,6 +146,15 @@ Repository variable `TYR_NATIVE_INTEGRATION_ENABLED` is verified **unset**, repr
       "verified_at": "2026-12-04T22:48:55Z",
       "verified_by": "heatwaveqc",
       "workstream": "Codex Standards #103 administrative rollout"
+    },
+    "repository.immutable_releases_enabled": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Economy/issues/6",
+      "evidence": "https://github.com/heatwaveqc/Tyr-Economy/issues/6#issuecomment-7442680185",
+      "kind": "nonsecret",
+      "value": true,
+      "verified_at": "2026-12-05T17:58:02Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Codex Economy #6 publishing environment correction"
     }
   }
 }
@@ -177,3 +249,17 @@ Observed workflow ID `437623696`, path `.github/workflows/economy-module-ci.yml`
 Administrative settings are ready for integrator adoption; the missing-protection gap is resolved. Existing product gate uses `Checkout exact Economy candidate` and `candidate=%H tree=%T parents=%P`. Local integrator must ensure reviewed shared-profile identity compatibility while preserving `compile-and-test` and independent product validation. No gate was renamed or weakened. Control/ledger identity, exact allowed paths, QA map, thin caller and shadow/native/replay/revocation acceptance remain local workstream obligations.
 
 Governance `613440fc962af4b7649c81b0d2ac270ef9634b84`; executable source pin `cdcb79e1dbd68929de0bd49c0c6af2f55e9be8f4`. [Installation contract](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/613440fc962af4b7649c81b0d2ac270ef9634b84/docs/integration-consumer-installation.md). Reconcile mirror/config on actual settings changes; no native activation or game/release acceptance is asserted.
+
+
+## Publishing safeguards — verified 2026-12-05
+
+The prior 2026-12-04 readback above covered integration settings only. [Economy #6 correction](https://github.com/heatwaveqc/Tyr-Economy/issues/6#issuecomment-7442680185) completes the missing release-environment configuration. Live owner-local readback at **2026-12-05T17:58:02Z**, identity heatwaveqc, source `2fed3caba779804f9a19334187cdb5b42fc56314`:
+
+- `tyr-release` environment ID `29698217717` exists.
+- Custom deployment branch policy enabled, protected-branches selector false; exactly one permitted **branch main**, no tag/wildcard policy. Branch-policy ID `69662011`.
+- Protection rules contain the native branch-policy rule only; no added reviewer/wait requirement, matching the existing single-owner release-provisioning baseline. Native environment `can_admins_bypass` is true (default); this is distinct from the unchanged no-bypass main ruleset. Do not claim administrator-proof environment enforcement.
+- Immutable releases were already enabled and remain enabled.
+- Repository `TYR_RELEASE_ENABLED` was already string true and remains true; it was not enabled by this correction. No secret values were accessed or mirrored; no release environment secrets/variables are required by the pinned reusable release contract.
+- Existing Module release caller is on main, pinned to Standards `1e1e3985e6ae33bf95cacb5b7404302c7cbce9f8`, module CI pin `a7d47e9fabad6511c7e1958d24a6c1c1f7a18d22`. Exact-main CI47549326562 module/wrapper succeeded at this source. Standing rights/retained Botania terms remain in #4 and #6; settings do not replace source/rights/version/CI review.
+
+The owner-local change created only the missing environment and its main-only branch policy. No workflow/source, secret, enablement flag, release, tag, draft or asset was changed. No build, stage or publication dispatched. Product staging requires its separate exact-run authorization; public publication and subsequent artifact verification remain separate gates.
