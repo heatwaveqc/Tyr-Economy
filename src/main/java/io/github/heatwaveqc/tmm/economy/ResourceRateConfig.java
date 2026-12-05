@@ -2,6 +2,7 @@ package io.github.heatwaveqc.tmm.economy;
 
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
+import io.github.heatwaveqc.tmm.economy.valuation.EmcDenomination;
 import java.io.IOException;
 import java.io.Reader;
 import java.math.BigInteger;
@@ -39,6 +40,7 @@ public final class ResourceRateConfig {
         reader.setLenient(false);
         Set<String> seen = new HashSet<>();
         String profile = null, unit = null;
+        EmcDenomination denomination = new EmcDenomination(1);
         Map<String,String> rates = new HashMap<>();
         reader.beginObject();
         while (reader.hasNext()) {
@@ -47,6 +49,14 @@ public final class ResourceRateConfig {
             switch (key) {
                 case "profile" -> profile = string(reader);
                 case "unit" -> unit = string(reader);
+                case "denomination_multiplier" -> {
+                    if (reader.peek() != JsonToken.NUMBER)
+                        throw new IllegalArgumentException("Expected positive integer denomination_multiplier");
+                    String raw = reader.nextString();
+                    if (!raw.matches("[1-9][0-9]{0,9}"))
+                        throw new IllegalArgumentException("Expected positive integer denomination_multiplier");
+                    denomination = new EmcDenomination(Integer.parseInt(raw));
+                }
                 case "settings" -> {
                     reader.beginObject();
                     while (reader.hasNext()) {
@@ -60,9 +70,12 @@ public final class ResourceRateConfig {
             }
         }
         reader.endObject();
-        if (reader.peek() != JsonToken.END_DOCUMENT || !seen.equals(Set.of("profile","unit","settings"))
+        if (reader.peek() != JsonToken.END_DOCUMENT || !seen.containsAll(Set.of("profile","unit","settings"))
                 || !"tmm:legacy_resource_emc".equals(profile) || !"projecte:emc".equals(unit))
             throw new IllegalArgumentException("Expected exact native EMC resource profile and unit");
+        // Never activate a mixed denomination while native graph, generation,
+        // storage and save-state surfaces are not yet wired and reviewed (#12).
+        denomination.requireLegacyRuntime();
         return validate(rates);
     }
 

@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Exact pinned provider denomination surface inventory; no mod execution.
+Reports candidate classes and native mapping/quantization paths for #12.
+A census is not proof of complete coverage or compatible injection.
+"""
+import json
+import re
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+from audit_valuation_hook_abi import PE, EXP, verify_pin
+
+SURFACES = {
+    "mapping": (b"EMCMappingHandler", b"IMappingCollector", b"setValueBefore", b"setValueAfter", b"addConversion", b"CustomEMC", b"Fraction", b"BigFraction"),
+    "generation": (b"Collector", b"Relay", b"emcPerTick", b"emcGen", b"getEmcGen", b"getGeneration"),
+    "storage": (b"getStoredEmc", b"getEMC", b"getEmc", b"setEmc", b"getMaxEmc", b"getMaximumEmc", b"maxEmc", b"KleinStar"),
+    "conversion": (b"getSellValue", b"getEmcValue", b"reverseRatio", b"emcPerEnergy", b"energyPerEmc"),
+    "persistence": (b"CompoundTag", b"serializeNBT", b"deserializeNBT", b"saveAdditional", b"loadAdditional"),
+}
+FOCUS = re.compile(r"(EMCMappingHandler|.*MappingCollector.*|.*GraphMapper.*|.*CustomEMC.*|.*APICustomEMC.*|.*Default.*EMC.*|.*Default.*Mapper.*|.*Fraction.*|.*EMCMapper.*|.*CollectorBlockEntity.*|.*RelayBlockEntity.*|.*KleinStar.*|.*Config.*|.*EMCStorage.*|.*EmcStorage.*)$")
+
+
+def scan(jar):
+    with zipfile.ZipFile(jar) as z:
+        groups = {key: [] for key in SURFACES}
+        focus = []
+        resources = []
+        for name in sorted(z.namelist()):
+            if name.endswith(".json") and "emc" in name.lower():
+                resources.append(name)
+            if not name.endswith(".class") or name.startswith("META-INF/"):
+                continue
+            data = z.read(name)
+            cls = name.removesuffix(".class").replace("/", ".")
+            for key, needles in SURFACES.items():
+                if any(n in data for n in needles):
+                    groups[key].append(cls)
+            if FOCUS.fullmatch(cls.rsplit(".", 1)[-1]):
+                focus.append(cls)
+        print("REVIEW denomination inventory", jar.name, json.dumps(groups), flush=True)
+        print("REVIEW native EMC JSON members", jar.name, json.dumps(resources), flush=True)
+        for name in resources:
+            raw = z.read(name)
+            if len(raw) <= 1200:
+                print("REVIEW native EMC resource", name, raw.decode("utf-8", errors="replace"), flush=True)
+        if jar.name == PE and not any(c.endswith(".EMCMappingHandler") for c in focus):
+            raise ValueError("Missing exact PE mapping handler")
+        for cls in focus:
+            out = subprocess.run(["javap", "-p", "-s", "-c", "-classpath", str(jar), cls],
+                                 capture_output=True, text=True, check=True, timeout=40).stdout
+            # Include full handler, declarations for other candidates, and selected
+            # method bodies where units or quantization may cross the native boundary.
+            print("REVIEW denomination class", cls, flush=True)
+            if cls.endswith(".EMCMappingHandler"):
+                print(out, flush=True)
+            else:
+                chunks = re.split(r"(?m)(?=^  \S.*(?:;|\{)$)", out)
+                for chunk in chunks:
+                    if len(chunk.splitlines()) <= 3 or re.search(
+                        r"setValueBefore|setValueAfter|addConversion|Fraction|longValue|intValue|"
+                        r"getEmc|setEmc|EMC|emc|KleinStar|Collector|Relay", chunk):
+                        print(chunk[:14000], flush=True)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: audit_emc_denomination.py <hash-verified-mods-dir>")
+    directory = Path(sys.argv[1])
+    for name in (PE, EXP):
+        scan(verify_pin(directory, name))
+    print("TYPE A denomination census only: non-unit runtime activation remains held (#12).")

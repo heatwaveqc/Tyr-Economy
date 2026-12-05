@@ -1,6 +1,7 @@
 {
   "profile": "tmm:legacy_resource_emc",
   "unit": "projecte:emc",
+  "denomination_multiplier": 1,
   "settings": {
     "tmm:mana": "1/20",
     "tmm:fe": "1/200",

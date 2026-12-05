@@ -59,6 +59,18 @@ class ResourceRateConfigTest {
         }
     }
 
+    @Test void denominationConfigurationRejectsIncompleteCutover() throws Exception {
+        var sample = Files.readString(Path.of(SAMPLE));
+        assertEquals(ResourceAccounting.defaultRates(), ResourceRateConfig.parse(new StringReader(sample)));
+        for (String bad : new String[]{"0", "-1", "100", "1.5", "\"100\"", "2147483648"}) {
+            String explicit = sample.replace("\"denomination_multiplier\": 1", "\"denomination_multiplier\": " + bad);
+            assertNotEquals(sample, explicit);
+            assertThrows(Exception.class, () -> ResourceRateConfig.parse(new StringReader(explicit)));
+        }
+        assertEquals(ResourceAccounting.defaultRates(), ResourceRateConfig.parse(new StringReader(
+                sample.replace("  \"denomination_multiplier\": 1,\n", ""))));
+    }
+
     @Test void invalidPresentFileFailsClosed(@TempDir Path dir) throws Exception {
         assertFalse(ResourceRateConfig.loadAtStartup(dir));
         Files.writeString(dir.resolve(ResourceRateConfig.FILE), "{}");

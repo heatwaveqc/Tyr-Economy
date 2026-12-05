@@ -52,6 +52,7 @@ def static(mods):
     run("tools/audit_potion_charm_recipe.py", str(mods) + "/Apotheosis-1.21.1-8.9.0.jar")
     run("tools/audit_multidose_flask_consumers.py", pinned_jar(mods, "irons-spells-n-spellbooks"), pinned_jar(mods, "occultism"), pinned_jar(mods, "neovitae"))
     run("tools/audit_valuation_hook_abi.py", str(mods))
+    run("tools/audit_emc_denomination.py", str(mods))
     print("PASS Economy source, Python regressions and native provider ABI checks")
 
 
