@@ -64,6 +64,20 @@ class CompileClasspathTests(unittest.TestCase):
                     self.assertEqual(row["version"], update["version"])
                 algo = pin["download"]["hash-format"]
                 self.assertEqual(row["hashes"][algo], pin["download"]["hash"])
+        staged = manifest["staged_refresh"]
+        self.assertEqual("compile-validation-only", staged["status"])
+        self.assertEqual(9, len(staged["selected"]))
+        self.assertEqual(9, len({row["slug"] for row in staged["selected"]}))
+        for row in staged["selected"]:
+            with self.subTest(slug=row["slug"]):
+                pin = tomllib.loads((root / "mods" / (row["slug"] + ".pw.toml")).read_text())
+                self.assertEqual(row["filename"], pin["filename"])
+                self.assertIn(row["filename"], files)
+                self.assertNotIn(row["previous"], files)
+                self.assertEqual("curseforge", row["provider"])
+                self.assertEqual(row["project"], str(pin["update"]["curseforge"]["project-id"]))
+                self.assertEqual(row["version"], str(pin["update"]["curseforge"]["file-id"]))
+                self.assertEqual(row["hashes"][pin["download"]["hash-format"]], pin["download"]["hash"])
         for row in manifest["held"]:
             with self.subTest(slug=row["slug"]):
                 self.assertIn(row["filename"], files)

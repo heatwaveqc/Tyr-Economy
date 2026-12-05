@@ -2548,7 +2548,7 @@ metafile = true
 
 [[files]]
 file = "mods/architectury-api.pw.toml"
-hash = "657a01a86bbf8617e4726c77df08f708e43a3db12db74b837eebd8eb1d93faae"
+hash = "9b071c135cdf37882bfa5e49e5f23f39edb157553452128c1006ca092208f2cd"
 metafile = true
 
 [[files]]
@@ -2583,7 +2583,7 @@ metafile = true
 
 [[files]]
 file = "mods/ars-nouveau.pw.toml"
-hash = "13dc68f3429beff58fd9d02b2d48318087fc7e1281163587f07df40fd1e6a44a"
+hash = "5d47d17009cf1e42cd7a0ec5573733dea4bc7e6a4ee958ac9651b74c69ff6c85"
 metafile = true
 
 [[files]]
@@ -2968,12 +2968,12 @@ metafile = true
 
 [[files]]
 file = "mods/ftb-library-forge.pw.toml"
-hash = "df64ca595f6f0f79e3a4a844fd0a887b44f5e007f5deb9ac011b5cf67b3a2127"
+hash = "2175912dcfbdb563c8684fcb0fc4304b8a9c95790cfa5835005b3aad03486292"
 metafile = true
 
 [[files]]
 file = "mods/ftb-quests-forge.pw.toml"
-hash = "ce69874826195a0aed63a54128c8656b80e564cd32db59c1f9cfe3367150fd5e"
+hash = "b23520d601dc9cc0498373c908113fb422f2bc777724158a8d055346d248e973"
 metafile = true
 
 [[files]]
@@ -3003,7 +3003,7 @@ metafile = true
 
 [[files]]
 file = "mods/geckolib.pw.toml"
-hash = "4cf7eb494f48576e28895ee5f362878f95c6bad65372666106140fdae82d0c4c"
+hash = "26d27a50db414e5d7bc8227b670e6079c12865e6003d37c4906d3ef36927a161"
 metafile = true
 
 [[files]]
@@ -3033,7 +3033,7 @@ metafile = true
 
 [[files]]
 file = "mods/hammer-lib.pw.toml"
-hash = "1e43aa344f623cf2fa46e0ec8b5afeb28e629310faf754b20f8ad58e54746d8e"
+hash = "2f03dc851b688415b3b0147e0d375e1ca0ae30796423ad693fee5a57ae31f75e"
 metafile = true
 
 [[files]]
@@ -3238,7 +3238,7 @@ metafile = true
 
 [[files]]
 file = "mods/modonomicon.pw.toml"
-hash = "1f4795c499834ae0728af24e31a645ff281555255eaf0945571502e35493ef32"
+hash = "621ec07d4d632743fdbd7aa3464ce16a2582f0f2968ec92123d37e4629e26418"
 metafile = true
 
 [[files]]
@@ -3463,7 +3463,7 @@ metafile = true
 
 [[files]]
 file = "mods/replication.pw.toml"
-hash = "93bca87a0adcabe6dab9fb8302d65a3a54742df555d8855f4fe12cba6758526f"
+hash = "7d507ecd520fba99d82589b26a8574b6c64ded268a366e76ac0e207c8c2a732b"
 metafile = true
 
 [[files]]
@@ -3613,7 +3613,7 @@ metafile = true
 
 [[files]]
 file = "mods/titanium.pw.toml"
-hash = "1b2e04e6d7ecdc77dd2a0396a1b592309013aa72eb4811ec0f52959cac995c99"
+hash = "595c119bca213feee46d0d99b8b8a35d463012efb16479d3cd3a97cc7905925f"
 metafile = true
 
 [[files]]
