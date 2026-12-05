@@ -38,6 +38,7 @@ def candidate_evidence(mods):
 
 def static(mods):
     candidate_evidence(mods)
+    run("tools/audit_magic_provider_delta.py", str(mods))
     # All former custom CI checks, including the complete Python discovery
     # suite (formerly partially repeated in a separate step).
     run("tools/verify_converter_contract.py")

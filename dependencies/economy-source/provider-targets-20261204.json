@@ -102,10 +102,11 @@
       "project": "1725641",
       "version": "10043802",
       "hashes": {
-        "sha1": "38f496e47649a026ca564f08518ac5b53d53e0af"
+        "sha1": "38f496e47649a026ca564f08518ac5b53d53e0af",
+        "sha256": "e462f9da2b32d9dbad44ad7947c82b032fd3969bd56bc6815ff6d8aa11210bf9"
       },
       "survey_status": "candidate_dependency_hold",
-      "evidence": "provider-advertised, owner-directed targeted compatibility validation; native closure not approved"
+      "evidence": "owner-supplied Drive SHA256 corroborated by Economy exact candidate Module CI 47470925603/job145519012000; native closure still pending"
     },
     {
       "slug": "neovitae",
@@ -116,13 +117,76 @@
       "version": "BbmpgYXw",
       "hashes": {
         "sha1": "59660508e4328579f847aa848475ae9249d5464f",
-        "sha512": "6384cacfcc0d4a57eefe3e02972dc5642ff7a3ad6ad43554fa0407e573c5ee87d49da2207bdedc02424eba15d058fca4cb22e6f68c7d4ae4be08faafb3097d88"
+        "sha512": "6384cacfcc0d4a57eefe3e02972dc5642ff7a3ad6ad43554fa0407e573c5ee87d49da2207bdedc02424eba15d058fca4cb22e6f68c7d4ae4be08faafb3097d88",
+        "sha256": "b151a085eeb65e147d4f45f138faa774096d9139ef5953ddd2d0cd2755ffaff3"
       },
       "survey_status": "candidate_dependency_hold",
-      "evidence": "provider-advertised, owner-directed targeted compatibility validation; native closure not approved"
+      "evidence": "owner-supplied Drive SHA256 corroborated by Economy exact candidate Module CI 47470925603/job145519012000; native closure still pending"
     }
   ],
   "additional_matrix_revision": "5b99a62e2933b272acfbfe630d2609edbbeca68a",
   "additional_matrix_path": "docs/qa/provider-targets-20261204-authenticated.json",
-  "additional_matrix_run": 47467291661
+  "additional_matrix_run": 47467291661,
+  "research": {
+    "url": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/1035#issuecomment-7430855270",
+    "hosted_candidate": "8f4a8c3729f595710b5aa545b24594b4ee4ed1bc",
+    "run": 47470925603,
+    "job": 145519012000,
+    "pairs": {
+      "botania-revived": {
+        "old": {
+          "filename": "Botania-Revived-1.21.1-2.0.2-NeoForge.jar",
+          "download": {
+            "hash-format": "sha256",
+            "hash": "abd5b0feef60318e3ba0029fe1c7d00fdf1a9d1f300f178e9d10425d55ede62d",
+            "mode": "metadata:curseforge"
+          },
+          "update": {
+            "curseforge": {
+              "project-id": 1725641,
+              "file-id": 9577651
+            }
+          }
+        },
+        "candidate_sha256": "e462f9da2b32d9dbad44ad7947c82b032fd3969bd56bc6815ff6d8aa11210bf9",
+        "prefix": "velrondevs.botania",
+        "source": [
+          "BotaniaManaMapper.java",
+          "BotaniaPetalMapper.java",
+          "BotaniaPureDaisyMapper.java",
+          "converter/ManaConverters.java"
+        ],
+        "expected_class_delta": [
+          1686,
+          1612,
+          74,
+          18,
+          0
+        ]
+      },
+      "neovitae": {
+        "old": {
+          "filename": "neovitae-1.21.1-1.1.54.jar",
+          "download": {
+            "hash-format": "sha256",
+            "hash": "6a62fc0e6574d09071779548ae5ea23209b51e3db44f755d944cc2b8f803d08c",
+            "url": "https://cdn.modrinth.com/data/rvaW4C93/versions/AMCHcyqH/neovitae-1.21.1-1.1.54.jar"
+          }
+        },
+        "candidate_sha256": "b151a085eeb65e147d4f45f138faa774096d9139ef5953ddd2d0cd2755ffaff3",
+        "prefix": "com.breakinblocks.neovitae",
+        "source": [
+          "NeoVitaeAlchemyMapper.java",
+          "NeoVitaeIndustryMapper.java"
+        ],
+        "expected_class_delta": [
+          1263,
+          1259,
+          4,
+          1,
+          0
+        ]
+      }
+    }
+  }
 }
