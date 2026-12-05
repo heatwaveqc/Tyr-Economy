@@ -10,6 +10,9 @@ public final class EconomyProviderPolicy {
     private EconomyProviderPolicy() {}
     public static boolean projectE(ProviderVersions v) { return v.present("projecte"); }
     public static boolean denominationGraph(ProviderVersions v) { return v.exact("projecte", "1.1.0"); }
+    public static boolean denominationExpansion(ProviderVersions v) {
+        return denominationGraph(v) && v.exact("projectexpansion", "1.0.6");
+    }
     public static boolean expansion(ProviderVersions v) { return projectE(v) && v.present("projectexpansion"); }
     public static boolean energy(ProviderVersions v) { return projectE(v) && v.exact("projecte_energy", "0.1.4"); }
     public static boolean manaConverter(ProviderVersions v) { return projectE(v) && v.present("botania"); }

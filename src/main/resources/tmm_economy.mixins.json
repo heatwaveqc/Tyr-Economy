@@ -29,6 +29,8 @@
     "DenominationCollectorTierMixin",
     "DenominationRelayTierMixin",
     "DenominationKleinStarMixin",
+    "DenominationExpansionMatterMixin",
+    "DenominationPowerFlowerCapacityMixin",
     "RepairTalismanCharmMixin",
     "ApotheosisPotionCharmRecipeMixin",
     "ApotheosisPotionCharmEligibilityMixin",

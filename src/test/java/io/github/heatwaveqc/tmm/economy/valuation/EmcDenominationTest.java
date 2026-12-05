@@ -47,6 +47,18 @@ class EmcDenominationTest {
         assertFalse(new EmcDenomination(1).useLegacyCache(false));
     }
 
+    @Test void expansionRatesScaleBeforeNativeDecimalTruncation() {
+        assertEquals(BigInteger.valueOf(150), SCALE.quantizeRate(new java.math.BigDecimal("1.50")));
+        assertEquals(BigInteger.valueOf(5), SCALE.quantizeRate(new java.math.BigDecimal("0.05")));
+        assertEquals(BigInteger.ZERO, SCALE.quantizeRate(java.math.BigDecimal.ZERO));
+        assertEquals(BigInteger.ONE, new EmcDenomination(1).quantizeRate(new java.math.BigDecimal("1.50")));
+        assertThrows(IllegalArgumentException.class, () -> SCALE.quantizeRate(new java.math.BigDecimal("-1")));
+        var huge = new java.math.BigDecimal("9223372036854775807");
+        assertEquals(huge.toBigIntegerExact().multiply(BigInteger.valueOf(100)), SCALE.quantizeRate(huge));
+        // Derived capacity and tick adapters receive the already-native value.
+        assertEquals(BigInteger.valueOf(9000), SCALE.quantizeRate(new java.math.BigDecimal("1.5")).multiply(BigInteger.valueOf(60)));
+    }
+
     @Test void checkedBoundsAndLegacyIdentity() {
         assertThrows(IllegalArgumentException.class, () -> new EmcDenomination(0));
         assertThrows(IllegalArgumentException.class, () -> new EmcDenomination(-1));

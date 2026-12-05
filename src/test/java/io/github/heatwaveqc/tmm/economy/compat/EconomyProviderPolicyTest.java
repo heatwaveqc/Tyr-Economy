@@ -23,7 +23,7 @@ class EconomyProviderPolicyTest {
             assertTrue(java.util.Collections.disjoint(classified, EconomyMixinRequirements.utilitiesTransferNames()));
             classified.addAll(EconomyMixinRequirements.utilitiesTransferNames());
             assertEquals(names, classified);
-            assertEquals(28, EconomyMixinRequirements.gatedNames().size());
+            assertEquals(30, EconomyMixinRequirements.gatedNames().size());
             assertEquals(6, EconomyMixinRequirements.progressionTransferNames().size());
             assertTrue(java.util.Collections.disjoint(names, EconomyMixinRequirements.progressionTransferNames()));
             assertEquals(19, EconomyMixinRequirements.utilitiesTransferNames().size());
@@ -41,6 +41,19 @@ class EconomyProviderPolicyTest {
             assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled("DenominationAnchorMixin", provider));
             assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled("DenominationCacheMixin", provider));
         }
+    }
+
+    @Test void denominationExpansionRequiresBothExactProviders() {
+        for (String pe : new String[]{"1.1.0", "1.1.1", "absent"})
+            for (String expansion : new String[]{"1.0.6", "1.0.7", "absent"}) {
+                var versions = ProviderVersions.from(id -> {
+                    String value = id.equals("projecte") ? pe : id.equals("projectexpansion") ? expansion : "absent";
+                    return value.equals("absent") ? null : value;
+                });
+                boolean expected = pe.equals("1.1.0") && expansion.equals("1.0.6");
+                assertEquals(expected, EconomyMixinRequirements.enabled("DenominationExpansionMatterMixin", versions));
+                assertEquals(expected, EconomyMixinRequirements.enabled("DenominationPowerFlowerCapacityMixin", versions));
+            }
     }
 
     @Test void absentAndPartialProviderCombinations() {

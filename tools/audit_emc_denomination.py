@@ -42,9 +42,43 @@ def verify_graph_ingress(jar):
     print("PASS exact native denomination anchor, cache and PE tier/storage hook cardinality; no runtime activation")
 
 
+def verify_expansion_ingress(jar):
+    prefix = "cool.furry.mc.neoforge.projectexpansion."
+    cls = prefix + "util.Matter"
+    found = methods(jar, cls)
+    independent = ("getCollectorOutput", "getRelayBonus", "getRelayTransfer",
+                   "getEMCLinkEMCLimit", "getPowerFlowerOutput")
+    for name in independent:
+        require_method(found, cls, name, "()Ljava/math/BigInteger;",
+                       (("BigDecimal.toBigInteger:()Ljava/math/BigInteger;", 1),))
+        body = found[(name, "()Ljava/math/BigInteger;")]
+        for other in independent:
+            if any(re.search(r"\binvoke\w*\b.*Method (?:[\w/$]+\.)?" + other + r":", line)
+                   for line in body.splitlines()):
+                raise ValueError("Nested scaled Matter entry point: " + name + " -> " + other)
+    for name, desc, underlying in (
+        ("getCollectorOutputForTicks", "(I)Ljava/math/BigDecimal;", "getCollectorOutput"),
+        ("getRelayBonusForTicks", "(I)Ljava/math/BigInteger;", "getRelayBonus"),
+        ("getRelayTransferForTicks", "(I)Ljava/math/BigInteger;", "getRelayTransfer"),
+        ("getPowerFlowerOutputForTicks", "(I)Ljava/math/BigInteger;", "getPowerFlowerOutput"),
+    ):
+        require_method(found, cls, name, desc)
+        if underlying + ":()Ljava/math/BigInteger;" not in found[(name, desc)]:
+            raise ValueError("Uncovered derived rate: " + name)
+    fuel = prefix + "util.Fuel"
+    require_method(methods(jar, fuel), fuel, "getCollectorEMCLimit",
+        "(Lcool/furry/mc/neoforge/projectexpansion/util/Matter;)J",
+        (("Matter.getCollectorOutput:()Ljava/math/BigInteger;", 1),))
+    flower = prefix + "block.entity.BlockEntityPowerFlower"
+    require_method(methods(jar, flower), flower, "getMaximumEmcBigInteger", "()Ljava/math/BigInteger;")
+    print("PASS exact Expansion base/derived rate contract; no runtime activation")
+
+
 def scan(jar):
     if jar.name == PE:
         verify_graph_ingress(jar)
+    else:
+        verify_expansion_ingress(jar)
     with zipfile.ZipFile(jar) as z:
         groups = {key: [] for key in SURFACES}
         focus = []
@@ -80,14 +114,14 @@ def scan(jar):
             # Include full handler, declarations for other candidates, and selected
             # method bodies where units or quantization may cross the native boundary.
             print("REVIEW denomination class", cls, flush=True)
-            if cls.endswith(".EMCMappingHandler"):
+            if cls.endswith((".EMCMappingHandler", ".Matter", ".Fuel", ".RelayMK1BlockEntity", ".RelayMK2BlockEntity", ".RelayMK3BlockEntity", ".KleinStar")):
                 print(out, flush=True)
             else:
                 chunks = re.split(r"(?m)(?=^  \S.*(?:;|\{)$)", out)
                 for chunk in chunks:
                     if len(chunk.splitlines()) <= 3 or re.search(
                         r"setValueBefore|setValueAfter|addConversion|Fraction|longValue|intValue|"
-                        r"getEmc|setEmc|EMC|emc|KleinStar|Collector|Relay", chunk):
+                        r"getEmc|setEmc|EMC|emc|KleinStar|Collector|Relay|PowerFlower|BonusToAdd", chunk):
                         print(chunk[:14000], flush=True)
 
 

@@ -1,6 +1,7 @@
 package io.github.heatwaveqc.tmm.economy.valuation;
 
 import java.math.BigInteger;
+import java.math.BigDecimal;
 import java.util.Objects;
 
 /** #12: exact unit conversion, not an economy rebalance. Explicit source
@@ -43,6 +44,14 @@ public record EmcDenomination(int multiplier) {
         Objects.requireNonNull(baseNumerator);
         return baseNumerator.signum() > 0
                 ? baseNumerator.multiply(BigInteger.valueOf(multiplier)) : baseNumerator;
+    }
+    /** Native decimal rate before the provider's existing integer truncation.
+     * Apply the denomination exactly once, after the independent balance
+     * multiplier, before toBigInteger. */
+    public BigInteger quantizeRate(BigDecimal baseRate) {
+        Objects.requireNonNull(baseRate);
+        if (baseRate.signum() < 0) throw new IllegalArgumentException("negative base EMC rate");
+        return baseRate.multiply(BigDecimal.valueOf(multiplier)).toBigInteger();
     }
     public boolean useLegacyCache(boolean requested) { return multiplier == 1 && requested; }
 
