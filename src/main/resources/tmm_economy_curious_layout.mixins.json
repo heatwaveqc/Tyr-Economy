@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.heatwaveqc.tmm.economy.runtime.curios.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "io.github.heatwaveqc.tmm.economy.runtime.curios.mixin.CuriousLayoutMixinPlugin",
+  "mixins": [
+    "CuriosPlayerDefinitionsMixin",
+    "CataclysmCuriousAliasMixin",
+    "CuriosLegacyInventoryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

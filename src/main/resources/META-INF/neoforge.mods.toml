@@ -170,3 +170,6 @@ side="CLIENT"
 
 [[mixins]]
 config="tmm_economy.mixins.json"
+
+[[mixins]]
+config="tmm_economy_curious_layout.mixins.json"

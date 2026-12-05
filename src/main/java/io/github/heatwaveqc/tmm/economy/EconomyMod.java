@@ -11,6 +11,7 @@ import net.neoforged.fml.common.Mod;
 @Mod("tmm_economy")
 public final class EconomyMod {
     public EconomyMod(IEventBus bus) {
+        io.github.heatwaveqc.tmm.economy.runtime.curios.CuriousScrollRegistration.requireSingleOwner();
         var configDir = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get();
         var file = configDir.resolve(ResourceRateConfig.FILE);
         var log = com.mojang.logging.LogUtils.getLogger();

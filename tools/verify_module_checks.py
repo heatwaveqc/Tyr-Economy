@@ -53,6 +53,7 @@ def static(mods):
     run("tools/audit_multidose_flask_consumers.py", pinned_jar(mods, "irons-spells-n-spellbooks"), pinned_jar(mods, "occultism"), pinned_jar(mods, "neovitae"))
     run("tools/audit_valuation_hook_abi.py", str(mods))
     run("tools/audit_emc_denomination.py", str(mods))
+    run("tools/audit_curious_scroll_abi.py", pinned_jar(mods, "curios"))
     run("tools/audit-op-converter.py", pinned_jar(mods, "projecte-energy-converters"))
     print("PASS Economy source, Python regressions and native provider ABI checks")
 
@@ -85,6 +86,14 @@ def evidence(mods, build):
         language = json.loads(z.read("assets/tmm_economy/lang/en_us.json"))
         reference = json.loads((root/"design/progression-transfer/en_us.json").read_text())
         assert not set(reference).intersection(language)
+        # Original IDs remain stable; only Economy owns their active implementation.
+        scrolls = json.loads(z.read("tyr_progression/curious_scroll_catalogue.json"))["entries"]
+        assert len(scrolls) == 21 and len({e["slot"] for e in scrolls}) == 21
+        assert "io/github/heatwaveqc/tmm/economy/runtime/curios/CuriousScrollRegistration.class" in z.namelist()
+        assert "tmm_economy_curious_layout.mixins.json" in z.namelist()
+        for entry in scrolls:
+            assert "assets/tyr_progression/models/item/curious_scroll_" + entry["slot"] + ".json" in z.namelist()
+        assert z.read("assets/tyr_progression/textures/item/curious_scroll/parchment.png") == (root/"src/main/resources/assets/tyr_progression/textures/item/curious_scroll/parchment.png").read_bytes()
         for name in ("LICENSE","THIRD_PARTY_NOTICES.md","ASSET-CREDITS.md","BOTANIA-ASSET-LICENSE.md"):
             assert z.read(name) == (root/name).read_bytes()
             assert z.read("META-INF/"+name) == (root/name).read_bytes()

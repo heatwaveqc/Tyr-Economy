@@ -1,0 +1,6 @@
+{
+  "parent": "tyr_progression:item/curious_scroll_base",
+  "textures": {
+    "layer1": "tyr_progression:item/curious_scroll/face"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "canvas": 32,
+  "ink_rgb": [
+    75,
+    62,
+    48
+  ],
+  "glyph_max": 16,
+  "base": "parchment.png",
+  "sources": {
+    "curio": {
+      "jar": "curios-neoforge-9.5.1+1.21.1.jar",
+      "path": "assets/curios/textures/slot/empty_curio_slot.png",
+      "sha256": "90485c268d8287456a9dc7a5dedcbc7f42f38c4964b5d1b2c62cbf32ee7b1ddc",
+      "background_rgb": null
+    },
+    "ring": {
+      "jar": "curios-neoforge-9.5.1+1.21.1.jar",
+      "path": "assets/curios/textures/slot/empty_ring_slot.png",
+      "sha256": "f22fe16dfc10721d11aa467269bbfb0b9171c958cbfb803b67264fd6592b3f0f",
+      "background_rgb": null
+    },
+    "body": {
+      "jar": "curios-neoforge-9.5.1+1.21.1.jar",
+      "path": "assets/curios/textures/slot/empty_body_slot.png",
+      "sha256": "c05e12cec673e1b2319afa2533e2c27356c6a9870c5dba560fb1236565118f32",
+      "background_rgb": null
+    },
+    "necklace": {
+      "jar": "curios-neoforge-9.5.1+1.21.1.jar",
+      "path": "assets/curios/textures/slot/empty_necklace_slot.png",
+      "sha256": "b4ab29cc0f91c8a8223f18a51ab51718e47c93c8f98d7b2114122f57d8e1b556",
+      "background_rgb": null
+    },
+    "charm": {
+      "jar": "curios-neoforge-9.5.1+1.21.1.jar",
+      "path": "assets/curios/textures/slot/empty_charm_slot.png",
+      "sha256": "9862b3a181dff7ae5cb791bf093239613a7cfe9e30d729c5ec9ac80185a9fd72",
+      "background_rgb": null
+    },
+    "head": {
+      "jar": "curios-neoforge-9.5.1+1.21.1.jar",
+      "path": "assets/curios/textures/slot/empty_head_slot.png",
+      "sha256": "1055bdfee57bc8f038b6261a4f1e9a07e17bc9b009ebb2fa1d30b0ccbb3699fb",
+      "background_rgb": null
+    },
+    "hands": {
+      "jar": "curios-neoforge-9.5.1+1.21.1.jar",
+      "path": "assets/curios/textures/slot/empty_hands_slot.png",
+      "sha256": "16987680b46b5915645465b86386d73f30ef43849ccddbd4eadd088f5da8a538",
+      "background_rgb": null
+    },
+    "belt": {
+      "jar": "curios-neoforge-9.5.1+1.21.1.jar",
+      "path": "assets/curios/textures/slot/empty_belt_slot.png",
+      "sha256": "6c738a3441a2706110a91bc1b9aec848958665dd9e1633fc524823383fb76811",
+      "background_rgb": null
+    },
+    "back": {
+      "jar": "curios-neoforge-9.5.1+1.21.1.jar",
+      "path": "assets/curios/textures/slot/empty_back_slot.png",
+      "sha256": "889cbed451d61d7aa1cb2871d55e9d54302f78c16d57d3cbf835bf54cbbc30f0",
+      "background_rgb": null
+    },
+    "bracelet": {
+      "jar": "curios-neoforge-9.5.1+1.21.1.jar",
+      "path": "assets/curios/textures/slot/empty_bracelet_slot.png",
+      "sha256": "eab8b7419148bd08bfffe26997063e23781289fd1348311ac41284a4886ac7fb",
+      "background_rgb": null
+    },
+    "feet": {
+      "jar": "artifacts-neoforge-13.2.5.jar",
+      "path": "assets/artifacts/textures/slot/feet.png",
+      "sha256": "03526e55177a124730b7acba04bf423d1dd95c40db4d2d3d86726cec63d6852a",
+      "background_rgb": null
+    },
+    "an_focus": {
+      "jar": "ars_elemental-1.21.1-0.7.11.3.jar",
+      "path": "assets/curios/textures/slot/an_focus_slot.png",
+      "sha256": "26d6888eb48dbbdd0ab57d00bf5318f480ce97982849b9743ce44f7135ba4440",
+      "background_rgb": null
+    },
+    "brooch": {
+      "jar": "malum-1.21.1-1.8.2.jar",
+      "path": "assets/malum/textures/slot/empty_brooch_slot.png",
+      "sha256": "c38e9f9183effd035651250b4187d91bcb749b2f08e0a384bb7887b9c3a6deb7",
+      "background_rgb": null
+    },
+    "klein_star": {
+      "jar": "ProjectE-1.21.1-PE1.1.0.jar",
+      "path": "assets/projecte/textures/curios/empty_klein_star.png",
+      "sha256": "de27fddee4e9341117854af5d73a8dacd6e2f52a3a6e2d25b7b1242abcc8357d",
+      "background_rgb": null
+    },
+    "transmutation_tablet": {
+      "jar": "projectexpansion-1.21.1-1.0.6.jar",
+      "path": "assets/projectexpansion/textures/curios/transmutation_tablet.png",
+      "sha256": "55b0ea6c17327d411bbcaa645a58ebfab8fa8218103d71daa31f537902cd614d",
+      "background_rgb": null
+    },
+    "poppet": {
+      "jar": "witchery-0.5.39+mc1.21.1.jar",
+      "path": "assets/witchery/textures/slot/poppet.png",
+      "sha256": "ad6c48a204d5e01da8b7d57fb78d2f00f08d7eb4ebb62e65b18a18f22e90dafb",
+      "background_rgb": null
+    },
+    "face": {
+      "jar": "Pastel-1.1.5.5.jar",
+      "path": "assets/pastel/textures/slot/face.png",
+      "sha256": "d8cfe3e26f5039cb659fb36011fd6822a39bdd431f0970152285105621906c2b",
+      "background_rgb": [
+        139,
+        139,
+        139
+      ]
+    },
+    "pin": {
+      "jar": "Pastel-1.1.5.5.jar",
+      "path": "assets/pastel/textures/slot/pin.png",
+      "sha256": "c467045d2b6539088238de1db9f88fe49672da38c581312340c1a8862c146259",
+      "background_rgb": [
+        139,
+        139,
+        139
+      ]
+    },
+    "pigment_palette": {
+      "jar": "Pastel-1.1.5.5.jar",
+      "path": "assets/pastel/textures/slot/pigment_palette.png",
+      "sha256": "ab4f5a81697156ed957de26d1af97d7646d6a4ff6c03a9a1d3d36128f38f42f9",
+      "background_rgb": [
+        139,
+        139,
+        139
+      ]
+    }
+  },
+  "reuse": {
+    "bundle": "curio",
+    "mount": "curio"
+  }
+}
