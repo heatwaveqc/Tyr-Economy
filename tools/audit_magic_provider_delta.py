@@ -82,7 +82,7 @@ def changed_methods(old, new):
 
 def method_with_descriptor(table, name, descriptor):
     matches = [lines for declaration, lines in table.items()
-               if re.search(r"\\b" + re.escape(name) + r"\\(", declaration)
+               if re.search(r"\b" + re.escape(name) + r"\(", declaration)
                and any(line.strip() == "descriptor: " + descriptor for line in lines)]
     require(len(matches) == 1, "missing or ambiguous native target: " + name + descriptor)
     return matches[0]
@@ -111,11 +111,11 @@ def audit_display_targets(mods, research_dir):
     require(len(literal_calls(after)) == 2, "candidate Titanium tooltip ordinal requires correction")
     print("REVIEW Titanium exact native tooltip method equality", before == after, flush=True)
     if before != after:
-        print("REVIEW Titanium tooltip old/new bytecode", *difflib.unified_diff(before, after, fromfile=old["filename"], tofile=titanium["filename"], lineterm=""), sep="\\n", flush=True)
+        print("REVIEW Titanium tooltip old/new bytecode", *difflib.unified_diff(before, after, fromfile=old["filename"], tofile=titanium["filename"], lineterm=""), sep="\n", flush=True)
     # TAIL injection needs the exact native target, including the void return.
     panel = "dev.ftb.mods.ftbquests.client.gui.quests.OtherButtonsPanelTop"
     body = method_with_descriptor(methods(mods/quests["filename"], panel), "addWidgets", "()V")
-    require(any(re.search(r":\\s+return\\s*$", line) for line in body), "FTB toolbar has no native return")
+    require(any(re.search(r":\s+return\s*$", line) for line in body), "FTB toolbar has no native return")
     print("PASS candidate Titanium/FTB target descriptors and bounded call shape; runtime application not tested", flush=True)
 
 
