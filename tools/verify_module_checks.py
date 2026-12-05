@@ -81,6 +81,9 @@ def evidence(mods, build):
     run("tools/verify_client_dependency_closure.py", "--module-jar", jar,
         "--provider-jar", mods / "Jade-1.21.1-NeoForge-15.10.6.jar",
         "--pin", ROOT / "dependencies/economy-source/mods/jade.pw.toml")
+    run("tools/verify_client_dependency_closure.py", "--module-jar", jar,
+        "--provider-id", "titanium", "--provider-jar", pinned_jar(mods, "titanium"),
+        "--pin", ROOT / "dependencies/economy-source/mods/titanium.pw.toml")
     print("PASS exact published Library, Economy JUnit, local JAR, notices and archive identity",
           json.dumps(dict(library=pin, junit=totals, jar=dict(name=jar.name,
               size=jar.stat().st_size, sha256=hashlib.sha256(jar.read_bytes()).hexdigest()))))

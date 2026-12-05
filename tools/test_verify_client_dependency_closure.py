@@ -136,6 +136,35 @@ class ClientDependencyClosureTests(unittest.TestCase):
         with self.assertRaisesRegex(check.DependencyClosureError, "EnergyView"):
             check.verify(self.economy, self.provider, self.pin)
 
+    def test_titanium_candidate_closure_and_old_version_rejection(self):
+        source = (MODULE.parents[1] / "src/main/resources/META-INF/neoforge.mods.toml").read_text()
+        with zipfile.ZipFile(self.economy, "w") as jar:
+            jar.writestr("META-INF/neoforge.mods.toml", source)
+        self.provider = self.root / "titanium-1.21-4.0.56.jar"
+        self.pin = self.root / "titanium.pw.toml"
+        for version, target, expected in (("4.0.56", True, "matched"),
+                                          ("4.0.52", True, None),
+                                          ("4.0.57", True, None),
+                                          ("4.0.56", False, None)):
+            with self.subTest(version=version, target=target):
+                with zipfile.ZipFile(self.provider, "w") as jar:
+                    jar.writestr("META-INF/neoforge.mods.toml",
+                                 '[[mods]]\nmodId="titanium"\nversion="' + version + '"\n')
+                    if target:
+                        jar.writestr(check.CLIENT_TARGETS["titanium"], b"\xca\xfe\xba\xbe")
+                digest = hashlib.sha256(self.provider.read_bytes()).hexdigest()
+                self.pin.write_text('filename = "' + self.provider.name +
+                                    '"\nside = "both"\n[download]\nhash-format = "sha256"\nhash = "' + digest + '"\n')
+                if expected:
+                    self.assertEqual(check.verify(self.economy, self.provider, self.pin,
+                                                  provider_id="titanium"), expected)
+                else:
+                    with self.assertRaises(check.DependencyClosureError):
+                        check.verify(self.economy, self.provider, self.pin, provider_id="titanium")
+        self.assertEqual(check.verify(self.economy, None, provider_id="titanium"), "optional-absent")
+        with self.assertRaises(check.DependencyClosureError):
+            check.verify(self.economy, None, self.pin, provider_id="titanium")
+
     def test_source_contract_keeps_exact_native_qualifier(self):
         source = (MODULE.parents[1] / "src/main/resources/META-INF/neoforge.mods.toml").read_text()
         meta = tomllib.loads(source)

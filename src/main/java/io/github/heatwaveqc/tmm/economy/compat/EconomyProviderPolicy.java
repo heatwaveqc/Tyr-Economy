@@ -29,5 +29,5 @@ public final class EconomyProviderPolicy {
         return enchanting(v) && v.exact("eidolon_repraised", "0.5.0.8");
     }
     public static boolean jade(ProviderVersions v) { return v.exact("jade", "15.10.6+neoforge"); }
-    public static boolean titanium(ProviderVersions v) { return v.exact("titanium", "4.0.52"); }
+    public static boolean titanium(ProviderVersions v) { return v.exact("titanium", "4.0.56"); }
 }

@@ -112,6 +112,7 @@ def audit_display_targets(mods, research_dir):
     print("REVIEW Titanium exact native tooltip method equality", before == after, flush=True)
     if before != after:
         print("REVIEW Titanium tooltip old/new bytecode", *difflib.unified_diff(before, after, fromfile=old["filename"], tofile=titanium["filename"], lineterm=""), sep="\n", flush=True)
+    require(before == after, "Titanium tooltip changed: reviewed activation is not valid")
     # TAIL injection needs the exact native target, including the void return.
     panel = "dev.ftb.mods.ftbquests.client.gui.quests.OtherButtonsPanelTop"
     body = method_with_descriptor(methods(mods/quests["filename"], panel), "addWidgets", "()V")

@@ -53,7 +53,7 @@ class EconomyProviderPolicyTest {
     }
 
     @Test void exactVersionFamiliesAndIndependentDisplayHooks() {
-        var mods = new HashMap<>(Map.of("projecte","1.1.0","projecte_energy","0.1.4","jade","15.10.6+neoforge","titanium","4.0.52","qshop","1.8.5"));
+        var mods = new HashMap<>(Map.of("projecte","1.1.0","projecte_energy","0.1.4","jade","15.10.6+neoforge","titanium","4.0.56","qshop","1.8.5"));
         var v = ProviderVersions.from(mods::get);
         for (var name : Set.of("OpConverterConfigMixin","OpConverterLedgerMixin","OpConverterTierMixin","OpConverterStatusMixin","OpConverterTooltipMixin"))
             assertTrue(EconomyMixinRequirements.enabled(name,v));
@@ -66,6 +66,13 @@ class EconomyProviderPolicyTest {
         mods.put("projecte","1.1.0");
         mods.put("projecte_energy","0.1.5");
         mods.put("jade","15.10.6");
+        for (String unsupported : new String[]{"4.0.52", "4.0.53", "4.0.57", "4.0.56+other"}) {
+            mods.put("titanium", unsupported);
+            assertFalse(EconomyProviderPolicy.titanium(v));
+            assertFalse(EconomyMixinRequirements.enabled("TitaniumOpDisplayMixin",v));
+        }
+        mods.remove("titanium");
+        assertFalse(EconomyProviderPolicy.titanium(v));
         mods.put("titanium","4.0.53");
         mods.put("qshop","1.8.50");
         assertFalse(EconomyProviderPolicy.energy(v));
