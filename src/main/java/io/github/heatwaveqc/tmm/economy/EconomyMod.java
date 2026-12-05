@@ -15,12 +15,11 @@ public final class EconomyMod {
         var configDir = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get();
         var file = configDir.resolve(ResourceRateConfig.FILE);
         var log = com.mojang.logging.LogUtils.getLogger();
-        if (ResourceRateConfig.loadAtStartup(configDir))
+        var versions = NeoForgeProviderVersions.runtime();
+        if (ResourceRateConfig.loadAtStartup(configDir, versions))
             log.info("Tyr Economy loaded 13 resource rates from {}", file);
         else
             log.info("Tyr Economy resource rates: standalone defaults ({} absent)", file);
-        var versions = NeoForgeProviderVersions.runtime();
-        EconomyProviderPolicy.requireDenominationProviders(versions, ResourceRateConfig.denomination().multiplier());
         log.info("Tyr Economy EMC denomination multiplier: {}", ResourceRateConfig.denomination().multiplier());
         bus.addListener(io.github.heatwaveqc.tmm.economy.network.DenominationHandshake::registerPayloads);
         bus.addListener(io.github.heatwaveqc.tmm.economy.network.DenominationHandshake::registerTask);

@@ -3,6 +3,8 @@ package io.github.heatwaveqc.tmm.economy;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import io.github.heatwaveqc.tmm.economy.valuation.EmcDenomination;
+import io.github.heatwaveqc.tmm.economy.compat.EconomyProviderPolicy;
+import io.github.heatwaveqc.tyr.library.compat.ProviderVersions;
 import java.io.IOException;
 import java.io.Reader;
 import java.math.BigInteger;
@@ -23,13 +25,14 @@ public final class ResourceRateConfig {
     public static EmcDenomination denomination() { return activeDenomination; }
 
     /** Return true only after an explicit file is validated and published. */
-    public static boolean loadAtStartup(Path configDir) {
+    public static boolean loadAtStartup(Path configDir, ProviderVersions providers) {
         Path file = configDir.resolve(FILE);
         try {
             if (Files.notExists(file)) return false;
             try (Reader reader = Files.newBufferedReader(file)) {
                 var parsed = parseProfile(reader);
-                parsed.denomination().requireLegacyRuntime();
+                // Validate the exact provider set before publishing either config value.
+                EconomyProviderPolicy.requireDenominationProviders(providers, parsed.denomination().multiplier());
                 ResourceAccounting.configureAtStartup(parsed.rates());
                 activeDenomination = parsed.denomination();
                 return true;
@@ -41,9 +44,7 @@ public final class ResourceRateConfig {
 
     private record Profile(EmcDenomination denomination, Map<String,String> rates) {}
     static Map<String,String> parse(Reader source) throws IOException {
-        var profile = parseProfile(source);
-        profile.denomination().requireLegacyRuntime();
-        return profile.rates();
+        return parseProfile(source).rates();
     }
     private static Profile parseProfile(Reader source) throws IOException {
         var reader = new JsonReader(source);
@@ -83,8 +84,6 @@ public final class ResourceRateConfig {
         if (reader.peek() != JsonToken.END_DOCUMENT || !seen.containsAll(Set.of("profile","unit","settings"))
                 || !"tmm:legacy_resource_emc".equals(profile) || !"projecte:emc".equals(unit))
             throw new IllegalArgumentException("Expected exact native EMC resource profile and unit");
-        // Never activate a mixed denomination while native graph, generation,
-        // storage and save-state surfaces are not yet wired and reviewed (#12).
         return new Profile(denomination, validate(rates));
     }
 

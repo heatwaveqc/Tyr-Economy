@@ -22,8 +22,8 @@ public final class EconomyProviderPolicy {
     }
     /** Before activating a non-unit denomination, reject unsupported installed
      * provider versions rather than silently disabling their exact-version mixins.
-     * Optional absent providers do not prevent standalone use. This preflight
-     * is independent of the current activation hold in ResourceRateConfig. */
+     * Optional absent providers do not prevent standalone use. Validate before
+     * publishing the startup configuration. */
     public static void requireDenominationProviders(ProviderVersions v, int multiplier) {
         if (multiplier == 1) return;
         if (!denominationGraph(v))

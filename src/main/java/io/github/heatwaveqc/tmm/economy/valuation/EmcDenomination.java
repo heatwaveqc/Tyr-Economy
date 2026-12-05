@@ -117,9 +117,4 @@ public record EmcDenomination(int multiplier) {
     }
     public boolean useLegacyCache(boolean requested) { return multiplier == 1 && requested; }
 
-    public void requireLegacyRuntime() {
-        if (multiplier != 1)
-            throw new IllegalArgumentException("EMC denomination " + multiplier
-                    + " is not yet safe to activate: native flow and exact provider acceptance pending (#12)");
-    }
 }

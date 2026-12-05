@@ -129,7 +129,5 @@ class EmcDenominationTest {
         assertThrows(ArithmeticException.class, () -> SCALE.normalize(EmcDenomination.Base.of(Integer.MAX_VALUE)).exactInt());
         var legacy = new EmcDenomination(1);
         assertEquals(532, legacy.normalize(EmcDenomination.Base.of(532)).exactLong());
-        legacy.requireLegacyRuntime();
-        assertThrows(IllegalArgumentException.class, SCALE::requireLegacyRuntime);
     }
 }

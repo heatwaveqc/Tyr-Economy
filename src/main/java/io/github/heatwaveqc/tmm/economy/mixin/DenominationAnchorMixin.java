@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 /** Exact PE1.1.0 Long-to-fraction ingress; both fixed-value paths.
  * Do not multiply recipes, output maps, or native runtime balances here.
- * Non-unit activation remains globally held (#12). */
+ * Non-unit activation requires exact provider startup preflight (#12). */
 @Pseudo
 @Mixin(targets = "moze_intel.projecte.emc.collector.LongToBigFractionCollector", remap = false)
 public abstract class DenominationAnchorMixin {
