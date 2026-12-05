@@ -58,7 +58,9 @@ def javap(jar: Path, cls: str, *, code: bool = False) -> str:
 def audit_botania_payload(jar: Path) -> None:
     """Read actual item and block storage call sites, not only insertion ABI."""
     prefix = "velrondevs.botania."
-    targets = ("common.item.ItemBackedInventory",
+    targets = ("common.helper.ItemNBTHelper",
+               "common.item.ItemStackSerialization",
+               "common.item.ItemBackedInventory",
                "common.item.PetalPouchItem",
                "common.item.PetalPouchItem$1",
                "common.item.FlowerPouchItem",
@@ -66,6 +68,10 @@ def audit_botania_payload(jar: Path) -> None:
                "common.block.PetalApothecaryBlock")
     for target in targets:
         body = javap(jar, prefix + target, code=True)
+        if target == "common.item.ItemBackedInventory":
+            for token in ("String Items", "ItemNBTHelper.getList:", "ItemNBTHelper.setList:", "ItemStackSerialization.write:"):
+                if token not in body:
+                    raise ValueError("Botania pouch storage contract drift: " + token)
         print("REVIEW Botania storage payload " + target, flush=True)
         print(body, flush=True)
     with zipfile.ZipFile(jar) as z:
@@ -93,7 +99,9 @@ def audit(dir_path: Path) -> None:
             for snippet in expected:
                 if snippet not in signature:
                     raise AssertionError(f"{jarname}!{cls}: missing expected ABI: {snippet}")
-            if cls.endswith("MiniHandbagMenu"):
+            if cls.endswith("MiniHandbagItem"):
+            print("REVIEW Extra Botany native handbag payload", javap(jar, cls, code=True), sep="\n", flush=True)
+        if cls.endswith("MiniHandbagMenu"):
                 code = javap(jar, cls, code=True)
                 if "net/minecraft/world/inventory/Slot" not in code:
                     raise AssertionError("MiniHandbagMenu no longer constructs vanilla Slots")

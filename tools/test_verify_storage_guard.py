@@ -20,6 +20,23 @@ class StorageGuardTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check.verify_policy(table(embedded, bad))
 
+    def test_native_pouch_bridge_and_optional_gate(self):
+        bridge = ["    descriptor: (" + check.STACK + ")Z", "PetalPouchItem",
+                  "FlowerPouchItem", "String Items", "ItemNBTHelper.getList:",
+                  "ItemStackSerialization.write:", "ItemStack.EMPTY:", "equals:"]
+        policy = ["    descriptor: (" + check.INFO + ")Z", "String botania",
+                  "ModList.isLoaded:", "BotaniaPouchState.held:", "ifeq 15",
+                  "iconst_1", "ireturn"]
+        def run(b, p):
+            check.verify_botania({"static boolean held(net.minecraft.world.item.ItemStack);": b},
+                                 {"public static boolean held(moze_intel.projecte.api.ItemInfo);": p})
+        run(bridge, policy)
+        for i in range(1, len(bridge)):
+            with self.assertRaises(ValueError):
+                run(bridge[:i] + bridge[i+1:], policy)
+        with self.assertRaises(ValueError):
+            run(bridge, policy[:1] + policy[2:])
+
     def test_both_mixin_paths_must_check_before_projection(self):
         body = ["    descriptor: (" + check.INFO + check.CALLBACK + ")V",
                 "3: invokestatic # // Method StoredResourcePolicy.held:",

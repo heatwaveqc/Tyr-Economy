@@ -32,6 +32,7 @@ public final class StoredResourcePolicy {
             ItemStack actual = info.createStack();
             // Filled native item containers must never rely on optional PE processors.
             if (hasEmbeddedItems(actual)) return true;
+            if (ModList.get().isLoaded("botania") && BotaniaPouchState.held(actual)) return true;
             ItemStack plain = info.itemOnly().createStack();
             // A changed native fluid payload may have no public item capability.
             for (var entry : info.getComponentsPatch().entrySet()) {

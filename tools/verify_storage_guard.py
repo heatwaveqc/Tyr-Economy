@@ -31,6 +31,22 @@ def verify_policy(table):
             "filled embedded items must be held, not accepted")
 
 
+def verify_botania(bridge, policy):
+    body = method_with_descriptor(bridge, "held", "(" + STACK + ")Z")
+    for token in ("PetalPouchItem", "FlowerPouchItem", "String Items",
+                  "ItemNBTHelper.getList:", "ItemStackSerialization.write:", "ItemStack.EMPTY:",
+                  "equals:"):
+        require(any(token in line for line in body), "Botania pouch guard missing " + token)
+    held = method_with_descriptor(policy, "held", "(" + INFO + ")Z")
+    calls = [i for i, line in enumerate(held) if "BotaniaPouchState.held:" in line]
+    require(len(calls) == 1, "mandatory policy must call optional pouch bridge")
+    i = calls[0]
+    require(any("String botania" in line for line in held[max(0,i-8):i]),
+            "Botania bridge must be provider gated")
+    require(any("iconst_1" in line for line in held[i+1:i+5])
+            and any("ireturn" in line for line in held[i+1:i+5]), "filled pouch must be held")
+
+
 def verify_mixin(table):
     for name in ("tmm$keepUnknownFilledState", "tmm$denyUnknownFilledState"):
         body = method_with_descriptor(table, name, "(" + INFO + CALLBACK + ")V")
@@ -46,7 +62,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module-jar", type=Path, required=True)
     args = parser.parse_args()
-    verify_policy(methods(args.module_jar, PACKAGE + "StoredResourcePolicy"))
+    policy = methods(args.module_jar, PACKAGE + "StoredResourcePolicy")
+    verify_policy(policy)
+    verify_botania(methods(args.module_jar, PACKAGE + "BotaniaPouchState"), policy)
     verify_mixin(methods(args.module_jar, PACKAGE + "mixin.StoredResourceGuardMixin"))
     print("PASS packaged mandatory embedded storage guard before ProjectE valuation/knowledge projection")
 
