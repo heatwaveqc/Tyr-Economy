@@ -24,7 +24,8 @@ final class AccountRefill {
         if (account == null) return;
         int before = stored.getAsInt();
         BigInteger balance = account.getEmc();
-        var plan = TransferBudget.plan(before, capacity, balance, resourcePerBatch, emcPerBatch);
+        var plan = TransferBudget.planDenominated(before, capacity, balance, resourcePerBatch, emcPerBatch,
+                io.github.heatwaveqc.tmm.economy.ResourceRateConfig.denomination());
         if (plan.units() == 0) return;
         account.setEmc(balance.subtract(plan.cost()));
         // These adapters target native deterministic pool/jar methods. Charge

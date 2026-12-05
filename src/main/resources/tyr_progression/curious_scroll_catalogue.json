@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "coin_emc": 16,
+  "entries": [
+    {
+      "slot": "curio",
+      "name": "Curio",
+      "price": 1024,
+      "maxPurchased": 4
+    },
+    {
+      "slot": "ring",
+      "name": "Ring",
+      "price": 768,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "body",
+      "name": "Body",
+      "price": 640,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "necklace",
+      "name": "Necklace",
+      "price": 640,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "charm",
+      "name": "Charm",
+      "price": 640,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "head",
+      "name": "Head",
+      "price": 512,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "hands",
+      "name": "Hands",
+      "price": 512,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "belt",
+      "name": "Belt",
+      "price": 384,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "back",
+      "name": "Back",
+      "price": 320,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "feet",
+      "name": "Feet",
+      "price": 240,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "bracelet",
+      "name": "Bracelet",
+      "price": 160,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "an_focus",
+      "name": "Ars Focus",
+      "price": 160,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "brooch",
+      "name": "Brooch",
+      "price": 96,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "klein_star",
+      "name": "Klein Star",
+      "price": 96,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "transmutation_tablet",
+      "name": "Transmutation Tablet",
+      "price": 96,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "pin",
+      "name": "Pin",
+      "price": 80,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "mount",
+      "name": "Mount",
+      "price": 64,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "poppet",
+      "name": "Poppet",
+      "price": 32,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "face",
+      "name": "Face",
+      "price": 24,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "pigment_palette",
+      "name": "Pigment Palette",
+      "price": 24,
+      "maxPurchased": 6
+    },
+    {
+      "slot": "bundle",
+      "name": "Bundle",
+      "price": 16,
+      "maxPurchased": 6
+    }
+  ]
+}

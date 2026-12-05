@@ -11,6 +11,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import moze_intel.projecte.api.ItemInfo;
+import io.github.heatwaveqc.tmm.economy.valuation.EffectiveStackEmc;
 import moze_intel.projecte.emc.EMCMappingHandler;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -57,7 +58,16 @@ public final class DiamondShopStock {
         if (tabs.size() != 1) return; // old shop untouched; duplicate marker fails closed
         ShopTab tab = tabs.getFirst();
         long period = Math.floorDiv(server.overworld().getGameTime(), PERIOD_TICKS);
-        String prefix = PREFIX + period + "-";
+        // Legacy TMM shop adapter: its wallet coin is backed 1:1 by the
+        // physical coin. The pack owns the coin's effective EMC mapping.
+        var coin = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("tmm:coin"));
+        if (coin.isEmpty()) return;
+        var coinQuote = EffectiveStackEmc.evaluate(coin.orElseThrow().getDefaultInstance());
+        if (!coinQuote.valued()) return;
+        long coinValue = coinQuote.unitEmc();
+        // A denomination change invalidates even the current period's managed
+        // entries. The same deterministic seed preserves the chosen equipment.
+        String prefix = PREFIX + period + "-" + coinValue + "-";
         // Respect manual/unmanaged entries and do not mutate unrelated tabs.
         if (tab.entries.stream().anyMatch(e -> !e.uuid.startsWith(PREFIX))) return;
         if (tab.entries.size() == SLOTS.size() && tab.entries.stream().allMatch(e ->
@@ -78,7 +88,7 @@ public final class DiamondShopStock {
                 long base = EMCMappingHandler.getStoredEmcValue(ItemInfo.fromItem(item));
                 boolean premium = random.nextBoolean();
                 int multiplier = premium ? 4 : 2;
-                int price = DiamondStockPricing.quote(base, multiplier).orElseThrow();
+                int price = DiamondStockPricing.quote(base, multiplier, coinValue).orElseThrow();
                 List<Holder<Enchantment>> possible = new ArrayList<>(candidates.stream()
                     .filter(h -> h.value().canEnchant(stack) && !h.is(EnchantmentTags.CURSE)).toList());
                 Collections.shuffle(possible, random);

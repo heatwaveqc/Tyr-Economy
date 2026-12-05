@@ -12,21 +12,21 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-ECONOMY = ROOT / "compat/economy"
+ROOT = Path(__file__).resolve().parents[1]
+ECONOMY = ROOT
 RECIPES = ECONOMY / "src/main/resources/data/tmm_economy/recipe"
 CONVERTER_JAVA = ECONOMY / "src/main/java/io/github/heatwaveqc/tmm/economy/converter"
 
 CONTRACTS = {
     "emc_catalyst": {
         "ingredients": {"botania:conjuration_catalyst", "projectexpansion:basic_emc_link"},
-        "mods": {"botania", "projectexpansion"},
+        "mods": {"botania", "projectexpansion", "projecte"},
         "source": "ManaConverters.java",
         "rate": r"AccountRefill\.tick\(server,\s*owner,.*?\b20,\s*1\s*\)",
     },
     "emc_source_jar": {
         "ingredients": {"ars_nouveau:source_jar", "projectexpansion:basic_emc_link"},
-        "mods": {"ars_nouveau", "projectexpansion"},
+        "mods": {"ars_nouveau", "projectexpansion", "projecte"},
         "source": "SourceConverters.java",
         "rate": r"AccountRefill\.tick\(server,\s*owner,.*?\b4,\s*3\s*\)",
     },
@@ -52,8 +52,8 @@ def validate_recipe(recipe: object, *, name: str) -> None:
     if recipe.get("result") != {"id": f"tmm_economy:{name}", "count": 1}:
         raise ValueError(f"{name}: incorrect output or count")
     conditions = recipe.get("neoforge:conditions")
-    if not isinstance(conditions, list) or len(conditions) != 2:
-        raise ValueError(f"{name}: must gate exactly the two required optional mods")
+    if not isinstance(conditions, list) or len(conditions) != len(contract["mods"]):
+        raise ValueError(f"{name}: must gate exactly the required provider mods")
     if any(not isinstance(c, dict) or set(c) != {"type", "modid"}
            or c["type"] != "neoforge:mod_loaded"
            or not isinstance(c["modid"], str) for c in conditions):
@@ -90,11 +90,11 @@ def validate_arcane_recipe(recipe: object) -> None:
 
 def verify() -> None:
     actual_files = {p.name for p in RECIPES.glob("*.json")}
-    expected_files = {f"{name}.json" for name in CONTRACTS} | {"arcane_discrimination.json"}
+    expected_files = {f"{name}.json" for name in CONTRACTS}
     if actual_files != expected_files:
         raise ValueError(f"Unexpected Economy recipe set: {actual_files ^ expected_files}")
-    validate_arcane_recipe(json.loads((RECIPES / "arcane_discrimination.json").read_text(encoding="utf-8")))
-    print("PASS arcane_discrimination: exact optional native parchment contract")
+    validate_arcane_recipe(json.loads((ROOT / "design/progression-transfer/arcane_discrimination.json").read_text(encoding="utf-8")))
+    print("PASS arcane_discrimination: retained inactive migration reference only")
     for name, contract in CONTRACTS.items():
         recipe = json.loads((RECIPES / f"{name}.json").read_text(encoding="utf-8"))
         validate_recipe(recipe, name=name)

@@ -9,10 +9,10 @@ import sys
 import tomllib
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
 
 def checked_jar(directory, slug):
-    pin = tomllib.loads((ROOT / "mods" / (slug + ".pw.toml")).read_text(encoding="utf-8"))
+    pin = tomllib.loads((ROOT / "dependencies/economy-source/mods" / (slug + ".pw.toml")).read_text(encoding="utf-8"))
     jar = directory / pin["filename"]
     assert hashlib.new(pin["download"]["hash-format"], jar.read_bytes()).hexdigest() == pin["download"]["hash"], slug
     return jar

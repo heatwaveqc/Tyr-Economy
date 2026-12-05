@@ -1,0 +1,13 @@
+name = "Too Much Magic"
+author = "heatwaveqc"
+version = "0.9.0-dev-teamlapen-retirement"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "03423b3cd30852d321eef140f7a62147ec24e2afde02b1b9f0357dbcf7628f26"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.265"

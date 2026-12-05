@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "build_sha": "2fb5d1cf11fb7c6e2ccaec5824c36698888ef956",
+  "captured_utc": "2026-11-30T01:45:37.319674+00:00",
+  "curios_version": "9.5.1+1.21.1",
+  "associations": 777,
+  "unique_items": 747,
+  "scope": "Historical matched Codex runtime item tags; native classifications provisional until effective player-slot capture; not shop authorization.",
+  "slots": [
+    {
+      "id": "head",
+      "order": 10,
+      "items": 101,
+      "kind": "automatic",
+      "canonical": "head",
+      "providers": "Ars Nouveau, Artifacts, Relics, Eidolon, Occultism, Feywild"
+    },
+    {
+      "id": "face",
+      "order": 20,
+      "items": 1,
+      "kind": "automatic",
+      "canonical": "face",
+      "providers": "Pastel"
+    },
+    {
+      "id": "necklace",
+      "order": 30,
+      "items": 105,
+      "kind": "automatic",
+      "canonical": "necklace",
+      "providers": "Artifacts, Relics, Astral Sorcery, Ars Nouveau, Iron's, Malum, The Aurorian"
+    },
+    {
+      "id": "amulet",
+      "order": 31,
+      "items": 11,
+      "kind": "alias_pending",
+      "canonical": "necklace",
+      "providers": "Enigmatic Legacy+"
+    },
+    {
+      "id": "brooch",
+      "order": 40,
+      "items": 5,
+      "kind": "automatic",
+      "canonical": "brooch",
+      "providers": "Malum, Gaze"
+    },
+    {
+      "id": "pin",
+      "order": 50,
+      "items": 3,
+      "kind": "automatic",
+      "canonical": "pin",
+      "providers": "Pastel"
+    },
+    {
+      "id": "body",
+      "order": 60,
+      "items": 40,
+      "kind": "automatic",
+      "canonical": "body",
+      "providers": "Draconic Evolution, Eidolon, Botania, Goety"
+    },
+    {
+      "id": "back",
+      "order": 70,
+      "items": 10,
+      "kind": "automatic",
+      "canonical": "back",
+      "providers": "Relics, Enigmatic Legacy+, Draconic Evolution, Witchery"
+    },
+    {
+      "id": "bracelet",
+      "order": 80,
+      "items": 18,
+      "kind": "automatic",
+      "canonical": "bracelet",
+      "providers": "Ars Elemental, Reliquified Artifacts, Neo Vitae"
+    },
+    {
+      "id": "hands",
+      "order": 90,
+      "items": 18,
+      "kind": "automatic",
+      "canonical": "hands",
+      "providers": "Artifacts, Relics, Cataclysm, Occultism"
+    },
+    {
+      "id": "ring",
+      "order": 100,
+      "items": 107,
+      "kind": "automatic",
+      "canonical": "ring",
+      "providers": "Relics, Botania, Ars Nouveau, Iron's, Malum, Occultism, Witchery"
+    },
+    {
+      "id": "rings",
+      "order": 101,
+      "items": 7,
+      "kind": "alias_pending",
+      "canonical": "ring",
+      "providers": "Cataclysm, Goety"
+    },
+    {
+      "id": "belt",
+      "order": 110,
+      "items": 48,
+      "kind": "automatic",
+      "canonical": "belt",
+      "providers": "Artifacts, Relics, Ars Nouveau, Occultism, Malum"
+    },
+    {
+      "id": "waist",
+      "order": 111,
+      "items": 2,
+      "kind": "alias_pending",
+      "canonical": "belt",
+      "providers": "Cataclysm"
+    },
+    {
+      "id": "bundle",
+      "order": 120,
+      "items": 3,
+      "kind": "automatic",
+      "canonical": "bundle",
+      "providers": "TMM, Ars Elemental"
+    },
+    {
+      "id": "feet",
+      "order": 130,
+      "items": 16,
+      "kind": "automatic",
+      "canonical": "feet",
+      "providers": "Artifacts, Relics, Pastel, Cataclysm"
+    },
+    {
+      "id": "mount",
+      "order": 140,
+      "items": 2,
+      "kind": "automatic",
+      "canonical": "mount",
+      "providers": "ExtraBotany"
+    },
+    {
+      "id": "charm",
+      "order": 200,
+      "items": 75,
+      "kind": "automatic",
+      "canonical": "charm",
+      "providers": "Relics, Ars Additions, Malum, Enigmatic Legacy+, Draconic Evolution"
+    },
+    {
+      "id": "curio",
+      "order": 210,
+      "items": 53,
+      "kind": "automatic",
+      "canonical": "curio",
+      "providers": "Draconic Evolution, Relics, ExtraBotany"
+    },
+    {
+      "id": "talisman",
+      "order": 220,
+      "items": 1,
+      "kind": "native",
+      "canonical": "talisman",
+      "providers": "Cataclysm"
+    },
+    {
+      "id": "poppet",
+      "order": 230,
+      "items": 5,
+      "kind": "automatic",
+      "canonical": "poppet",
+      "providers": "Witchery"
+    },
+    {
+      "id": "an_focus",
+      "order": 300,
+      "items": 18,
+      "kind": "automatic",
+      "canonical": "an_focus",
+      "providers": "Ars Nouveau, Ars Elemental, Ars Elemancy"
+    },
+    {
+      "id": "spellbook",
+      "order": 310,
+      "items": 17,
+      "kind": "reserved",
+      "canonical": "spellbook",
+      "providers": "Iron's, Gaze; #882"
+    },
+    {
+      "id": "spellstone",
+      "order": 320,
+      "items": 13,
+      "kind": "native",
+      "canonical": "spellstone",
+      "providers": "Enigmatic Legacy+"
+    },
+    {
+      "id": "scroll",
+      "order": 330,
+      "items": 16,
+      "kind": "native",
+      "canonical": "scroll",
+      "providers": "Enigmatic Legacy+"
+    },
+    {
+      "id": "rune",
+      "order": 340,
+      "items": 32,
+      "kind": "native",
+      "canonical": "rune",
+      "providers": "Malum, Gaze"
+    },
+    {
+      "id": "geas",
+      "order": 350,
+      "items": 1,
+      "kind": "native",
+      "canonical": "geas",
+      "providers": "Malum, Gaze"
+    },
+    {
+      "id": "sentient_armour_socket",
+      "order": 360,
+      "items": 16,
+      "kind": "native",
+      "canonical": "sentient_armour_socket",
+      "providers": "Neo Vitae"
+    },
+    {
+      "id": "magic_calculation_area",
+      "order": 370,
+      "items": 5,
+      "kind": "separate",
+      "canonical": "magic_calculation_area",
+      "providers": "Psi Tweaks; leave four native slots"
+    },
+    {
+      "id": "pigment_palette",
+      "order": 380,
+      "items": 2,
+      "kind": "automatic",
+      "canonical": "pigment_palette",
+      "providers": "Pastel"
+    },
+    {
+      "id": "klein_star",
+      "order": 390,
+      "items": 24,
+      "kind": "automatic",
+      "canonical": "klein_star",
+      "providers": "ProjectE, Project Expansion"
+    },
+    {
+      "id": "transmutation_tablet",
+      "order": 400,
+      "items": 2,
+      "kind": "automatic",
+      "canonical": "transmutation_tablet",
+      "providers": "Project Expansion"
+    }
+  ]
+}

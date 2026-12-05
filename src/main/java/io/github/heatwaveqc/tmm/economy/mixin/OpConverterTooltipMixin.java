@@ -2,6 +2,7 @@ package io.github.heatwaveqc.tmm.economy.mixin;
 
 import dev.glorps.energy.ConverterBlock;
 import io.github.heatwaveqc.tmm.economy.converter.OpExchange;
+import io.github.heatwaveqc.tmm.economy.ResourceRateConfig;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
@@ -21,8 +22,7 @@ public abstract class OpConverterTooltipMixin {
             target = "Ljava/util/List;add(Ljava/lang/Object;)Z", ordinal = 0))
     private boolean tmm$ratio(List<Component> tooltip, Object original) {
         ConverterBlock block = (ConverterBlock)((BlockItem)(Object)this).getBlock();
-        String line = block.toEnergy ? "1 EMC → " + OpExchange.OP_PER_EMC_OUT + " OP"
-                : OpExchange.OP_PER_EMC_IN + " OP → 1 EMC";
+        String line = OpExchange.ratioText(block.toEnergy, ResourceRateConfig.denomination());
         return tooltip.add(Component.literal(line).withStyle(ChatFormatting.GRAY));
     }
 

@@ -1,0 +1,20 @@
+{
+  "profile": "tmm:legacy_resource_emc",
+  "unit": "projecte:emc",
+  "denomination_multiplier": 1,
+  "settings": {
+    "tmm:mana": "1/20",
+    "tmm:fe": "1/200",
+    "tmm:blood_mb": "1/5",
+    "tmm:raw_spiritus": "1/1",
+    "tmm:aspected_spiritus": "2/1",
+    "tmm:soul": "32/1",
+    "tmm:xp_point": "5/1",
+    "tmm:xp_mb": "1/4",
+    "tmm:ember": "1/2",
+    "tmm:psi": "1/10",
+    "tmm:source": "3/4",
+    "tmm:goety_soul_energy": "2/1",
+    "tmm:primal_centimana": "1/50"
+  }
+}

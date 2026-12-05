@@ -13,7 +13,8 @@ import subprocess
 import tomllib
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
+LOCK = ROOT / "dependencies/economy-source/mods"
 
 
 def require(text: str, needle: str, context: str) -> None:
@@ -22,8 +23,8 @@ def require(text: str, needle: str, context: str) -> None:
 
 
 def exact_jar(path: Path, slug: str) -> None:
-    metafile = ROOT / "mods" / f"{slug}.pw.toml"
-    pin = tomllib.loads(metafile.read_text())
+    metafile = LOCK / f"{slug}.pw.toml"
+    pin = tomllib.loads(metafile.read_text(encoding="utf-8"))
     if path.name != pin["filename"]:
         raise SystemExit(f"FAIL {slug}: wrong JAR filename {path.name}")
     algo = pin["download"]["hash-format"]
@@ -65,7 +66,7 @@ def main() -> None:
         "GLASS_BOTTLE",
         "FillAlchemistCauldronRecipe",
     ):
-        require(irons, needle, "Iron's 3.16.3 unsafe generic cauldron fill")
+        require(irons, needle, "Iron's exact pinned unsafe generic cauldron fill")
 
     partner = javap(
         args.occultism,
@@ -89,7 +90,7 @@ def main() -> None:
         "DataComponents.POTION_CONTENTS",
         "NVDataComponents.FLASK_EFFECTS",
     ):
-        require(flask, needle, "Neo Vitae 1.1.54 multiuse flask and mirrored potion")
+        require(flask, needle, "Neo Vitae exact pinned multiuse flask and mirrored potion")
 
     resources = Path(__file__).resolve().parents[1] / "src/main/resources"
     mixins = (resources / "tmm_economy.mixins.json").read_text()

@@ -30,6 +30,9 @@ public final class StoredResourcePolicy {
         try {
             // These stacks are detached from the player's actual objects.
             ItemStack actual = info.createStack();
+            // Filled native item containers must never rely on optional PE processors.
+            if (hasEmbeddedItems(actual)) return true;
+            if (ModList.get().isLoaded("botania") && BotaniaPouchState.held(actual)) return true;
             ItemStack plain = info.itemOnly().createStack();
             // A changed native fluid payload may have no public item capability.
             for (var entry : info.getComponentsPatch().entrySet()) {
@@ -75,6 +78,15 @@ public final class StoredResourcePolicy {
             return true;
         }
     }
+    /** Existing vanilla filled-container policy, shared with the optional
+     * processor. No recursion, provider class loading or inventory mutation. */
+    static boolean hasEmbeddedItems(ItemStack stack) {
+        var container = stack.get(DataComponents.CONTAINER);
+        var bundle = stack.get(DataComponents.BUNDLE_CONTENTS);
+        return (container != null && container.stream().anyMatch(x -> !x.isEmpty()))
+                || (bundle != null && !bundle.isEmpty());
+    }
+
     private static boolean isFluid(Object value) {
         return value instanceof SimpleFluidContent || value instanceof FluidStack;
     }

@@ -1,0 +1,118 @@
+{
+  "sources": [
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "curios:slot/empty_curio_slot",
+      "sprite": "tyr_progression:item/curious_scroll/curio",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "curios:slot/empty_ring_slot",
+      "sprite": "tyr_progression:item/curious_scroll/ring",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "curios:slot/empty_body_slot",
+      "sprite": "tyr_progression:item/curious_scroll/body",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "curios:slot/empty_necklace_slot",
+      "sprite": "tyr_progression:item/curious_scroll/necklace",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "curios:slot/empty_charm_slot",
+      "sprite": "tyr_progression:item/curious_scroll/charm",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "curios:slot/empty_head_slot",
+      "sprite": "tyr_progression:item/curious_scroll/head",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "curios:slot/empty_hands_slot",
+      "sprite": "tyr_progression:item/curious_scroll/hands",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "curios:slot/empty_belt_slot",
+      "sprite": "tyr_progression:item/curious_scroll/belt",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "curios:slot/empty_back_slot",
+      "sprite": "tyr_progression:item/curious_scroll/back",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "curios:slot/empty_bracelet_slot",
+      "sprite": "tyr_progression:item/curious_scroll/bracelet",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "artifacts:slot/feet",
+      "sprite": "tyr_progression:item/curious_scroll/feet",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "curios:slot/an_focus_slot",
+      "sprite": "tyr_progression:item/curious_scroll/an_focus",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "malum:slot/empty_brooch_slot",
+      "sprite": "tyr_progression:item/curious_scroll/brooch",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "projecte:curios/empty_klein_star",
+      "sprite": "tyr_progression:item/curious_scroll/klein_star",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "projectexpansion:curios/transmutation_tablet",
+      "sprite": "tyr_progression:item/curious_scroll/transmutation_tablet",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "witchery:slot/poppet",
+      "sprite": "tyr_progression:item/curious_scroll/poppet",
+      "grey_background": false
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "pastel:slot/face",
+      "sprite": "tyr_progression:item/curious_scroll/face",
+      "grey_background": true
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "pastel:slot/pin",
+      "sprite": "tyr_progression:item/curious_scroll/pin",
+      "grey_background": true
+    },
+    {
+      "type": "tyr_progression:curious_scroll_ink",
+      "resource": "pastel:slot/pigment_palette",
+      "sprite": "tyr_progression:item/curious_scroll/pigment_palette",
+      "grey_background": true
+    }
+  ]
+}

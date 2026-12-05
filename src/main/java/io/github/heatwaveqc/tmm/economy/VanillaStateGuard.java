@@ -19,11 +19,8 @@ public final class VanillaStateGuard implements IDataComponentProcessor {
     @Override public boolean hasPersistentComponents() { return true; }
     private static boolean denied(ItemStack s) {
         if (ApprovedExclusionsMapper.IDS.contains(BuiltInRegistries.ITEM.getKey(s.getItem()).toString())) return true;
-        var container = s.get(DataComponents.CONTAINER);
-        var bundle = s.get(DataComponents.BUNDLE_CONTENTS);
         var writable = s.get(DataComponents.WRITABLE_BOOK_CONTENT);
-        return (container != null && container.stream().anyMatch(x -> !x.isEmpty()))
-                || (bundle != null && !bundle.isEmpty())
+        return StoredResourcePolicy.hasEmbeddedItems(s)
                 || (writable != null && !writable.pages().isEmpty())
                 || s.has(DataComponents.WRITTEN_BOOK_CONTENT);
     }

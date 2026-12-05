@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "status": "compile-validation-candidate-not-pack-freeze",
+  "tmm_matrix_revision": "dc983103d661a7903ae24697e6f84b8b7d11fad0",
+  "tmm_matrix_path": "docs/qa/provider-targets-20261204.json",
+  "tmm_binary_audit_run": 47465070833,
+  "tmm_binary_audit_job": 145499712132,
+  "selected": [
+    {
+      "slug": "curios",
+      "previous": "curios-neoforge-9.5.1+1.21.1.jar",
+      "filename": "curios-neoforge-9.6.1+1.21.1.jar",
+      "project": "vvuO3ImH",
+      "version": "8lywiRts",
+      "sha256": "84188457b9ef22e74113f1856fca7ffeb1195445627bfdf976f2e3006f0f3f5b",
+      "sha512": "da2b98fac6c9c01cddbc37e35392f9ba4ef430b580549297bfbff2f04632d31b63da66f5db281e28bc7828f7a0f31672c0a71008ac8f2f530fe43e78ae0c4bc0"
+    },
+    {
+      "slug": "cyclops-core",
+      "previous": "cyclopscore-1.21.1-neoforge-1.30.1.jar",
+      "filename": "cyclopscore-1.21.1-neoforge-1.30.2.jar",
+      "project": "Z9DM0LJ4",
+      "version": "mbABgx56",
+      "sha256": "c1108e0544e12d5ebb09c890e45fe412875b6a5844b36e8e08077aa6d1996034",
+      "sha512": "c5e7d8680963501908eec19b009e2f8b7265768a13f69bb4d581ad71d16c2e2aa11497da64ac7bae9a561009663fea7fc655a7029a68e3d2579a53f63419564b"
+    },
+    {
+      "slug": "evilcraft",
+      "previous": "evilcraft-1.21.1-neoforge-1.2.102.jar",
+      "filename": "evilcraft-1.21.1-neoforge-1.2.103.jar",
+      "project": "3ANq2btA",
+      "version": "Xq3b1K2q",
+      "sha256": "ae5cc1e7c01468cd7ab587007cb7e70d4cd406bc021c582ba177e02079ad5bc2",
+      "sha512": "10d3b323b695bcce153ef4dacad7c78c7589b03ddb5ef38c17463ec086b6066c033a84f243ecd4064dcc64ef8a8f9511d33a37b32050cc32dbd553353e032049"
+    },
+    {
+      "slug": "irons-lib",
+      "previous": "irons_lib-1.21.1-2.3.0.jar",
+      "filename": "irons_lib-1.21.1-2.4.0.jar",
+      "project": "9nfaJPtX",
+      "version": "26w23ufT",
+      "sha256": "bb283384114f1f872b982b2abceed073e69eb345451af2b14a966a532662a3cd",
+      "sha512": "48d6996d935be45c6da1013a493559fcc781d994662e4d51b8bf2086ae77e80f92831b885c5f413fd2640bad15b32abd935af327daabc9e8497dae1ec12027ed"
+    },
+    {
+      "slug": "irons-spells-n-spellbooks",
+      "previous": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "filename": "irons_spellbooks-1.21.1-3.16.4.jar",
+      "project": "s4OWxYQQ",
+      "version": "Gzh2DpBL",
+      "sha256": "c4db1ace9dc8b7440e53186c1f481d967af23a936abbcca372f6317cd354f9fd",
+      "sha512": "05309957ea3fee35c337b001b8a6d9d457a2d299f1c36ab376de18fae10a8d7ae61688b0a746ddde15667bab532627999e7c8ae140f23e9af721c4a0e642d957"
+    },
+    {
+      "slug": "just-another-witchery-remake",
+      "previous": "witchery-0.5.39+mc1.21.1.jar",
+      "filename": "witchery-0.5.42+mc1.21.1.jar",
+      "project": "LCO8KZvC",
+      "version": "CiFDLZF3",
+      "sha256": "9846513b24196a811e8230226fbbe54e922c480f101e557bee4a66d2f74415db",
+      "sha512": "ee9a6ef92a6e14a9a1d34ea99630502ccb08012af48b8207a1ba39fa2398dfc9872b4ffd51d96a3d20692b7d98d1562c2e8d4162be0b7f9adcb1215da6d978ea"
+    },
+    {
+      "slug": "puzzles-lib",
+      "previous": "PuzzlesLib-v21.1.60-mc1.21.1-NeoForge.jar",
+      "filename": "puzzleslib-v21.1.66-mc1.21.1+neoforge.jar",
+      "project": "QAGBst4M",
+      "version": "kmN5PWk9",
+      "sha256": "cb02de7e1d4a133746ec7b43a64eddc2cb621122cdc49e134a15272f456c31f2",
+      "sha512": "d265016586d39d7e0ac63b064fcad6fd64df79ce885ae81aa1d7a51ba32b4c6849c4b3021b563667eb392599512fe193adfa52b40d99a101ab411dd0b5c5d484"
+    },
+    {
+      "slug": "reliquary-reincarnations",
+      "previous": "reliquary-1.21.1-2.0.85.1599.jar",
+      "filename": "reliquary-1.21.1-2.0.87.1606.jar",
+      "project": "fQO83PId",
+      "version": "QVuRkPfR",
+      "sha256": "ce07bdd79e49690729f151e49a1c8288ebb4fdb86a6d70859678cd1683a90b9a",
+      "sha512": "284e55322f25add7ae594029b7a6cfb42208041972d44c8efeece3a663604aec392f48bced295df33b503631d74eb773eaf7e6939e4039d259f80f3c0f73e8ba"
+    }
+  ],
+  "held": [
+    {
+      "slug": "project-expansion",
+      "filename": "projectexpansion-1.21.1-1.0.6.jar",
+      "excluded_candidate": "projectexpansion-1.21.1-2.0.1.jar",
+      "reason": "candidate_dependency_hold"
+    },
+    {
+      "slug": "theurgy",
+      "filename": "theurgy-1.21.1-neoforge-1.79.0.jar",
+      "excluded_candidate": "theurgy-1.21.1-neoforge-1.80.0.jar",
+      "reason": "candidate_dependency_hold"
+    }
+  ],
+  "additional_validation_targets": [
+    {
+      "slug": "botania-revived",
+      "previous": "Botania-Revived-1.21.1-2.0.2-NeoForge.jar",
+      "filename": "Botania-Revived-1.21.1-3.0.1-NeoForge.jar",
+      "provider": "curseforge",
+      "project": "1725641",
+      "version": "10043802",
+      "hashes": {
+        "sha1": "38f496e47649a026ca564f08518ac5b53d53e0af",
+        "sha256": "e462f9da2b32d9dbad44ad7947c82b032fd3969bd56bc6815ff6d8aa11210bf9"
+      },
+      "survey_status": "candidate_dependency_hold",
+      "evidence": "owner-supplied Drive SHA256 corroborated by Economy exact candidate Module CI 47470925603/job145519012000; native closure still pending"
+    },
+    {
+      "slug": "neovitae",
+      "previous": "neovitae-1.21.1-1.1.54.jar",
+      "filename": "neovitae-1.21.1-1.1.55.jar",
+      "provider": "modrinth",
+      "project": "rvaW4C93",
+      "version": "BbmpgYXw",
+      "hashes": {
+        "sha1": "59660508e4328579f847aa848475ae9249d5464f",
+        "sha512": "6384cacfcc0d4a57eefe3e02972dc5642ff7a3ad6ad43554fa0407e573c5ee87d49da2207bdedc02424eba15d058fca4cb22e6f68c7d4ae4be08faafb3097d88",
+        "sha256": "b151a085eeb65e147d4f45f138faa774096d9139ef5953ddd2d0cd2755ffaff3"
+      },
+      "survey_status": "candidate_dependency_hold",
+      "evidence": "owner-supplied Drive SHA256 corroborated by Economy exact candidate Module CI 47470925603/job145519012000; native closure still pending"
+    }
+  ],
+  "additional_matrix_revision": "5b99a62e2933b272acfbfe630d2609edbbeca68a",
+  "additional_matrix_path": "docs/qa/provider-targets-20261204-authenticated.json",
+  "additional_matrix_run": 47467291661,
+  "research": {
+    "url": "https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/1035#issuecomment-7430855270",
+    "hosted_candidate": "8f4a8c3729f595710b5aa545b24594b4ee4ed1bc",
+    "run": 47470925603,
+    "job": 145519012000,
+    "pairs": {
+      "botania-revived": {
+        "old": {
+          "filename": "Botania-Revived-1.21.1-2.0.2-NeoForge.jar",
+          "download": {
+            "hash-format": "sha256",
+            "hash": "abd5b0feef60318e3ba0029fe1c7d00fdf1a9d1f300f178e9d10425d55ede62d",
+            "mode": "metadata:curseforge"
+          },
+          "update": {
+            "curseforge": {
+              "project-id": 1725641,
+              "file-id": 9577651
+            }
+          }
+        },
+        "candidate_sha256": "e462f9da2b32d9dbad44ad7947c82b032fd3969bd56bc6815ff6d8aa11210bf9",
+        "prefix": "velrondevs.botania",
+        "source": [
+          "BotaniaManaMapper.java",
+          "BotaniaPetalMapper.java",
+          "BotaniaPureDaisyMapper.java",
+          "converter/ManaConverters.java"
+        ],
+        "expected_class_delta": [
+          1686,
+          1612,
+          74,
+          18,
+          0
+        ]
+      },
+      "neovitae": {
+        "old": {
+          "filename": "neovitae-1.21.1-1.1.54.jar",
+          "download": {
+            "hash-format": "sha256",
+            "hash": "6a62fc0e6574d09071779548ae5ea23209b51e3db44f755d944cc2b8f803d08c",
+            "url": "https://cdn.modrinth.com/data/rvaW4C93/versions/AMCHcyqH/neovitae-1.21.1-1.1.54.jar"
+          }
+        },
+        "candidate_sha256": "b151a085eeb65e147d4f45f138faa774096d9139ef5953ddd2d0cd2755ffaff3",
+        "prefix": "com.breakinblocks.neovitae",
+        "source": [
+          "NeoVitaeAlchemyMapper.java",
+          "NeoVitaeIndustryMapper.java"
+        ],
+        "expected_class_delta": [
+          1263,
+          1259,
+          4,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "staged_refresh": {
+    "tmm_pr": 1036,
+    "tmm_head": "56e44e70bedba666b512e11e990274e35fb63645",
+    "manifest": "docs/qa/provider-refresh-20261204.json",
+    "status": "compile-validation-only",
+    "selected": [
+      {
+        "slug": "architectury-api",
+        "previous": "architectury-13.0.11-neoforge.jar",
+        "filename": "architectury-13.0.12-neoforge.jar",
+        "provider": "curseforge",
+        "project": "419699",
+        "version": "9608861",
+        "hashes": {
+          "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
+          "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0",
+          "sha512": "286127f99708d1e2723e1dcc9104ebcab258f04db92040fc2394e5b7faf36d731ef3b84e592d94ec0d0f7f899eca84f806b1e012223da4894d4d8af5030ffe0f"
+        }
+      },
+      {
+        "slug": "ars-nouveau",
+        "previous": "ars_nouveau-1.21.1-5.13.5.jar",
+        "filename": "ars_nouveau-1.21.1-5.14.0.jar",
+        "provider": "curseforge",
+        "project": "401955",
+        "version": "9924713",
+        "hashes": {
+          "sha1": "34172009aa3bdef9449e863c4223fdbe947a891d",
+          "sha512": "b0b378a1178cd339f0278cce2352a950300738510efb3070b9c91cd3df420948fd35f7c6a0dfec5937cb1f39680bf744b1936928054e130cb99ec670c73bf62a"
+        }
+      },
+      {
+        "slug": "ftb-library-forge",
+        "previous": "ftb-library-neoforge-2101.1.39.jar",
+        "filename": "ftb-library-neoforge-2101.1.40.jar",
+        "provider": "curseforge",
+        "project": "404465",
+        "version": "9650381",
+        "hashes": {
+          "sha1": "e5f24391a447754dbc6d37d866981f47d67bb664",
+          "sha256": "d97d8ae91b5049406f1bac5634ecbceafe7ff0f00e850047792deef4aec05d50",
+          "sha512": "e8c6b9670b8fbf20b3e7fde910ed7b3b5a6827180a3373bab3041e6f764a32e8048cbfaed66bc3bea8ace0ba8fd6bf60289ec00e68054c6505ab80a0b11168a1"
+        }
+      },
+      {
+        "slug": "ftb-quests-forge",
+        "previous": "ftb-quests-neoforge-2101.1.38.jar",
+        "filename": "ftb-quests-neoforge-2101.1.39.jar",
+        "provider": "curseforge",
+        "project": "289412",
+        "version": "9650792",
+        "hashes": {
+          "sha1": "d5a0de6ad0517fd843ea830b49b06287c0686906",
+          "sha256": "40f9bea7bb96e8129303b0dc1b9e47b38234f52018ff332f967be03df07a466e",
+          "sha512": "7fcb961c60fef951b4c3cbfd33c86fbffb22359a73794e78379398fd2254361dd318984b6311ad67919f4d6a0d049bf8782064c7a939f19fba813dd41d2a4c99"
+        }
+      },
+      {
+        "slug": "geckolib",
+        "previous": "geckolib-neoforge-1.21.1-4.9.3.jar",
+        "filename": "geckolib-neoforge-1.21.1-4.9.6.jar",
+        "provider": "curseforge",
+        "project": "388172",
+        "version": "9939003",
+        "hashes": {
+          "sha1": "56a92ca535021e7ebcc55c51617500d708416ca0",
+          "sha256": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee",
+          "sha512": "71c0a40068fcaeae30d22aae098de107a50d3584aac38f38e0479bd299e7bc1529c8bbdcf1176a7b92ed95fb841e636f07afeb41ab205a5e9ee857231409cf33"
+        }
+      },
+      {
+        "slug": "hammer-lib",
+        "previous": "HammerLib-1.21-21.0.17.jar",
+        "filename": "HammerLib-1.21.1-21.1.32.jar",
+        "provider": "curseforge",
+        "project": "247401",
+        "version": "9935312",
+        "hashes": {
+          "sha1": "b216835350ce9ea48b3eeda99cd9678e3ac4c6d3",
+          "sha256": "dbdc1c267f3ea9136a3d6d5839992f30ea0c69e9492e5faf7b4c2eb25e270bb0",
+          "sha512": "f86ba01a2c05648d1ab0a7df46008ac45b9db1cf65728a4e60edf7f944959b399ff32b1d4fea91076ed4319dc45b230b8eb47446dfd0ca4e9ac4df3c33f14c47"
+        }
+      },
+      {
+        "slug": "modonomicon",
+        "previous": "modonomicon-1.21.1-neoforge-1.123.0.jar",
+        "filename": "modonomicon-1.21.1-neoforge-1.123.2.jar",
+        "provider": "curseforge",
+        "project": "538392",
+        "version": "9915764",
+        "hashes": {
+          "sha1": "84d3fdb72ff4abfeb8e06102cc56e1e289f55d1b",
+          "sha256": "12231538cd67d900655759ee9b5131d7a4e64cf947ff23ccc4bc05c56f45fafe",
+          "sha512": "4185d008edd73eec89797b1fde628f6e775129deac9db92ac77f16e05d095683fec3440a6afa1e2e5bd2401cad5b60605cd022fa6379bf18e55723def3af6889"
+        }
+      },
+      {
+        "slug": "replication",
+        "previous": "Replication-1.21.1-1.2.7.jar",
+        "filename": "Replication-1.21.1-1.2.8.jar",
+        "provider": "curseforge",
+        "project": "638351",
+        "version": "9629335",
+        "hashes": {
+          "sha1": "59232e7ac1e970ee59acfcfe293e43d9e4dbbd98",
+          "sha256": "1ac7711f806d35b20b76d47e3aa2dc2143a2eb51fddcc553e8565247d9f490fe",
+          "sha512": "a72b1b2a9a9d7f65c7d525e2e49d34297ace3dd216c7c0a9bf200ae80f670bcb0669df2ebccd98960b54d60e941f0662ecf3a689660d66c64dd04134f1a8a91c"
+        }
+      },
+      {
+        "slug": "titanium",
+        "previous": "titanium-1.21-4.0.52.jar",
+        "filename": "titanium-1.21-4.0.56.jar",
+        "provider": "curseforge",
+        "project": "287342",
+        "version": "9627555",
+        "hashes": {
+          "sha1": "b7f6cb784d19ad35236b7aeba72b61d1fdab789e",
+          "sha256": "1484deb188aa48ce52a321f1dbd08db6b8ae1e604a4bc3148cdf0db460f9bea7",
+          "sha512": "e41f1cbbc04a5aa80ef24c377587e1eca837e1f8e7cfa2526f8f3efd6e9209875e9aa87c9964132c76e2b1d429096c28d03512cac490a52fc0dcbd70a23d8496"
+        }
+      }
+    ]
+  }
+}

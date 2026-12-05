@@ -1,5 +1,22 @@
-# TMM Economy — first source slice (#322)
+# Tyr Economy
+
+Standalone reusable Minecraft 1.21.1 / NeoForge economy module (Java 21). Native mod ID `tmm_economy` is retained for compatibility. Development release preparation; runtime and coordinated modpack cutover remain unverified.
+
+## Licensing and distribution
+
+Original code and assets: [MIT](LICENSE). The adapted EMC Catalyst side texture and animation metadata are **separately licensed under the [Botania license](BOTANIA-ASSET-LICENSE.md)**; see [credits](ASSET-CREDITS.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Free, non-monetized distribution only for the combined archive containing that artwork. External provider dependencies and Tyr Library are not bundled. No claim that the Botania material is MIT licensed.
+
+## Native ownership
+
+Tyr Utilities owns its 19 transferred compatibility mixins and Goety capability. Economy's archived donor classes/declarations remain for source and ABI regression evidence, but its plugin refuses to activate every transferred name and its constructor no longer registers the Goety capability. TMM must configure the corresponding Utilities opt-ins and verify provider and runtime parity before replacing the legacy combined implementation. See [handoff](design/TMM-DOWNSTREAM-HANDOFF.md). Progression transfer and pack-specific configuration remain under review.
+
+## Historical initial source slice
+
 Owner approval 2026-11-18: leave Impetus on native recipe/durability/repair behavior; blacklist filled Malum Spirit Jars, and implement finite Apotheosis gem EMC by type and purity. Do not change Malum mechanics. This independent module slice is a draft; #320 owns broader rates and exclusions. No active pack pin, index change, full build, assembly, server or client boot.
+
+## Standalone build and validation
+
+Run `gradle --no-daemon --rerun-tasks check jar` with Java 21 and Gradle 9.2.1; prerequisites and exact provider provenance are in [the product-owned lock](dependencies/economy-source/PROVENANCE.md). No TMM checkout or external compile classpath is required or accepted. Historical donor build commands below are provenance only, not current instructions.
 
 ## Sources and pricing
 ProjectE mc1.21.1 public IEMCMapper / IMappingCollector / IDataComponentProcessor APIs and DataComponentManager; exact installed PE1.1.0 file 6611984. Apotheosis source 84e27e7031c7e2ab2f2e8328daf491c88203fcbc (pinned 8.9.0, Placebo 9.9.4). Malum 1.21.1 source SpiritJarContentsComponent / MalumDataComponents; installed 1.8.2. No copied upstream implementation. Verify exact pinned binary signatures before promotion.

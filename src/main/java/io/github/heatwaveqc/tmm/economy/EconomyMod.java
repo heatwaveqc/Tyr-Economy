@@ -4,23 +4,33 @@ import io.github.heatwaveqc.tmm.economy.audit.EmcCoverageCommands;
 import io.github.heatwaveqc.tmm.economy.converter.ManaConverters;
 import io.github.heatwaveqc.tmm.economy.converter.SourceConverters;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
+import io.github.heatwaveqc.tmm.economy.compat.EconomyProviderPolicy;
+import io.github.heatwaveqc.tyr.library.compat.NeoForgeProviderVersions;
 import net.neoforged.fml.common.Mod;
 
 @Mod("tmm_economy")
 public final class EconomyMod {
     public EconomyMod(IEventBus bus) {
-        // Native-only optional compatibility: no IS3 classes loaded when absent.
-        if (io.github.heatwaveqc.tmm.economy.runtime.enchanting.EnchantingFeatureGate.enabled())
-            io.github.heatwaveqc.tmm.economy.runtime.enchanting.ArcaneDiscriminationRegistration.register(bus);
-        if (ModList.get().isLoaded("qshop") && ModList.get().isLoaded("kubejs"))
+        io.github.heatwaveqc.tmm.economy.runtime.curios.CuriousScrollRegistration.requireSingleOwner();
+        var configDir = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get();
+        var file = configDir.resolve(ResourceRateConfig.FILE);
+        var log = com.mojang.logging.LogUtils.getLogger();
+        var versions = NeoForgeProviderVersions.runtime();
+        if (ResourceRateConfig.loadAtStartup(configDir, versions))
+            log.info("Tyr Economy loaded 13 resource rates from {}", file);
+        else
+            log.info("Tyr Economy resource rates: standalone defaults ({} absent)", file);
+        log.info("Tyr Economy EMC denomination multiplier: {}", ResourceRateConfig.denomination().multiplier());
+        bus.addListener(io.github.heatwaveqc.tmm.economy.network.DenominationHandshake::registerPayloads);
+        bus.addListener(io.github.heatwaveqc.tmm.economy.network.DenominationHandshake::registerTask);
+        // Enchanting/anvil registration belongs exclusively to Tyr Progression.
+        if (EconomyProviderPolicy.shopStages(versions))
             io.github.heatwaveqc.tmm.economy.shop.ShopDimensionUnlocks.register();
-        if (ModList.get().isLoaded("projecte")) EmcCoverageCommands.registerIfProjectEInstalled();
-        if (ModList.get().isLoaded("projecte") && ModList.get().isLoaded("qshop"))
+        if (EconomyProviderPolicy.projectE(versions)) EmcCoverageCommands.registerIfProjectEInstalled();
+        if (EconomyProviderPolicy.shopStock(versions))
             io.github.heatwaveqc.tmm.economy.shop.DiamondShopStock.register();
-        if (ModList.get().isLoaded("botania")) ManaConverters.register(bus);
-        if (ModList.get().isLoaded("ars_nouveau")) SourceConverters.register(bus);
-        if (ModList.get().isLoaded("goety"))
-            io.github.heatwaveqc.tmm.economy.compat.GoetySoulAbsorberCapability.register(bus);
+        if (EconomyProviderPolicy.manaConverter(versions)) ManaConverters.register(bus);
+        if (EconomyProviderPolicy.sourceConverter(versions)) SourceConverters.register(bus);
+        // Goety insertion-only capability is exclusively owned by Tyr Utilities.
     }
 }

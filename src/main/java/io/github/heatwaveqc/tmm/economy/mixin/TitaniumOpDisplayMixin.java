@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-/** Titanium 4.0.52's shared energy tooltip, including Replication machines.
+/** Titanium 4.0.56's shared energy tooltip, including Replication machines.
  * Only the second literal is the formatted measurement. Preserve the header,
  * locale-sensitive numbers, formatting, and all energy calculations. */
 @Pseudo

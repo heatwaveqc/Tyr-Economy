@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "chapter": "config/ftbquests/quests/chapters/intro.snbt",
+  "quest": "544D4D1100000001",
+  "preserve_reward": "544D701000200003",
+  "append_reward": {
+    "id": "544D701000200004",
+    "type": "item",
+    "item": {
+      "id": "tmm:coin",
+      "count": 1
+    },
+    "count": 16,
+    "team_reward": false
+  },
+  "description": "Your bag needs a Bundle accessory slot. Claim these 16 coins, open the Adventurers' Shop with /qshop open tmm, exchange the coins for wallet balance using Coin Exchange, then buy Curious Scroll: Bundle in Curious Scrolls. Right-click the scroll to unlock the slot permanently, then equip your bag.",
+  "shop_open_command": "qshop open tmm",
+  "depends_on": [
+    890,
+    978
+  ],
+  "note": "Donor for quest/economy writers; preserve existing IDs. Verify personal reward ID uniqueness, localization and supported clickable command on selected candidate."
+}

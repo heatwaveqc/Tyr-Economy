@@ -73,14 +73,18 @@ class ConverterRecipeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validator.validate_recipe(obj, name="emc_source_jar")
         obj = recipe("emc_source_jar")
+        obj["neoforge:conditions"] = [c for c in obj["neoforge:conditions"] if c["modid"] != "projecte"]
+        with self.assertRaises(ValueError):
+            validator.validate_recipe(obj, name="emc_source_jar")
+        obj = recipe("emc_source_jar")
         obj["neoforge:conditions"].append({
-            "type": "neoforge:mod_loaded", "modid": "projecte"
+            "type": "neoforge:mod_loaded", "modid": "unrelated"
         })
         with self.assertRaises(ValueError):
             validator.validate_recipe(obj, name="emc_source_jar")
 
     def test_arcane_recipe_rejects_gate_and_result_drift(self):
-        obj = json.loads((validator.RECIPES / "arcane_discrimination.json").read_text())
+        obj = json.loads((validator.ROOT / "design/progression-transfer/arcane_discrimination.json").read_text())
         validator.validate_arcane_recipe(obj)
         bad = copy.deepcopy(obj)
         bad["neoforge:conditions"].pop()
@@ -98,13 +102,12 @@ class ConverterRecipeTests(unittest.TestCase):
             "PortableEnchantingLegacyMenuMixin",
             "PortableEnchantingLegacyBooksMixin",
         }
-        self.assertEqual(hooks, {name for name in manifest["mixins"]
-                                 if name.startswith("PortableEnchanting")})
+        hooks.update({"ApothicPersonalFilterMixin", "EidolonPersonalFilterMixin", "PortableAnvilOpenMixin"})
+        self.assertFalse(hooks.intersection(manifest["mixins"]))
         self.assertEqual(len(manifest["mixins"]), len(set(manifest["mixins"])))
         self.assertEqual("io.github.heatwaveqc.tmm.economy.mixin.EconomyEnchantingMixinPlugin",
                          manifest["plugin"])
-        self.assertTrue({"ApothicPersonalFilterMixin", "EidolonPersonalFilterMixin"} <= set(manifest["mixins"]))
-        # Common-side hooks, never client-only; all remain mandatory under the shared optional gate.
+        # Retired hooks must not appear on either side.
         self.assertFalse(hooks.intersection(manifest.get("client", [])))
         self.assertTrue(manifest["required"])
         self.assertEqual(1, manifest["injectors"]["defaultRequire"])

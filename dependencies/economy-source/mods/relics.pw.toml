@@ -1,0 +1,13 @@
+name = "Relics"
+filename = "relics-1.21.1-0.12.9.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/OCJRPujW/versions/CWPAvFMI/relics-1.21.1-0.12.9.jar"
+hash-format = "sha1"
+hash = "6b17e3a3292bf678415b4763cf830df1d01ebc33"
+
+[update]
+[update.modrinth]
+mod-id = "OCJRPujW"
+version = "CWPAvFMI"

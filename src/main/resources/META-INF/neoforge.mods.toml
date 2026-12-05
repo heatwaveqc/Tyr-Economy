@@ -164,23 +164,12 @@ side="CLIENT"
 [[dependencies.tmm_economy]]
 modId="titanium"
 type="optional"
-versionRange="[4.0.52]"
+versionRange="[4.0.56]"
 ordering="AFTER"
 side="CLIENT"
 
-[[dependencies.tmm_economy]]
-modId="improvableskills"
-type="optional"
-versionRange="[21.0.2]"
-ordering="AFTER"
-side="BOTH"
-
-[[dependencies.tmm_economy]]
-modId="apothic_enchanting"
-type="optional"
-versionRange="[1.6.4]"
-ordering="AFTER"
-side="BOTH"
-
 [[mixins]]
 config="tmm_economy.mixins.json"
+
+[[mixins]]
+config="tmm_economy_curious_layout.mixins.json"

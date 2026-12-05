@@ -24,6 +24,8 @@ codechicken-lib-1-8 cloth-config puzzles-lib smartbrainlib bookshelf improvable-
 ftb-quests-forge ftb-library-forge ftb-teams-forge prefab
 """.split()
 HOSTS = {"cdn.modrinth.com", "edge.forgecdn.net", "mediafilez.forgecdn.net"}
+ROOT = Path(__file__).resolve().parents[1]
+LOCAL_LOCK = ROOT / "dependencies/economy-source"
 
 def read_lock(root):
     pack = tomllib.loads((root / "pack.toml").read_text(encoding="utf-8"))
@@ -88,9 +90,8 @@ def fetch(pin, dest):
 
 def main():
     if len(sys.argv) != 3:
-        raise SystemExit("usage: fetch_compile_classpath.py <reviewed Packwiz checkout root> <fresh temporary directory>")
-    root = Path(sys.argv[1]).resolve(strict=True)
-    pins = read_lock(root)
+        raise SystemExit("usage: fetch_compile_classpath.py <--local-lock|reviewed fixture root> <fresh temporary directory>")
+    pins = read_lock(LOCAL_LOCK if sys.argv[1] == "--local-lock" else Path(sys.argv[1]).resolve(strict=True))
     dest = Path(sys.argv[2]).resolve()
     dest.mkdir(parents=True, exist_ok=False)
     with ThreadPoolExecutor(max_workers=4) as pool:
