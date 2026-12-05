@@ -2,6 +2,7 @@ package io.github.heatwaveqc.tmm.economy.converter;
 
 import java.math.BigInteger;
 import java.util.Objects;
+import io.github.heatwaveqc.tmm.economy.valuation.EmcDenomination;
 
 /** Exact OP/EMC exchange plans. The caller must commit matched debits and
  * credits against real storage on the server thread; a plan is not a transfer.
@@ -30,6 +31,29 @@ public final class OpExchange {
     /** Bound reverse transfer by source OP, destination EMC space and tier EMC budget. */
     public static Plan reverse(long storedOp, BigInteger freeEmc, BigInteger emcBudget) {
         return plan(freeEmc, storedOp, emcBudget, OP_PER_EMC_IN);
+    }
+
+    /** Native whole-batch OP plan for a denomination; exact reciprocal ratio
+     * without integer truncation, shared by future ledger integration. */
+    public static Plan denominatedForward(BigInteger storedEmc, long freeOp, BigInteger budget, EmcDenomination scale) {
+        return denominated(storedEmc, freeOp, budget, OP_PER_EMC_OUT, scale);
+    }
+    public static Plan denominatedReverse(long storedOp, BigInteger freeEmc, BigInteger budget, EmcDenomination scale) {
+        return denominated(freeEmc, storedOp, budget, OP_PER_EMC_IN, scale);
+    }
+    private static Plan denominated(BigInteger emcLimit, long opLimit, BigInteger budget,
+                                     int opPerBase, EmcDenomination scale) {
+        Objects.requireNonNull(emcLimit);
+        Objects.requireNonNull(budget);
+        if (emcLimit.signum() < 0 || budget.signum() < 0 || opLimit < 0)
+            throw new IllegalArgumentException("negative exchange limit");
+        BigInteger emc = BigInteger.valueOf(scale.multiplier());
+        BigInteger op = BigInteger.valueOf(opPerBase);
+        BigInteger gcd = emc.gcd(op);
+        emc = emc.divide(gcd);
+        op = op.divide(gcd);
+        BigInteger count = emcLimit.min(budget).divide(emc).min(BigInteger.valueOf(opLimit).divide(op));
+        return new Plan(count.multiply(emc), count.multiply(op).longValueExact());
     }
 
     private static Plan plan(BigInteger emcLimit, long opLimit, BigInteger budget, int opPerEmc) {

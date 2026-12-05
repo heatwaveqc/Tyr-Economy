@@ -27,6 +27,20 @@ class OpExchangeTest {
         assertEquals(new OpExchange.Plan(n(0),0),OpExchange.reverse(249,n(100),n(16)));
         assertEquals(new OpExchange.Plan(n(1),250),OpExchange.reverse(5000,n(1),n(16)));
     }
+    @Test void expandedOpRatiosAndLoss() {
+        var scale = new io.github.heatwaveqc.tmm.economy.valuation.EmcDenomination(100);
+        assertEquals(new OpExchange.Plan(n(5),8), OpExchange.denominatedForward(n(5),8,n(5),scale));
+        assertEquals(new OpExchange.Plan(n(0),0), OpExchange.denominatedForward(n(4),8,n(5),scale));
+        assertEquals(new OpExchange.Plan(n(2),5), OpExchange.denominatedReverse(5,n(2),n(2),scale));
+        assertEquals(new OpExchange.Plan(n(0),0), OpExchange.denominatedReverse(4,n(2),n(2),scale));
+        var f = OpExchange.denominatedForward(n(10000),Long.MAX_VALUE,n(10000),scale);
+        assertEquals(16000,f.op());
+        assertEquals(n(6400), OpExchange.denominatedReverse(f.op(),n(10000),n(10000),scale).emc());
+        var legacy = new io.github.heatwaveqc.tmm.economy.valuation.EmcDenomination(1);
+        assertEquals(OpExchange.forward(n(100),3000,n(16)),OpExchange.denominatedForward(n(100),3000,n(16),legacy));
+        assertEquals(OpExchange.reverse(5000,n(100),n(16)),OpExchange.denominatedReverse(5000,n(100),n(16),legacy));
+    }
+
     @Test void roundTripAndBounds() {
         var f=OpExchange.forward(n(100),Long.MAX_VALUE,n(100));
         assertEquals(n(64),OpExchange.reverse(f.op(),n(1000),n(1000)).emc());

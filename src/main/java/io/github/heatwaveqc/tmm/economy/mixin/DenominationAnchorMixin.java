@@ -4,6 +4,7 @@ import io.github.heatwaveqc.tmm.economy.ResourceRateConfig;
 import moze_intel.projecte.shaded.org.apache.commons.math3.fraction.BigFraction;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
@@ -16,14 +17,15 @@ public abstract class DenominationAnchorMixin {
     @ModifyArg(method = "setValueBefore(Ljava/lang/Object;Ljava/lang/Long;)V",
         at = @At(value = "INVOKE", target = "Lmoze_intel/projecte/api/mapper/collector/IExtendedMappingCollector;setValueBefore(Ljava/lang/Object;Ljava/lang/Comparable;)V"),
         index = 1, require = 1)
-    private Comparable<?> tmm$before(Comparable<?> base) { return normalize(base); }
+    private Comparable<?> tmm$before(Comparable<?> base) { return tmm$normalize(base); }
 
     @ModifyArg(method = "setValueAfter(Ljava/lang/Object;Ljava/lang/Long;)V",
         at = @At(value = "INVOKE", target = "Lmoze_intel/projecte/api/mapper/collector/IExtendedMappingCollector;setValueAfter(Ljava/lang/Object;Ljava/lang/Comparable;)V"),
         index = 1, require = 1)
-    private Comparable<?> tmm$after(Comparable<?> base) { return normalize(base); }
+    private Comparable<?> tmm$after(Comparable<?> base) { return tmm$normalize(base); }
 
-    private static Comparable<?> normalize(Comparable<?> base) {
+    @Unique
+    private static Comparable<?> tmm$normalize(Comparable<?> base) {
         var scale = ResourceRateConfig.denomination();
         if (scale.multiplier() == 1) return base;
         var fraction = (BigFraction) base;

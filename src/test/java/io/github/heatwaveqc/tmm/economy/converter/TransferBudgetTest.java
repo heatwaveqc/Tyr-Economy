@@ -27,6 +27,22 @@ class TransferBudgetTest {
         assertEquals(BigInteger.ZERO,p.refundForAccepted(-1));
         assertEquals(BigInteger.ZERO,p.refundForAccepted(101));
     }
+    @Test void expandedManaAndSourceExactBatches() {
+        var scale = new io.github.heatwaveqc.tmm.economy.valuation.EmcDenomination(100);
+        var mana = TransferBudget.planDenominated(0, 20, BigInteger.valueOf(100), 20, 1, scale);
+        assertEquals(20, mana.units());
+        assertEquals(BigInteger.valueOf(100), mana.cost());
+        assertEquals(BigInteger.valueOf(95), mana.refundForAccepted(1));
+        var source = TransferBudget.planDenominated(0, 4, BigInteger.valueOf(300), 4, 3, scale);
+        assertEquals(4, source.units());
+        assertEquals(BigInteger.valueOf(300), source.cost());
+        assertEquals(BigInteger.valueOf(225), source.refundForAccepted(1));
+        assertEquals(0, TransferBudget.planDenominated(0, 4, BigInteger.valueOf(74), 4, 3, scale).units());
+        assertEquals(TransferBudget.plan(0, 20, BigInteger.TEN, 20, 1),
+                TransferBudget.planDenominated(0,20,BigInteger.TEN,20,1,
+                    new io.github.heatwaveqc.tmm.economy.valuation.EmcDenomination(1)));
+    }
+
     @Test void invalid() {
         assertEquals(0,TransferBudget.plan(-1,100,BigInteger.TEN,20,1).units());
         assertEquals(0,TransferBudget.plan(101,100,BigInteger.TEN,20,1).units());

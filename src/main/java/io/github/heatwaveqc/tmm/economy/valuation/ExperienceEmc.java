@@ -11,7 +11,13 @@ public final class ExperienceEmc {
 
     public static long fromPoints(long points) {
         if (points < 0) throw new IllegalArgumentException("Negative XP");
-        return Math.multiplyExact(points, EMC_PER_POINT);
+        return fromPoints(points, io.github.heatwaveqc.tmm.economy.ResourceRateConfig.denomination());
+    }
+
+    public static long fromPoints(long points, EmcDenomination denomination) {
+        if (points < 0) throw new IllegalArgumentException("Negative XP");
+        return denomination.normalize(EmcDenomination.Base.of(EMC_PER_POINT))
+                .amount().times(ValuationAmount.of(points)).numerator().longValueExact();
     }
 
     public static long pointsBetweenLevels(int lower, int upper) {

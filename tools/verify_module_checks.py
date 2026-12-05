@@ -53,6 +53,7 @@ def static(mods):
     run("tools/audit_multidose_flask_consumers.py", pinned_jar(mods, "irons-spells-n-spellbooks"), pinned_jar(mods, "occultism"), pinned_jar(mods, "neovitae"))
     run("tools/audit_valuation_hook_abi.py", str(mods))
     run("tools/audit_emc_denomination.py", str(mods))
+    run("tools/audit-op-converter.py", pinned_jar(mods, "projecte-energy-converters"))
     print("PASS Economy source, Python regressions and native provider ABI checks")
 
 

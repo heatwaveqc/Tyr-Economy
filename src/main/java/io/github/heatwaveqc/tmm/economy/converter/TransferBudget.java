@@ -1,9 +1,23 @@
 package io.github.heatwaveqc.tmm.economy.converter;
 
 import java.math.BigInteger;
+import io.github.heatwaveqc.tmm.economy.valuation.EmcDenomination;
 
 /** Pure exact whole-batch arithmetic. No floating point or narrowing of a wallet. */
 public record TransferBudget(int units, BigInteger cost, int unitsPerBatch, int emcPerBatch) {
+    /** A base resource batch is a ratio, not an independently priced item.
+     * Reduce the normalized cost before selecting integral native batches. */
+    public static TransferBudget planDenominated(int current, int capacity, BigInteger balance,
+            int baseUnits, int baseEmc, EmcDenomination denomination) {
+        if (baseUnits <= 0 || baseEmc <= 0)
+            throw new IllegalArgumentException("invalid base exchange ratio");
+        BigInteger nativeCost = denomination.nativeAnchor(BigInteger.valueOf(baseEmc));
+        BigInteger units = BigInteger.valueOf(baseUnits);
+        BigInteger gcd = nativeCost.gcd(units);
+        return plan(current, capacity, balance, units.divide(gcd).intValueExact(),
+                nativeCost.divide(gcd).intValueExact());
+    }
+
     public static TransferBudget plan(int current, int capacity, BigInteger balance,
                                       int unitsPerBatch, int emcPerBatch) {
         if (unitsPerBatch <= 0 || emcPerBatch <= 0)
