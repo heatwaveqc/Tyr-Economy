@@ -34,9 +34,13 @@ def verify_policy(table):
 def verify_botania(bridge, policy):
     body = method_with_descriptor(bridge, "held", "(" + STACK + ")Z")
     for token in ("PetalPouchItem", "FlowerPouchItem", "String Items",
-                  "ItemNBTHelper.getList:", "ItemStackSerialization.write:", "ItemStack.EMPTY:",
+                  "isMiniHandbag:", "ItemNBTHelper.getTagCopy:", "CompoundTag.get:",
+                  "ListTag", "ItemStackSerialization.write:", "ItemStack.EMPTY:",
                   "equals:"):
         require(any(token in line for line in body), "Botania pouch guard missing " + token)
+    handbag = method_with_descriptor(bridge, "isMiniHandbag", "(" + STACK + ")Z")
+    for token in ("velrondevs.extrabotany.common.item.MiniHandbagItem", "Class.getSuperclass:", "Class.getName:"):
+        require(any(token in line for line in handbag), "optional handbag match missing " + token)
     held = method_with_descriptor(policy, "held", "(" + INFO + ")Z")
     calls = [i for i, line in enumerate(held) if "BotaniaPouchState.held:" in line]
     require(len(calls) == 1, "mandatory policy must call optional pouch bridge")

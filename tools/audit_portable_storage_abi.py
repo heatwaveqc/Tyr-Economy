@@ -68,6 +68,10 @@ def audit_botania_payload(jar: Path) -> None:
                "common.block.PetalApothecaryBlock")
     for target in targets:
         body = javap(jar, prefix + target, code=True)
+        if target == "common.helper.ItemNBTHelper":
+            for token in ("getTagCopy(net.minecraft.world.item.ItemStack)", "DataComponents.CUSTOM_DATA:", "CustomData.copyTag:"):
+                if token not in body:
+                    raise ValueError("Botania raw storage snapshot ABI drift: " + token)
         if target == "common.item.ItemBackedInventory":
             for token in ("String Items", "ItemNBTHelper.getList:", "ItemNBTHelper.setList:", "ItemStackSerialization.write:"):
                 if token not in body:
@@ -100,7 +104,10 @@ def audit(dir_path: Path) -> None:
                 if snippet not in signature:
                     raise AssertionError(f"{jarname}!{cls}: missing expected ABI: {snippet}")
             if cls.endswith("MiniHandbagItem"):
-                print("REVIEW Extra Botany native handbag payload", javap(jar, cls, code=True), sep="\n", flush=True)
+                code = javap(jar, cls, code=True)
+                if "velrondevs/botania/common/item/ItemBackedInventory.\"<init>\":(Lnet/minecraft/world/item/ItemStack;I)V" not in code:
+                    raise AssertionError("MiniHandbag no longer uses native Botania item-backed storage")
+                print("REVIEW Extra Botany native handbag payload", code, sep="\n", flush=True)
             if cls.endswith("MiniHandbagMenu"):
                 code = javap(jar, cls, code=True)
                 if "net/minecraft/world/inventory/Slot" not in code:
