@@ -1,0 +1,112 @@
+{
+  "allow_clean_advance": false,
+  "authorization": {
+    "allowed_app_ids": [
+      null,
+      1144995
+    ],
+    "issue_id": 6816187089,
+    "issue_number": 15,
+    "mode": "issue-comment"
+  },
+  "baseline": {
+    "evidence": "https://github.com/heatwaveqc/Tyr-Economy/issues/9#issuecomment-7443670166",
+    "no_bypass": true,
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "parameters": {
+          "allowed_merge_methods": [
+            "merge",
+            "squash",
+            "rebase"
+          ],
+          "dismiss_stale_reviews_on_push": false,
+          "require_code_owner_review": false,
+          "require_extra_approval_for_unattributed_changes": true,
+          "require_last_push_approval": false,
+          "required_approving_review_count": 0,
+          "required_review_thread_resolution": false,
+          "required_reviewers": []
+        },
+        "type": "pull_request"
+      },
+      {
+        "parameters": {
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "compile-and-test",
+              "integration_id": 15368
+            }
+          ],
+          "strict_required_status_checks_policy": true
+        },
+        "type": "required_status_checks"
+      }
+    ],
+    "ruleset_id": 28790561,
+    "verified_at": "2026-12-05T19:03:35Z"
+  },
+  "caller": "native-clean.yml",
+  "candidate_workflow_blob": "a7a91d77521ec8cb95b44ead68c9ed57e7caff34",
+  "integrator_ids": [
+    22598785
+  ],
+  "ledger": {
+    "app_ids": [
+      15368
+    ],
+    "issue_id": 6816187089,
+    "issue_number": 15,
+    "writer_id": 41898282
+  },
+  "mode": "native",
+  "native_profile": {
+    "gates": [
+      {
+        "app_id": 15368,
+        "context": "module / verify",
+        "identity_format": "module-commit-v1",
+        "required": false,
+        "required_steps": [
+          "Checkout exact candidate",
+          "Verify checkout and toolchain selection",
+          "Compile, run module checks, build local JAR",
+          "Verify tests, JAR metadata and record artifact provenance",
+          "Retain verification evidence"
+        ],
+        "workflow": "module-ci.yml",
+        "workflow_blob": "a7a91d77521ec8cb95b44ead68c9ed57e7caff34",
+        "workflow_id": 439761063
+      },
+      {
+        "app_id": 15368,
+        "context": "compile-and-test",
+        "identity_format": "module-success-wrapper-v1",
+        "required": true,
+        "required_steps": [
+          "Require successful shared module verification"
+        ],
+        "workflow": "module-ci.yml",
+        "workflow_blob": "a7a91d77521ec8cb95b44ead68c9ed57e7caff34",
+        "workflow_id": 439761063
+      }
+    ],
+    "repository_id": 1479774777
+  },
+  "production_policy": {
+    "excluded_paths": [],
+    "kind": "module",
+    "schema": 1
+  },
+  "repository": "heatwaveqc/Tyr-Economy",
+  "schema": 2,
+  "target": "main",
+  "tooling_sha": "a3d02b950e4a28458d606fdf96c8640b732ff215"
+}

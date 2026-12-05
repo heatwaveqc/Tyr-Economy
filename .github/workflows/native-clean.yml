@@ -1,0 +1,108 @@
+name: Tyr local integration
+on:
+  issue_comment:
+    types: [created]
+  workflow_run:
+    workflows: ["Module CI"]
+    types: [completed]
+  schedule:
+    - cron: '17 7 * * *'
+    - cron: '5,35 * * * *'
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        description: Repository-local integration operation (not a grant)
+        required: true
+        default: observe
+        options: [observe, execute, revoke]
+permissions: {}
+jobs:
+  observe:
+    if: >-
+      github.repository == 'heatwaveqc/Tyr-Economy' &&
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'issue_comment' &&
+        github.event.issue.number == 15 &&
+        github.event.issue.id == 6816187089 &&
+        !github.event.issue.pull_request &&
+        startsWith(github.event.comment.body, 'tyr-integration-refresh:v1 ')) ||
+       (github.event_name == 'workflow_dispatch' && inputs.operation == 'observe') ||
+       (vars.TYR_NATIVE_INTEGRATION_ENABLED != 'true' &&
+        ((github.event_name == 'schedule' && github.event.schedule == '17 7 * * *') ||
+         (github.event_name == 'workflow_run' &&
+          github.event.workflow_run.event == 'pull_request' &&
+          github.event.workflow_run.head_repository.full_name == github.repository))))
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      pull-requests: read
+      issues: read
+    concurrency:
+      group: tyr-native-integration-local
+      cancel-in-progress: false
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-observe.yml@a3d02b950e4a28458d606fdf96c8640b732ff215
+    with:
+      tooling_sha: 'a3d02b950e4a28458d606fdf96c8640b732ff215'
+  execute:
+    if: >-
+      github.repository == 'heatwaveqc/Tyr-Economy' &&
+      github.ref == 'refs/heads/main' &&
+      vars.TYR_NATIVE_INTEGRATION_ENABLED == 'true' &&
+      ((github.event_name == 'issue_comment' &&
+        github.event.issue.number == 15 &&
+        github.event.issue.id == 6816187089 &&
+        !github.event.issue.pull_request &&
+        startsWith(github.event.comment.body, 'tyr-integration-execute:v1 ')) ||
+       (github.event_name == 'workflow_dispatch' && inputs.operation == 'execute') ||
+       (github.event_name == 'schedule' && github.event.schedule == '17 7 * * *') ||
+       (github.event_name == 'workflow_run' &&
+        github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    permissions:
+      contents: write
+      actions: read
+      checks: read
+      pull-requests: write
+      issues: write
+    concurrency:
+      group: tyr-native-integration-local
+      cancel-in-progress: false
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-execute.yml@a3d02b950e4a28458d606fdf96c8640b732ff215
+    with:
+      tooling_sha: 'a3d02b950e4a28458d606fdf96c8640b732ff215'
+  revoke:
+    if: >-
+      github.repository == 'heatwaveqc/Tyr-Economy' &&
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'issue_comment' &&
+        github.event.issue.number == 15 &&
+        github.event.issue.id == 6816187089 &&
+        !github.event.issue.pull_request &&
+        startsWith(github.event.comment.body, 'tyr-integration-revoke:v1 ')) ||
+       (github.event_name == 'workflow_dispatch' && inputs.operation == 'revoke') ||
+       (github.event_name == 'schedule' && github.event.schedule == '5,35 * * * *'))
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    concurrency:
+      group: tyr-native-integration-local
+      cancel-in-progress: false
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-revoke.yml@a3d02b950e4a28458d606fdf96c8640b732ff215
+    with:
+      tooling_sha: 'a3d02b950e4a28458d606fdf96c8640b732ff215'
+  main_ci:
+    if: ${{ needs.execute.outputs.main_sha != '' }}
+    needs: execute
+    permissions:
+      contents: read
+      actions: write
+      checks: read
+      pull-requests: read
+      issues: read
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-main-ci.yml@a3d02b950e4a28458d606fdf96c8640b732ff215
+    with:
+      tooling_sha: 'a3d02b950e4a28458d606fdf96c8640b732ff215'
+      source_sha: ${{ needs.execute.outputs.main_sha }}
