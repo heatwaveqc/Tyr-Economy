@@ -48,6 +48,8 @@ public final class EconomyMixinRequirements {
         var rules = new LinkedHashMap<String, Predicate<ProviderVersions>>();
         add(rules, EconomyProviderPolicy::projectE,
             "GoetyProjectERemainderMixin", "ScrollKnowledgeMixin", "ScrollConsumeMixin", "ScrollQuickMoveMixin", "ScrollOutputMixin", "RelicTemplateMixin", "TomeTemplateMixin", "TomeMaterializationMixin", "TomeCondenserLockMixin", "StoredResourceGuardMixin");
+        add(rules, EconomyProviderPolicy::denominationGraph,
+            "DenominationAnchorMixin", "DenominationCacheMixin");
         add(rules, EconomyProviderPolicy::expansion,
             "ExpansionScrollImportMixin", "ExpansionScrollTabletMixin", "ExpansionScrollReturnMixin", "ExpansionScrollCollectionMixin", "ExpansionTomeCondenserLockMixin");
         add(rules, EconomyProviderPolicy::energy,

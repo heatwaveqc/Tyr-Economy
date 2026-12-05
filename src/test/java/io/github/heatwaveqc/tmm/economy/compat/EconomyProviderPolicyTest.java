@@ -23,7 +23,7 @@ class EconomyProviderPolicyTest {
             assertTrue(java.util.Collections.disjoint(classified, EconomyMixinRequirements.utilitiesTransferNames()));
             classified.addAll(EconomyMixinRequirements.utilitiesTransferNames());
             assertEquals(names, classified);
-            assertEquals(23, EconomyMixinRequirements.gatedNames().size());
+            assertEquals(25, EconomyMixinRequirements.gatedNames().size());
             assertEquals(6, EconomyMixinRequirements.progressionTransferNames().size());
             assertTrue(java.util.Collections.disjoint(names, EconomyMixinRequirements.progressionTransferNames()));
             assertEquals(19, EconomyMixinRequirements.utilitiesTransferNames().size());
@@ -32,6 +32,14 @@ class EconomyProviderPolicyTest {
             assertEquals(Set.of("JadeOpDisplayMixin","TitaniumOpDisplayMixin","QuestShopToolbarMixin"), client);
             assertTrue(config.get("required").getAsBoolean());
             assertEquals(1, config.getAsJsonObject("injectors").get("defaultRequire").getAsInt());
+        }
+    }
+
+    @Test void denominationHooksRequireExactReviewedProjectE() {
+        for (String version : new String[]{"1.1.0", "1.1.1", "present"}) {
+            var provider = ProviderVersions.from(id -> id.equals("projecte") ? version : null);
+            assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled("DenominationAnchorMixin", provider));
+            assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled("DenominationCacheMixin", provider));
         }
     }
 

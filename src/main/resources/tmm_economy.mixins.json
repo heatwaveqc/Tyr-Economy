@@ -24,6 +24,8 @@
     "OpConverterStatusMixin",
     "OpConverterTooltipMixin",
     "StoredResourceGuardMixin",
+    "DenominationAnchorMixin",
+    "DenominationCacheMixin",
     "RepairTalismanCharmMixin",
     "ApotheosisPotionCharmRecipeMixin",
     "ApotheosisPotionCharmEligibilityMixin",

@@ -34,6 +34,19 @@ class EmcDenominationTest {
                 SCALE.reciprocal(ValuationAmount.of(200)));
     }
 
+    @Test void nativeGraphAnchorsAndSentinelsBeforeQuantization() {
+        assertEquals(BigInteger.valueOf(100), SCALE.nativeAnchor(BigInteger.ONE));
+        assertEquals(BigInteger.ZERO, SCALE.nativeAnchor(BigInteger.ZERO));
+        assertEquals(BigInteger.valueOf(Long.MIN_VALUE), SCALE.nativeAnchor(BigInteger.valueOf(Long.MIN_VALUE)));
+        assertEquals(BigInteger.valueOf(Long.MAX_VALUE).multiply(BigInteger.valueOf(100)),
+                SCALE.nativeAnchor(BigInteger.valueOf(Long.MAX_VALUE)));
+        assertEquals(BigInteger.valueOf(150), SCALE.nativeAnchor(BigInteger.valueOf(3)).divide(BigInteger.TWO));
+        assertEquals(BigInteger.valueOf(100), BigInteger.valueOf(3).divide(BigInteger.TWO).multiply(BigInteger.valueOf(100)));
+        assertFalse(SCALE.useLegacyCache(true));
+        assertTrue(new EmcDenomination(1).useLegacyCache(true));
+        assertFalse(new EmcDenomination(1).useLegacyCache(false));
+    }
+
     @Test void checkedBoundsAndLegacyIdentity() {
         assertThrows(IllegalArgumentException.class, () -> new EmcDenomination(0));
         assertThrows(IllegalArgumentException.class, () -> new EmcDenomination(-1));

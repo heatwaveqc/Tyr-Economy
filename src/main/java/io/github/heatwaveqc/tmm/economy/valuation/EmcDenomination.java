@@ -37,6 +37,15 @@ public record EmcDenomination(int multiplier) {
         return new ValuationAmount(unitsPerBaseEmc.numerator(),
                 unitsPerBaseEmc.denominator().multiply(BigInteger.valueOf(multiplier)));
     }
+    /** Preserve zero and negative native sentinel/control values. Positive
+     * anchors remain arbitrary precision until native graph quantization. */
+    public BigInteger nativeAnchor(BigInteger baseNumerator) {
+        Objects.requireNonNull(baseNumerator);
+        return baseNumerator.signum() > 0
+                ? baseNumerator.multiply(BigInteger.valueOf(multiplier)) : baseNumerator;
+    }
+    public boolean useLegacyCache(boolean requested) { return multiplier == 1 && requested; }
+
     public void requireLegacyRuntime() {
         if (multiplier != 1)
             throw new IllegalArgumentException("EMC denomination " + multiplier

@@ -9,7 +9,7 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
-from audit_valuation_hook_abi import PE, EXP, verify_pin
+from audit_valuation_hook_abi import PE, EXP, verify_pin, methods, require_method
 
 SURFACES = {
     "mapping": (b"EMCMappingHandler", b"IMappingCollector", b"setValueBefore", b"setValueAfter", b"addConversion", b"CustomEMC", b"Fraction", b"BigFraction"),
@@ -21,7 +21,22 @@ SURFACES = {
 FOCUS = re.compile(r"(EMCMappingHandler|.*MappingCollector.*|.*GraphMapper.*|.*CustomEMC.*|.*APICustomEMC.*|.*Default.*EMC.*|.*Default.*Mapper.*|.*Fraction.*|.*EMCMapper.*|.*CollectorBlockEntity.*|.*RelayBlockEntity.*|.*KleinStar.*|.*Config.*|.*EMCStorage.*|.*EmcStorage.*)$")
 
 
+def verify_graph_ingress(jar):
+    collector = "moze_intel.projecte.emc.collector.LongToBigFractionCollector"
+    found = methods(jar, collector)
+    for name in ("setValueBefore", "setValueAfter"):
+        require_method(found, collector, name, "(Ljava/lang/Object;Ljava/lang/Long;)V",
+            (("IExtendedMappingCollector." + name + ":(Ljava/lang/Object;Ljava/lang/Comparable;)V", 1),))
+    handler = "moze_intel.projecte.emc.EMCMappingHandler"
+    require_method(methods(jar, handler), handler, "map",
+        "(Lnet/minecraft/server/ReloadableServerResources;Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/server/packs/resources/ResourceManager;)V",
+        (("MappingConfig.usePregenerated:()Z", 1),))
+    print("PASS exact native denomination anchor and cache hook cardinality; no runtime activation")
+
+
 def scan(jar):
+    if jar.name == PE:
+        verify_graph_ingress(jar)
     with zipfile.ZipFile(jar) as z:
         groups = {key: [] for key in SURFACES}
         focus = []
@@ -36,7 +51,11 @@ def scan(jar):
             for key, needles in SURFACES.items():
                 if any(n in data for n in needles):
                     groups[key].append(cls)
-            if FOCUS.fullmatch(cls.rsplit(".", 1)[-1]):
+            if FOCUS.fullmatch(cls.rsplit(".", 1)[-1]) or cls.rsplit(".", 1)[-1] in {
+                "EnumCollectorTier", "EnumRelayTier", "CollectorMK1BlockEntity", "CollectorMK2BlockEntity", "CollectorMK3BlockEntity",
+                "RelayMK1BlockEntity", "RelayMK2BlockEntity", "RelayMK3BlockEntity", "EmcBlockEntity",
+                "BlockEntityCollector", "BlockEntityRelay", "BlockEntityPowerFlower", "BlockEntityEMC", "BlockEntityEMCLink", "BlockEntityCondenserMK3",
+                "ItemCompressedCollector", "PowerFlowerCollector", "ItemMatterUpgrader", "BlockCollector", "BlockRelay", "BlockEMCLink"}:
                 focus.append(cls)
         print("REVIEW denomination inventory", jar.name, json.dumps(groups), flush=True)
         print("REVIEW native EMC JSON members", jar.name, json.dumps(resources), flush=True)

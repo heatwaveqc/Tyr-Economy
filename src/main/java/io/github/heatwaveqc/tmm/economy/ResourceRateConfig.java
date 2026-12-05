@@ -18,7 +18,9 @@ import java.util.Set;
  * defaults; present-but-invalid file must stop startup, not silently reprice. */
 public final class ResourceRateConfig {
     public static final String FILE = "tyr-economy-resource-rates.json";
+    private static volatile EmcDenomination activeDenomination = new EmcDenomination(1);
     private ResourceRateConfig() {}
+    public static EmcDenomination denomination() { return activeDenomination; }
 
     /** Return true only after an explicit file is validated and published. */
     public static boolean loadAtStartup(Path configDir) {
@@ -26,8 +28,10 @@ public final class ResourceRateConfig {
         try {
             if (Files.notExists(file)) return false;
             try (Reader reader = Files.newBufferedReader(file)) {
-                var rates = parse(reader);
-                ResourceAccounting.configureAtStartup(rates);
+                var parsed = parseProfile(reader);
+                parsed.denomination().requireLegacyRuntime();
+                ResourceAccounting.configureAtStartup(parsed.rates());
+                activeDenomination = parsed.denomination();
                 return true;
             }
         } catch (IOException | RuntimeException e) {
@@ -35,7 +39,13 @@ public final class ResourceRateConfig {
         }
     }
 
+    private record Profile(EmcDenomination denomination, Map<String,String> rates) {}
     static Map<String,String> parse(Reader source) throws IOException {
+        var profile = parseProfile(source);
+        profile.denomination().requireLegacyRuntime();
+        return profile.rates();
+    }
+    private static Profile parseProfile(Reader source) throws IOException {
         var reader = new JsonReader(source);
         reader.setLenient(false);
         Set<String> seen = new HashSet<>();
@@ -75,8 +85,7 @@ public final class ResourceRateConfig {
             throw new IllegalArgumentException("Expected exact native EMC resource profile and unit");
         // Never activate a mixed denomination while native graph, generation,
         // storage and save-state surfaces are not yet wired and reviewed (#12).
-        denomination.requireLegacyRuntime();
-        return validate(rates);
+        return new Profile(denomination, validate(rates));
     }
 
     private static String string(JsonReader reader) throws IOException {
