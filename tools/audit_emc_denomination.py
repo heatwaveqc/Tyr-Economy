@@ -48,7 +48,19 @@ def verify_graph_ingress(jar):
         raise ValueError("Unverified pregenerated cache false branch")
     if not re.search(r"(?m)^\s*22:\s+invokestatic.*Optional.empty:", read):
         raise ValueError("Pregenerated cache false branch does not return empty")
-    print("PASS repair mapped-value boundary and pregenerated cache false branch")
+    repair = "moze_intel.projecte.gameObjs.customRecipes.RecipesCovalenceRepair"
+    require_method(methods(jar, repair), repair, "findIngredients",
+        "(Lnet/minecraft/world/item/crafting/CraftingInput;)Lmoze_intel/projecte/gameObjs/customRecipes/RecipesCovalenceRepair$RepairTargetInfo;",
+        (("LongStream.sum:()J", 1),))
+    cmd = "moze_intel.projecte.network.commands.SetEmcCMD"
+    cmd_desc = "(Lcom/mojang/brigadier/context/CommandContext;Lmoze_intel/projecte/api/nss/NSSItem;J)I"
+    require_method(methods(jar, cmd), cmd, "setEmc", cmd_desc,
+        (("CustomEMCParser.addToFile:(Lmoze_intel/projecte/api/nss/NSSItem;J)V", 1),))
+    for entry in ("lambda$register$1", "lambda$register$2", "lambda$register$3"):
+        require_method(methods(jar, cmd), cmd, entry,
+            "(Lcom/mojang/brigadier/context/CommandContext;)I",
+            (("setEmc:" + cmd_desc, 1),))
+    print("PASS repair mapped-value and budget boundaries, base custom EMC command ingress and pregenerated cache false branch")
     for cls, selectors in (
         ("moze_intel.projecte.gameObjs.EnumCollectorTier", (("getGenRate","()J"),("getStorage","()J"))),
         ("moze_intel.projecte.gameObjs.EnumRelayTier", (("getChargeRate","()J"),("getStorage","()J"))),

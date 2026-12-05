@@ -97,6 +97,24 @@ public record EmcDenomination(int multiplier) {
         long quotient = mappedEmc / durability;
         return quotient + (mappedEmc % durability == 0 ? 0 : 1);
     }
+    /** Peer must have the same positive startup multiplier. */
+    public boolean matchesPeer(int peerMultiplier) { return multiplier == peerMultiplier; }
+    /** Base custom anchors may not exceed the native mapped long boundary. */
+    public boolean canRepresentBaseAnchor(long base) {
+        return base >= 0 && base <= Long.MAX_VALUE / multiplier;
+    }
+    /** A dust budget outside the native long range is not a valid recipe.
+     * Return zero so both matches and direct assembly fail without repair. */
+    public long repairBudget(java.util.stream.LongStream mappedDust) {
+        try {
+            return mappedDust.reduce(0L, (a, b) -> {
+                if (a < 0 || b < 0) throw new ArithmeticException("negative mapped dust");
+                return Math.addExact(a, b);
+            });
+        } catch (ArithmeticException overflow) {
+            return 0;
+        }
+    }
     public boolean useLegacyCache(boolean requested) { return multiplier == 1 && requested; }
 
     public void requireLegacyRuntime() {

@@ -27,6 +27,8 @@
     "DenominationAnchorMixin",
     "DenominationCacheMixin",
     "DenominationRepairCostMixin",
+    "DenominationRepairBudgetMixin",
+    "DenominationSetEmcCommandMixin",
     "DenominationCollectorTierMixin",
     "DenominationRelayTierMixin",
     "DenominationKleinStarMixin",

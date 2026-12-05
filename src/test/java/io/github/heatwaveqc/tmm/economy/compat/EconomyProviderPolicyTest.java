@@ -23,7 +23,7 @@ class EconomyProviderPolicyTest {
             assertTrue(java.util.Collections.disjoint(classified, EconomyMixinRequirements.utilitiesTransferNames()));
             classified.addAll(EconomyMixinRequirements.utilitiesTransferNames());
             assertEquals(names, classified);
-            assertEquals(57, EconomyMixinRequirements.gatedNames().size());
+            assertEquals(59, EconomyMixinRequirements.gatedNames().size());
             assertEquals(6, EconomyMixinRequirements.progressionTransferNames().size());
             assertTrue(java.util.Collections.disjoint(names, EconomyMixinRequirements.progressionTransferNames()));
             assertEquals(19, EconomyMixinRequirements.utilitiesTransferNames().size());
@@ -41,6 +41,8 @@ class EconomyProviderPolicyTest {
             assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled("DenominationAnchorMixin", provider));
             assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled("DenominationCacheMixin", provider));
             assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled("DenominationRepairCostMixin", provider));
+            assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled("DenominationRepairBudgetMixin", provider));
+            assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled("DenominationSetEmcCommandMixin", provider));
             for (String hook : Set.of("DenominationRelayBonusMixin", "DenominationMatterFurnaceMixin", "DenominationTimeWatchMixin", "DenominationDestructionCatalystMixin", "DenominationVolcaniteAmuletMixin", "DenominationHyperkineticLensMixin", "DenominationBodyStoneMixin", "DenominationSoulStoneMixin", "DenominationLifeStoneMixin", "DenominationHarvestGoddessMixin", "DenominationIgnitionMixin", "DenominationSWRGMixin", "DenominationEntityFireProjectileMixin", "DenominationEntityLavaProjectileMixin", "DenominationEntitySWRGProjectileMixin", "DenominationEntityMobRandomizerMixin", "DenominationInternalAbilitiesMixin"))
                 assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled(hook, provider), hook);
         }

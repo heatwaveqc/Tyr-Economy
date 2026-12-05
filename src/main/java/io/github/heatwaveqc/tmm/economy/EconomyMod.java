@@ -21,6 +21,8 @@ public final class EconomyMod {
         var versions = NeoForgeProviderVersions.runtime();
         EconomyProviderPolicy.requireDenominationProviders(versions, ResourceRateConfig.denomination().multiplier());
         log.info("Tyr Economy EMC denomination multiplier: {}", ResourceRateConfig.denomination().multiplier());
+        bus.addListener(io.github.heatwaveqc.tmm.economy.network.DenominationHandshake::registerPayloads);
+        bus.addListener(io.github.heatwaveqc.tmm.economy.network.DenominationHandshake::registerTask);
         // Enchanting/anvil registration belongs exclusively to Tyr Progression.
         if (EconomyProviderPolicy.shopStages(versions))
             io.github.heatwaveqc.tmm.economy.shop.ShopDimensionUnlocks.register();

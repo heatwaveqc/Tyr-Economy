@@ -95,6 +95,21 @@ class EmcDenominationTest {
         assertThrows(IllegalArgumentException.class, () -> SCALE.fixedFloatRate(Float.NaN));
     }
 
+    @Test void peerAndBaseAnchorChecksAndDustBudget() {
+        assertTrue(SCALE.matchesPeer(100));
+        assertFalse(SCALE.matchesPeer(1));
+        assertFalse(SCALE.matchesPeer(0));
+        assertFalse(SCALE.matchesPeer(-100));
+        assertTrue(SCALE.canRepresentBaseAnchor(0));
+        assertTrue(SCALE.canRepresentBaseAnchor(Long.MAX_VALUE / 100));
+        assertFalse(SCALE.canRepresentBaseAnchor(Long.MAX_VALUE / 100 + 1));
+        assertFalse(SCALE.canRepresentBaseAnchor(-1));
+        assertEquals(300, SCALE.repairBudget(java.util.stream.LongStream.of(100, 200)));
+        assertEquals(Long.MAX_VALUE, SCALE.repairBudget(java.util.stream.LongStream.of(Long.MAX_VALUE - 1, 1)));
+        assertEquals(0, SCALE.repairBudget(java.util.stream.LongStream.of(Long.MAX_VALUE, 1)));
+        assertEquals(0, SCALE.repairBudget(java.util.stream.LongStream.of(100, -1)));
+    }
+
     @Test void repairQuoteUsesNativeMappedValueWithExactCeiling() {
         assertEquals(5, SCALE.repairCostPerDurability(1000, 200));
         assertEquals(6, SCALE.repairCostPerDurability(1001, 200));
