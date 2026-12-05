@@ -78,6 +78,24 @@ def verify_graph_ingress(jar):
                   if "consumeFuel:" in body and "IEMCProxy.getValue:" in body]
     if len(candidates) != 1 or "Items.ARROW:" not in candidates[0][1]:
         raise ValueError("Unverified mapped arrow fuel path")
+    # Source-aligned projectile costs; exact bytecode gate before activation.
+    for entity, name, desc, token in (
+        ("EntityFireProjectile", "onHitEntity", "(Lnet/minecraft/world/phys/EntityHitResult;)V", "consumeFuel:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z"),
+        ("EntityLavaProjectile", "onHitBlock", "(Lnet/minecraft/world/phys/BlockHitResult;)V", "consumeFuel:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z"),
+        ("EntityLavaProjectile", "onHitEntity", "(Lnet/minecraft/world/phys/EntityHitResult;)V", "consumeFuel:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z"),
+        ("EntitySWRGProjectile", "onHitBlock", "(Lnet/minecraft/world/phys/BlockHitResult;)V", "consumeFuel:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z"),
+        ("EntitySWRGProjectile", "onHitEntity", "(Lnet/minecraft/world/phys/EntityHitResult;)V", "consumeFuel:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z"),
+        ("EntityMobRandomizer", "onHitEntity", "(Lnet/minecraft/world/phys/EntityHitResult;)V", "consumePlayerFuel:(Lnet/minecraft/world/entity/player/Player;J)J"),
+    ):
+        cls = "moze_intel.projecte.gameObjs.entity." + entity
+        require_method(methods(jar, cls), cls, name, desc, ((token, 1),))
+    flight = "moze_intel.projecte.handlers.InternalAbilities"
+    table = methods(jar, flight)
+    selected = [key for key, body in table.items()
+                if key[0].startswith("lambda$shouldPlayerFly$") and "ItemPE.hasEmc:" in body]
+    if len(selected) != 1:
+        raise ValueError("Ambiguous native SWRG flight affordability predicate: " + str(selected))
+    require_method(table, flight, *selected[0], (("ItemPE.hasEmc:", 1),))
     print("PASS exact native denomination anchor, cache, PE tier/storage and fixed-cost hook cardinality; no runtime activation")
 
 
@@ -155,7 +173,7 @@ def scan(jar):
             for key, needles in SURFACES.items():
                 if any(n in data for n in needles):
                     groups[key].append(cls)
-            if (cls.startswith("moze_intel.projecte.gameObjs.items.") and any(n in data for n in SURFACES["fixed_cost_candidates"])) or FOCUS.fullmatch(cls.rsplit(".", 1)[-1]) or cls.rsplit(".", 1)[-1] in {
+            if any(n in data for n in SURFACES["fixed_cost_candidates"]) or FOCUS.fullmatch(cls.rsplit(".", 1)[-1]) or cls.rsplit(".", 1)[-1] in {
                 "EnumCollectorTier", "EnumRelayTier", "CollectorMK1BlockEntity", "CollectorMK2BlockEntity", "CollectorMK3BlockEntity",
                 "RelayMK1BlockEntity", "RelayMK2BlockEntity", "RelayMK3BlockEntity", "EmcBlockEntity",
                 "BlockEntityCollector", "BlockEntityRelay", "BlockEntityPowerFlower", "BlockEntityEMC", "BlockEntityEMCLink", "BlockEntityCondenserMK3",
@@ -184,8 +202,47 @@ def scan(jar):
                 for chunk in chunks:
                     if len(chunk.splitlines()) <= 3 or re.search(
                         r"setValueBefore|setValueAfter|addConversion|Fraction|longValue|intValue|"
-                        r"getEmc|setEmc|EMC|emc|KleinStar|Collector|Relay|PowerFlower|BonusToAdd|consumeFuel|hasEmc|removeFractional|consumePlayerFuel|getCost", chunk):
+                        r"getEmc|setEmc|EMC|emc|KleinStar|Collector|Relay|PowerFlower|BonusToAdd|consumeFuel|hasEmc|removeFractional|consumePlayerFuel|getCost|ToolHelper", chunk):
                         print(chunk[:14000], flush=True)
+
+
+# Class-file reference census across the *already hash-verified compile
+# provider directory*. A direct link is a candidate, not proof of economic
+# use; reflection, scripts and the full downstream roster are separate.
+PE_REFERENCES = (b"moze_intel/projecte/", b"cool/furry/mc/neoforge/projectexpansion/")
+ECONOMIC_REFERENCES = (b"getEmc", b"getEMC", b"getValue", b"setEmc", b"setEMC",
+                       b"extractEmc", b"insertEmc", b"consumeFuel", b"hasEmc",
+                       b"removeEmc", b"consumePlayerFuel", b"setValueBefore",
+                       b"setValueAfter", b"addConversion", b"getMaximumEmc",
+                       b"getSellValue", b"emcCost", b"EMCMappingHandler")
+
+def scan_addons(directory):
+    roster = []
+    for jar in sorted(directory.glob("*.jar")):
+        if jar.name in (PE, EXP):
+            continue
+        referenced = []
+        candidates = []
+        with zipfile.ZipFile(jar) as z:
+            for name in sorted(z.namelist()):
+                if not name.endswith(".class") or name.startswith("META-INF/"):
+                    continue
+                data = z.read(name)
+                if any(ref in data for ref in PE_REFERENCES):
+                    cls = name.removesuffix(".class").replace("/", ".")
+                    referenced.append(cls)
+                    if any(ref in data for ref in ECONOMIC_REFERENCES):
+                        candidates.append(cls)
+        roster.append((jar.name, len(referenced), len(candidates)))
+        if referenced:
+            print("REVIEW addon references", jar.name, json.dumps(referenced), flush=True)
+        for cls in candidates:
+            for (name, desc), body in methods(jar, cls).items():
+                if any(re.search(r"\\binvoke\\w*\\b.*(?:moze_intel/projecte/|cool/furry/mc/neoforge/projectexpansion/)", line)
+                       for line in body.splitlines()):
+                    print("REVIEW addon direct invocation", jar.name, cls, name, desc, flush=True)
+                    print(body, flush=True)
+    print("REVIEW addon roster [jar, PE references, economic candidates]", json.dumps(roster), flush=True)
 
 
 if __name__ == "__main__":
@@ -194,4 +251,5 @@ if __name__ == "__main__":
     directory = Path(sys.argv[1])
     for name in (PE, EXP):
         scan(verify_pin(directory, name))
+    scan_addons(directory)
     print("TYPE A denomination census only: non-unit runtime activation remains held (#12).")

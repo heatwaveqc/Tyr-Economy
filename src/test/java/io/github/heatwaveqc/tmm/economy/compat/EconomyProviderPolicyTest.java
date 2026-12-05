@@ -23,7 +23,7 @@ class EconomyProviderPolicyTest {
             assertTrue(java.util.Collections.disjoint(classified, EconomyMixinRequirements.utilitiesTransferNames()));
             classified.addAll(EconomyMixinRequirements.utilitiesTransferNames());
             assertEquals(names, classified);
-            assertEquals(49, EconomyMixinRequirements.gatedNames().size());
+            assertEquals(54, EconomyMixinRequirements.gatedNames().size());
             assertEquals(6, EconomyMixinRequirements.progressionTransferNames().size());
             assertTrue(java.util.Collections.disjoint(names, EconomyMixinRequirements.progressionTransferNames()));
             assertEquals(19, EconomyMixinRequirements.utilitiesTransferNames().size());
@@ -40,7 +40,7 @@ class EconomyProviderPolicyTest {
             var provider = ProviderVersions.from(id -> id.equals("projecte") ? version : null);
             assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled("DenominationAnchorMixin", provider));
             assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled("DenominationCacheMixin", provider));
-            for (String hook : Set.of("DenominationRelayBonusMixin", "DenominationMatterFurnaceMixin", "DenominationTimeWatchMixin", "DenominationDestructionCatalystMixin", "DenominationVolcaniteAmuletMixin", "DenominationHyperkineticLensMixin", "DenominationBodyStoneMixin", "DenominationSoulStoneMixin", "DenominationLifeStoneMixin", "DenominationHarvestGoddessMixin", "DenominationIgnitionMixin", "DenominationSWRGMixin"))
+            for (String hook : Set.of("DenominationRelayBonusMixin", "DenominationMatterFurnaceMixin", "DenominationTimeWatchMixin", "DenominationDestructionCatalystMixin", "DenominationVolcaniteAmuletMixin", "DenominationHyperkineticLensMixin", "DenominationBodyStoneMixin", "DenominationSoulStoneMixin", "DenominationLifeStoneMixin", "DenominationHarvestGoddessMixin", "DenominationIgnitionMixin", "DenominationSWRGMixin", "DenominationEntityFireProjectileMixin", "DenominationEntityLavaProjectileMixin", "DenominationEntitySWRGProjectileMixin", "DenominationEntityMobRandomizerMixin", "DenominationInternalAbilitiesMixin"))
                 assertEquals(version.equals("1.1.0"), EconomyMixinRequirements.enabled(hook, provider), hook);
         }
     }
@@ -58,6 +58,24 @@ class EconomyProviderPolicyTest {
                 for (String hook : Set.of("DenominationExpansionStorageMixin", "DenominationExpansionStarMixin", "DenominationInfiniteFuelMixin", "DenominationInfiniteSteakMixin", "DenominationBookTeleportMixin", "DenominationInfiniteFuelTooltipMixin", "DenominationInfiniteSteakTooltipMixin"))
                     assertEquals(expected, EconomyMixinRequirements.enabled(hook, versions), hook);
             }
+    }
+
+    @Test void denominationProviderPreflightNeverSilentlySkipsRequiredHooks() {
+        var versions = new HashMap<String,String>();
+        var v = ProviderVersions.from(versions::get);
+        assertDoesNotThrow(() -> EconomyProviderPolicy.requireDenominationProviders(v, 1));
+        assertThrows(IllegalArgumentException.class, () -> EconomyProviderPolicy.requireDenominationProviders(v, 100));
+        versions.put("projecte", "1.1.0");
+        assertDoesNotThrow(() -> EconomyProviderPolicy.requireDenominationProviders(v, 100));
+        versions.put("projectexpansion", "1.0.7");
+        assertThrows(IllegalArgumentException.class, () -> EconomyProviderPolicy.requireDenominationProviders(v, 100));
+        versions.put("projectexpansion", "1.0.6");
+        versions.put("projecte_energy", "0.1.5");
+        assertThrows(IllegalArgumentException.class, () -> EconomyProviderPolicy.requireDenominationProviders(v, 100));
+        versions.put("projecte_energy", "0.1.4");
+        assertDoesNotThrow(() -> EconomyProviderPolicy.requireDenominationProviders(v, 100));
+        versions.put("projecte", "1.1.1");
+        assertThrows(IllegalArgumentException.class, () -> EconomyProviderPolicy.requireDenominationProviders(v, 100));
     }
 
     @Test void absentAndPartialProviderCombinations() {

@@ -13,6 +13,19 @@ public final class EconomyProviderPolicy {
     public static boolean denominationExpansion(ProviderVersions v) {
         return denominationGraph(v) && v.exact("projectexpansion", "1.0.6");
     }
+    /** Before activating a non-unit denomination, reject unsupported installed
+     * provider versions rather than silently disabling their exact-version mixins.
+     * Optional absent providers do not prevent standalone use. This preflight
+     * is independent of the current activation hold in ResourceRateConfig. */
+    public static void requireDenominationProviders(ProviderVersions v, int multiplier) {
+        if (multiplier == 1) return;
+        if (!denominationGraph(v))
+            throw new IllegalArgumentException("Non-unit EMC requires ProjectE 1.1.0");
+        if (v.present("projectexpansion") && !denominationExpansion(v))
+            throw new IllegalArgumentException("Non-unit EMC requires installed Project Expansion 1.0.6");
+        if (v.present("projecte_energy") && !energy(v))
+            throw new IllegalArgumentException("Non-unit EMC requires installed ProjectE Energy 0.1.4");
+    }
     public static boolean expansion(ProviderVersions v) { return projectE(v) && v.present("projectexpansion"); }
     public static boolean energy(ProviderVersions v) { return projectE(v) && v.exact("projecte_energy", "0.1.4"); }
     public static boolean manaConverter(ProviderVersions v) { return projectE(v) && v.present("botania"); }
