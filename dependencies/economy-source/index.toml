@@ -2658,7 +2658,7 @@ metafile = true
 
 [[files]]
 file = "mods/botania-revived.pw.toml"
-hash = "1afaf5985c453bb3aa86d411c543be420a26f41f3f0005746d6399046f5ebf33"
+hash = "06d3644fdb7495840ab5032fe2b6212c58252ab5c0de65b44ce251f4adf38203"
 metafile = true
 
 [[files]]
@@ -3283,7 +3283,7 @@ metafile = true
 
 [[files]]
 file = "mods/neovitae.pw.toml"
-hash = "c7fc52e7609ffe319a34c4f8e1a0babe334646ebbdc21c2bf9a3b5c2346a0633"
+hash = "951ff22867f50705cded842e5e27ec3185f83f12e8eb67245c9e5964b171c425"
 metafile = true
 
 [[files]]

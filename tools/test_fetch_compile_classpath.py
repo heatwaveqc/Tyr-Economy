@@ -32,7 +32,8 @@ class CompileClasspathTests(unittest.TestCase):
         root = resolver.LOCAL_LOCK
         manifest = json.loads((root / "provider-targets-20261204.json").read_text())
         self.assertEqual(8, len(manifest["selected"]))
-        self.assertEqual(3, len(manifest["held"]))
+        self.assertEqual(2, len(manifest["held"]))
+        self.assertEqual(2, len(manifest["additional_validation_targets"]))
         self.assertEqual("compile-validation-candidate-not-pack-freeze", manifest["status"])
         pins = resolver.read_lock(root)
         files = {p["filename"]: p for p in pins}
@@ -46,6 +47,23 @@ class CompileClasspathTests(unittest.TestCase):
                 self.assertEqual(row["sha512"], pin["download"]["hash"])
                 self.assertIn(row["filename"], files)
                 self.assertNotIn(row["previous"], files)
+        for row in manifest["additional_validation_targets"]:
+            with self.subTest(slug=row["slug"]):
+                pin = tomllib.loads((root / "mods" / (row["slug"] + ".pw.toml")).read_text())
+                self.assertEqual(row["filename"], pin["filename"])
+                self.assertIn(row["filename"], files)
+                self.assertNotIn(row["previous"], files)
+                self.assertEqual("candidate_dependency_hold", row["survey_status"])
+                provider = row["provider"]
+                update = pin["update"][provider]
+                if provider == "curseforge":
+                    self.assertEqual(row["project"], str(update["project-id"]))
+                    self.assertEqual(row["version"], str(update["file-id"]))
+                else:
+                    self.assertEqual(row["project"], update["mod-id"])
+                    self.assertEqual(row["version"], update["version"])
+                algo = pin["download"]["hash-format"]
+                self.assertEqual(row["hashes"][algo], pin["download"]["hash"])
         for row in manifest["held"]:
             with self.subTest(slug=row["slug"]):
                 self.assertIn(row["filename"], files)

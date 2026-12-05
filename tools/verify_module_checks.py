@@ -23,7 +23,21 @@ def pinned_jar(mods, slug):
     return mods / pin['filename']
 
 
+def candidate_evidence(mods):
+    manifest = json.loads((ROOT / "dependencies/economy-source/provider-targets-20261204.json").read_text())
+    for row in manifest["additional_validation_targets"]:
+        jar = pinned_jar(mods, row["slug"])
+        assert jar.name == row["filename"]
+        for algorithm, expected in row["hashes"].items():
+            with jar.open("rb") as stream:
+                assert hashlib.file_digest(stream, algorithm).hexdigest() == expected, row["slug"]
+        with jar.open("rb") as stream:
+            actual = hashlib.file_digest(stream, "sha256").hexdigest()
+        print("PASS candidate bytes", row["slug"], jar.name, "sha256", actual, flush=True)
+
+
 def static(mods):
+    candidate_evidence(mods)
     # All former custom CI checks, including the complete Python discovery
     # suite (formerly partially repeated in a separate step).
     run("tools/verify_converter_contract.py")

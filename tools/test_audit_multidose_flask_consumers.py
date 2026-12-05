@@ -13,7 +13,7 @@ class MultidosePinTests(unittest.TestCase):
         for slug, name in (
             ("irons-spells-n-spellbooks", "irons_spellbooks-1.21.1-3.16.4.jar"),
             ("occultism", "occultism-1.21.1-neoforge-1.227.0.jar"),
-            ("neovitae", "neovitae-1.21.1-1.1.54.jar"),
+            ("neovitae", "neovitae-1.21.1-1.1.55.jar"),
         ):
             with self.subTest(slug=slug):
                 pin = tomllib.loads((audit.LOCK / f"{slug}.pw.toml").read_text(encoding="utf-8"))

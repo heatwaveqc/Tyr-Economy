@@ -20,7 +20,7 @@ TARGETS = {
             "mayPlace(net.minecraft.world.item.ItemStack)",
         ),
     },
-    "Botania-Revived-1.21.1-2.0.2-NeoForge.jar": {
+    "Botania-Revived-1.21.1-3.0.1-NeoForge.jar": {
         "velrondevs.botania.common.item.ItemBackedInventory": (
             "net.minecraft.world.item.ItemStack stack;",
             "setChanged()",

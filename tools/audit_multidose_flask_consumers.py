@@ -90,7 +90,7 @@ def main() -> None:
         "DataComponents.POTION_CONTENTS",
         "NVDataComponents.FLASK_EFFECTS",
     ):
-        require(flask, needle, "Neo Vitae 1.1.54 multiuse flask and mirrored potion")
+        require(flask, needle, "Neo Vitae exact pinned multiuse flask and mirrored potion")
 
     resources = Path(__file__).resolve().parents[1] / "src/main/resources"
     mixins = (resources / "tmm_economy.mixins.json").read_text()
