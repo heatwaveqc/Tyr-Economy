@@ -68,9 +68,16 @@ dependencies {
     // Minecraft provides Gson at runtime; declare it explicitly for isolated JUnit.
     testImplementation 'com.google.code.gson:gson:2.11.0'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.junit.platform:junit-platform-launcher'
 }
-tasks.named('test', Test) { useJUnitPlatform() }
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    def inventory = layout.buildDirectory.file('verification/discovered-tests.json').get().asFile
+    systemProperty 'tyr.economy.test.inventory', inventory.absolutePath
+    systemProperty 'tyr.economy.test.classes', sourceSets.test.output.classesDirs.asPath
+    outputs.file(inventory)
+    doFirst { project.delete(inventory) }
+}
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 tasks.named('processResources') {
     inputs.property 'mod_version', mod_version

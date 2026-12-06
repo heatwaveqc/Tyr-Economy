@@ -8,7 +8,8 @@ import subprocess
 import sys
 import tomllib
 import zipfile
-import xml.etree.ElementTree as ET
+from test_execution_inventory import verify_execution
+from archive_inventory import verify_mixins, verify_scrolls
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 if not __debug__:
@@ -104,8 +105,8 @@ def static(mods):
 def evidence(mods, build):
     root = ROOT
     files = sorted((build/"test-results/test").glob("TEST-*.xml"))
-    totals = {k: sum(int(ET.parse(p).getroot().get(k, "0")) for p in files) for k in ("tests", "failures", "errors", "skipped")}
-    assert totals["tests"] >= 99 and not any(totals[k] for k in ("failures", "errors", "skipped")), totals
+    totals = verify_execution(build / "verification/discovered-tests.json", files)
+    assert totals["tests"] > 0 and not any(totals[k] for k in ("failures", "errors", "skipped")), totals
     assert any("ValuationProfilesTest" in p.name for p in files)
     jars = list((build/"libs").glob("*.jar"))
     assert len(jars) == 1, jars
@@ -124,21 +125,16 @@ def evidence(mods, build):
         retired = ["ApothicPersonalFilterMixin","EidolonPersonalFilterMixin","PortableEnchantingOpenMixin","PortableEnchantingLegacyMenuMixin","PortableEnchantingLegacyBooksMixin","PortableAnvilOpenMixin"] 
         config = json.loads(z.read("tmm_economy.mixins.json"))
         assert not set(retired).intersection(config["mixins"] + config["client"])
+        verify_mixins(root, z, meta, retired)
         assert "data/tmm_economy/recipe/arcane_discrimination.json" not in z.namelist()
         assert not {"improvableskills", "apothic_enchanting"}.intersection(d["modId"] for d in meta["dependencies"][props["mod_id"]])
         language = json.loads(z.read("assets/tmm_economy/lang/en_us.json"))
         reference = json.loads((root/"design/progression-transfer/en_us.json").read_text())
         assert not set(reference).intersection(language)
         # Original IDs remain stable; only Economy owns their active implementation.
-        scrolls = json.loads(z.read("tyr_progression/curious_scroll_catalogue.json"))["entries"]
-        assert len(scrolls) == 21 and len({e["slot"] for e in scrolls}) == 21
+        verify_scrolls(root, z)
         assert "io/github/heatwaveqc/tmm/economy/runtime/curios/CuriousScrollRegistration.class" in z.namelist()
         assert "tmm_economy_curious_layout.mixins.json" in z.namelist()
-        scroll_locale = json.loads(z.read("assets/tyr_curios/lang/en_us.json"))
-        assert len(scroll_locale) == 27
-        for entry in scrolls:
-            assert "assets/tyr_progression/models/item/curious_scroll_" + entry["slot"] + ".json" in z.namelist()
-            assert "item.tyr_progression.curious_scroll_" + entry["slot"] in scroll_locale
         assert z.read("assets/tyr_progression/textures/item/curious_scroll/parchment.png") == (root/"src/main/resources/assets/tyr_progression/textures/item/curious_scroll/parchment.png").read_bytes()
         for name in ("LICENSE","THIRD_PARTY_NOTICES.md","ASSET-CREDITS.md","BOTANIA-ASSET-LICENSE.md"):
             assert z.read(name) == (root/name).read_bytes()
