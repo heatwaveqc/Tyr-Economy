@@ -3,6 +3,7 @@
 import hashlib
 import json
 import pathlib
+from pathlib import Path
 import subprocess
 import sys
 import tomllib
@@ -16,6 +17,46 @@ if not __debug__:
 
 def run(*args):
     subprocess.run([sys.executable, *map(str, args)], cwd=ROOT, check=True)
+
+
+def bounded_tail(path, limit=6144):
+    """Read only the end of a diagnostic file, never the whole file."""
+    with path.open("rb") as stream:
+        size = stream.seek(0, 2)
+        stream.seek(max(0, size - limit))
+        raw = stream.read(limit)
+    decoded = raw.decode("utf-8", errors="replace")
+    safe = "".join(c if c.isprintable() or c in "\n\t" else "?" for c in decoded)
+    # Bound encoded output, including prefixes, and prevent workflow commands.
+    excerpt = "\n".join("| " + line for line in safe.split("\n"))
+    return "| " + excerpt.encode("utf-8")[-6144:].decode("utf-8", errors="ignore")
+
+
+def run_checks(commands, output_dir, cwd=ROOT):
+    output_dir.mkdir(parents=True, exist_ok=True)
+    summary = output_dir / "summary.json"
+    records = []
+    def write_summary():
+        summary.write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
+
+    # Remove only this runner's known generated files from previous local runs.
+    for name, _ in commands:
+        (output_dir / (name + ".log")).unlink(missing_ok=True)
+    write_summary()
+    for name, command in commands:
+        log = output_dir / (name + ".log")
+        with log.open("wb") as stream:
+            result = subprocess.run(command, cwd=cwd, stdout=stream,
+                                    stderr=subprocess.STDOUT, check=False)
+        record = {"check": name, "exit": result.returncode,
+                  "bytes": log.stat().st_size, "log": log.name}
+        records.append(record)
+        write_summary()
+        print(f"{name}: exit={result.returncode}; diagnostic bytes={record['bytes']}; file={log.name}", flush=True)
+        if result.returncode:
+            print("Bounded failure excerpt (tail; may be truncated):", flush=True)
+            print(bounded_tail(log), flush=True)
+            result.check_returncode()
 
 
 def pinned_jar(mods, slug):
@@ -38,23 +79,25 @@ def candidate_evidence(mods):
 
 def static(mods):
     candidate_evidence(mods)
-    run("tools/audit_magic_provider_delta.py", str(mods))
-    # All former custom CI checks, including the complete Python discovery
-    # suite (formerly partially repeated in a separate step).
-    run("tools/verify_converter_contract.py")
-    run("-m", "unittest", "discover", "-s", "tools", "-p", "test_*.py", "-v")
-    run("tools/audit_goety_remainder_abi.py", str(mods))
-    run("tools/audit_portable_anvil_abi.py", str(mods))
-    run("tools/audit_portable_storage.py")
-    run("tools/audit_portable_storage_abi.py", str(mods))
-    run("tools/audit_native_emc_link_offline.py", str(mods) + "/projectexpansion-1.21.1-1.0.6.jar")
-    run("tools/audit_repair_talisman_charm.py", str(mods) + "/ProjectE-1.21.1-PE1.1.0.jar", str(mods) + "/Apotheosis-1.21.1-8.9.0.jar")
-    run("tools/audit_potion_charm_recipe.py", str(mods) + "/Apotheosis-1.21.1-8.9.0.jar")
-    run("tools/audit_multidose_flask_consumers.py", pinned_jar(mods, "irons-spells-n-spellbooks"), pinned_jar(mods, "occultism"), pinned_jar(mods, "neovitae"))
-    run("tools/audit_valuation_hook_abi.py", str(mods))
-    run("tools/audit_emc_denomination.py", str(mods))
-    run("tools/audit_curious_scroll_abi.py", pinned_jar(mods, "curios"))
-    run("tools/audit-op-converter.py", pinned_jar(mods, "projecte-energy-converters"))
+    # Preserve all existing commands and their order; only output transport changes.
+    commands = [
+        ("audit-magic-provider-delta", [sys.executable, *map(str, ("tools/audit_magic_provider_delta.py", str(mods),))]),
+        ("verify-converter-contract", [sys.executable, *map(str, ("tools/verify_converter_contract.py",))]),
+        ("python-regression-tests", [sys.executable, *map(str, ("-m", "unittest", "discover", "-s", "tools", "-p", "test_*.py", "-v",))]),
+        ("audit-goety-remainder-abi", [sys.executable, *map(str, ("tools/audit_goety_remainder_abi.py", str(mods),))]),
+        ("audit-portable-anvil-abi", [sys.executable, *map(str, ("tools/audit_portable_anvil_abi.py", str(mods),))]),
+        ("audit-portable-storage", [sys.executable, *map(str, ("tools/audit_portable_storage.py",))]),
+        ("audit-portable-storage-abi", [sys.executable, *map(str, ("tools/audit_portable_storage_abi.py", str(mods),))]),
+        ("audit-native-emc-link-offline", [sys.executable, *map(str, ("tools/audit_native_emc_link_offline.py", str(mods) + "/projectexpansion-1.21.1-1.0.6.jar",))]),
+        ("audit-repair-talisman-charm", [sys.executable, *map(str, ("tools/audit_repair_talisman_charm.py", str(mods) + "/ProjectE-1.21.1-PE1.1.0.jar", str(mods) + "/Apotheosis-1.21.1-8.9.0.jar",))]),
+        ("audit-potion-charm-recipe", [sys.executable, *map(str, ("tools/audit_potion_charm_recipe.py", str(mods) + "/Apotheosis-1.21.1-8.9.0.jar",))]),
+        ("audit-multidose-flask-consumers", [sys.executable, *map(str, ("tools/audit_multidose_flask_consumers.py", pinned_jar(mods, "irons-spells-n-spellbooks"), pinned_jar(mods, "occultism"), pinned_jar(mods, "neovitae"),))]),
+        ("audit-valuation-hook-abi", [sys.executable, *map(str, ("tools/audit_valuation_hook_abi.py", str(mods),))]),
+        ("audit-emc-denomination", [sys.executable, *map(str, ("tools/audit_emc_denomination.py", str(mods),))]),
+        ("audit-curious-scroll-abi", [sys.executable, *map(str, ("tools/audit_curious_scroll_abi.py", pinned_jar(mods, "curios"),))]),
+        ("audit-op-converter", [sys.executable, *map(str, ("tools/audit-op-converter.py", pinned_jar(mods, "projecte-energy-converters"),))]),
+    ]
+    run_checks(commands, mods.parent / "diagnostics" / "static")
     print("PASS Economy source, Python regressions and native provider ABI checks")
 
 
