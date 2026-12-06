@@ -32,8 +32,13 @@ class TestExecutionInventoryTest {
             var source=entry.getSource().orElse(null);
             if(source instanceof MethodSource method){
                 assertTrue(entry.isTest(),"Unsupported dynamic test discovery: "+entry.getUniqueId());
-                assertTrue(method.getMethodParameterTypes().isEmpty(),"Unsupported test method parameters: "+entry.getUniqueId());
-                assertTrue(ids.add(method.getClassName()+"#"+method.getMethodName()),"Duplicate test identity: "+entry.getUniqueId());
+                // Ordinary single-invocation tests can receive injected arguments.
+                // Test templates/factories are containers and remain rejected above.
+                var parameterTypes=Arrays.stream(method.getJavaMethod().getParameterTypes())
+                    .map(Class::getSimpleName).toList();
+                assertTrue(parameterTypes.stream().allMatch(t -> t.matches("[\\w$]+")),"Unsupported report parameter type: "+entry.getUniqueId());
+                var signature=parameterTypes.isEmpty()?"":"("+String.join(",",parameterTypes)+")";
+                assertTrue(ids.add(method.getClassName()+"#"+method.getMethodName()+signature),"Duplicate test identity: "+entry.getUniqueId());
             }else assertFalse(entry.isTest(),"Unsupported test source: "+entry.getUniqueId());
         }
         assertTrue(ids.contains(getClass().getName()+"#recordAllCompiledJupiterTestIdentities"),"Inventory must discover itself");

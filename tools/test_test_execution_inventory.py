@@ -19,7 +19,7 @@ class TestExecutionInventoryFixture(unittest.TestCase):
         suite = ET.Element("testsuite", tests=str(len(actual)), failures="0", errors="0", skipped="0")
         for identity in actual:
             classname, method = identity.split("#")
-            case = ET.SubElement(suite, "testcase", classname=classname, name=method+"()")
+            case = ET.SubElement(suite, "testcase", classname=classname, name=method if "(" in method else method+"()")
             if identity == bad:
                 ET.SubElement(case, "skipped")
         ET.ElementTree(suite).write(self.report)
@@ -29,6 +29,18 @@ class TestExecutionInventoryFixture(unittest.TestCase):
         a, b = "example.Test#first", "example.Other#second"
         self.assertEqual(1, self.verify([a], [a])["tests"])
         self.assertEqual(2, self.verify([a,b], [b,a])["tests"])
+
+    def test_single_invocation_injected_argument_identity(self):
+        a = "example.Test#usesDirectory(Path)"
+        self.assertEqual(1, self.verify([a], [a])["tests"])
+        self.assertEqual(1, self.verify([a], ["example.Test#usesDirectory(java.nio.file.Path)"])["tests"])
+        for actual in (["example.Test#usesDirectory(File)"], ["example.Test#usesDirectory"]):
+            with self.assertRaisesRegex(ValueError, "coverage mismatch"):
+                self.verify([a], actual)
+        with self.assertRaisesRegex(ValueError, "coverage mismatch"):
+            self.verify([a], [a, "example.Test#usesDirectory(java.nio.file.Path)"])
+        with self.assertRaisesRegex(ValueError, "unsupported JUnit testcase identity"):
+            self.verify([a], ["example.Test#usesDirectory[1]"])
 
     def test_missing_same_count_substitution_and_duplicate(self):
         a, b, c = "example.Test#first", "example.Test#second", "example.Test#other"
