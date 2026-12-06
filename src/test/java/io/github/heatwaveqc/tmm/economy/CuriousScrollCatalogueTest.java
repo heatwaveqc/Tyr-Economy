@@ -40,14 +40,17 @@ class CuriousScrollCatalogueTest {
             assertEquals(JsonParser.parseReader(r), CuriousScrollCatalogue.shopTab(CuriousScrollCatalogue.entries()));
         }
         var tab = CuriousScrollCatalogue.shopTab(CuriousScrollCatalogue.entries());
-        assertEquals(21, tab.getAsJsonArray("entries").size());
+        var expectedIds = CuriousScrollCatalogue.entries().values().stream().map(CuriousScrollCatalogue.Entry::itemId).collect(java.util.stream.Collectors.toSet());
+        var observedIds = new java.util.HashSet<String>();
         tab.getAsJsonArray("entries").forEach(raw -> {
             var row = raw.getAsJsonObject();
+            assertTrue(observedIds.add(row.getAsJsonObject("item").get("item").getAsString()));
             assertEquals("BUY",row.get("type").getAsString());
             assertEquals(1,row.getAsJsonObject("item").get("count").getAsInt());
             assertFalse(row.has("playerLimit"));
             assertFalse(row.has("commands"));
         });
+        assertEquals(expectedIds, observedIds);
     }
     @Test void effectiveSlotsIntersectApprovedCatalogue() {
         var rules = CuriousScrollCatalogue.rules(CuriousScrollCatalogue.entries(),
