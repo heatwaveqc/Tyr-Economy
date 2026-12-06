@@ -21,3 +21,5 @@ The published v0.1.0 dependency remains the reviewed baseline. Library main ac9e
 ## Corrected Library reference (2026-12-02)
 
 Development-only reference now 94523bb9f181041bb30524a49e989ab29fda7b30, reviewed merged Library #18, prior candidate CI 46965717053 PASS. Published lock unchanged. Previous Economy CI 46942023100 failed before Economy compilation on upstream Maven HTTP 429; corrected reference does not prove external artifact availability. See design/TMM-DOWNSTREAM-HANDOFF.md. No distribution JAR until verified released dependency.
+
+Standards #129: ordinary PRs modifying only the reviewed AGENTS.md or docs/INTEGRATION-OPERATIONS.md paths can use the exact-baseline Markdown lane; main/manual and all build-critical changes still run full checks, including packaged notices and asset credits. See integration operations for the separate receipt.
