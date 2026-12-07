@@ -1,6 +1,6 @@
 import unittest
 from audit_valuation_hook_abi import parse_methods, require_method
-from audit_emc_denomination import provider_invocation
+from audit_emc_denomination import FLIGHT_CALL, FLIGHT_MIXIN, provider_invocation, verify_flight_selector
 
 
 class AddonInvocationCensusTest(unittest.TestCase):
@@ -55,3 +55,31 @@ class JavapCheckedExceptionTest(unittest.TestCase):
             require_method(found, "Example", "lambda$register$3", desc)
         with self.assertRaises(ValueError):
             require_method(found, "Example", "lambda$register$1", desc, (("setEmc:(J)I", 2),))
+
+
+class FlightSelectorTest(unittest.TestCase):
+    def setUp(self):
+        self.source = FLIGHT_MIXIN.read_text(encoding="utf-8")
+        self.name = "lambda$shouldPlayerFly$0"
+        self.desc = "(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)Z"
+        self.body = "  16: invokestatic #314 // Method " + FLIGHT_CALL
+        self.table = {(self.name, self.desc): self.body}
+
+    def test_production_annotation_matches_exact_native_fixture(self):
+        verify_flight_selector(self.table, self.source)
+
+    def test_original_wildcard_and_wrong_descriptor_fail(self):
+        for selector in ("lambda$shouldPlayerFly$*", self.name + "()Z", "lambda$shouldPlayerFly$1" + self.desc):
+            with self.subTest(selector=selector), self.assertRaises(ValueError):
+                verify_flight_selector(self.table, self.source.replace(self.name + self.desc, selector))
+
+    def test_wrong_invocation_and_cardinality_fail(self):
+        with self.assertRaises(ValueError):
+            verify_flight_selector(self.table, self.source.replace(";hasEmc(", ";consumeFuel("))
+        for body in ("", self.body + "\n" + self.body):
+            with self.subTest(body=body), self.assertRaises(ValueError):
+                verify_flight_selector({(self.name, self.desc): body}, self.source)
+
+    def test_ambiguous_native_predicates_fail(self):
+        with self.assertRaises(ValueError):
+            verify_flight_selector({**self.table, ("lambda$shouldPlayerFly$1", self.desc): self.body}, self.source)
