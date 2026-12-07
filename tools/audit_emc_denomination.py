@@ -22,6 +22,39 @@ SURFACES = {
 FOCUS = re.compile(r"(EMCMappingHandler|.*MappingCollector.*|.*GraphMapper.*|.*CustomEMC.*|.*APICustomEMC.*|.*Default.*EMC.*|.*Default.*Mapper.*|.*Fraction.*|.*EMCMapper.*|.*CollectorBlockEntity.*|.*RelayBlockEntity.*|.*KleinStar.*|.*Config.*|.*EMCStorage.*|.*EmcStorage.*)$")
 
 
+# Validate the actual literal selector and invocation in the production annotation.
+# Deliberately support only an exact name + JVM descriptor for this pinned hook,
+# not glob/regex approximations of Mixin selector semantics.
+FLIGHT_MIXIN = Path(__file__).resolve().parents[1] / "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/DenominationInternalAbilitiesMixin.java"
+FLIGHT_CLASS = "moze_intel.projecte.handlers.InternalAbilities"
+FLIGHT_CALL = "moze_intel/projecte/gameObjs/items/ItemPE.hasEmc:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z"
+
+
+def verify_flight_selector(table, source):
+    annotation = re.search(
+        r'@ModifyArg\(\s*method\s*=\s*"([^"]+)"\s*,\s*'
+        r'at\s*=\s*@At\(\s*value\s*=\s*"INVOKE"\s*,\s*target\s*=\s*"([^"]+)"\s*\)\s*,'
+        r'\s*index\s*=\s*2\s*,\s*require\s*=\s*1\s*,\s*expect\s*=\s*1\s*,\s*allow\s*=\s*1\s*,\s*remap\s*=\s*false\s*\)',
+        source)
+    if annotation is None:
+        raise ValueError("Missing reviewed exact flight-cost ModifyArg contract")
+    selector, target = annotation.groups()
+    match = re.fullmatch(r'(lambda\$shouldPlayerFly\$\d+)(\([^)]*\)Z)', selector)
+    if match is None:
+        raise ValueError("Flight selector must be a literal name and descriptor: " + selector)
+    name, descriptor = match.groups()
+    # Preserve the actual native flight affordability path, not merely any
+    # similarly named synthetic method.
+    candidates = [key for key, body in table.items()
+                  if key[0].startswith("lambda$shouldPlayerFly$") and FLIGHT_CALL in body]
+    if candidates != [(name, descriptor)]:
+        raise ValueError("Flight selector does not resolve uniquely to native affordability: " + selector)
+    expected_target = "Lmoze_intel/projecte/gameObjs/items/ItemPE;hasEmc(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;JZ)Z"
+    if target != expected_target:
+        raise ValueError("Flight invocation target differs from reviewed native call: " + target)
+    require_method(table, FLIGHT_CLASS, name, descriptor, ((FLIGHT_CALL, 1),))
+
+
 def verify_graph_ingress(jar):
     collector = "moze_intel.projecte.emc.collector.LongToBigFractionCollector"
     found = methods(jar, collector)
@@ -118,13 +151,7 @@ def verify_graph_ingress(jar):
     ):
         cls = "moze_intel.projecte.gameObjs.entity." + entity
         require_method(methods(jar, cls), cls, name, desc, ((token, 1),))
-    flight = "moze_intel.projecte.handlers.InternalAbilities"
-    table = methods(jar, flight)
-    selected = [key for key, body in table.items()
-                if key[0].startswith("lambda$shouldPlayerFly$") and "ItemPE.hasEmc:" in body]
-    if len(selected) != 1:
-        raise ValueError("Ambiguous native SWRG flight affordability predicate: " + str(selected))
-    require_method(table, flight, *selected[0], (("ItemPE.hasEmc:", 1),))
+    verify_flight_selector(methods(jar, FLIGHT_CLASS), FLIGHT_MIXIN.read_text(encoding="utf-8"))
     print("PASS exact native denomination anchor, cache, PE tier/storage and fixed-cost hook cardinality; no runtime activation")
 
 
