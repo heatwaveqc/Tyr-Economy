@@ -49,12 +49,12 @@ class EconomyProviderPolicyTest {
 
     @Test void denominationExpansionRequiresBothExactProviders() {
         for (String pe : new String[]{"1.1.0", "1.1.1", "absent"})
-            for (String expansion : new String[]{"1.0.6", "1.0.7", "absent"}) {
+            for (String expansion : new String[]{"1.21.1-1.0.6", "1.0.6", "1.21.1-1.0.7", "1.21.1-1.0.60", "absent"}) {
                 var versions = ProviderVersions.from(id -> {
                     String value = id.equals("projecte") ? pe : id.equals("projectexpansion") ? expansion : "absent";
                     return value.equals("absent") ? null : value;
                 });
-                boolean expected = pe.equals("1.1.0") && expansion.equals("1.0.6");
+                boolean expected = pe.equals("1.1.0") && expansion.equals("1.21.1-1.0.6");
                 assertEquals(expected, EconomyMixinRequirements.enabled("DenominationExpansionMatterMixin", versions));
                 assertEquals(expected, EconomyMixinRequirements.enabled("DenominationPowerFlowerCapacityMixin", versions));
                 for (String hook : Set.of("DenominationExpansionStorageMixin", "DenominationExpansionStarMixin", "DenominationInfiniteFuelMixin", "DenominationInfiniteSteakMixin", "DenominationBookTeleportMixin", "DenominationBookPacketMixin", "DenominationBookScreenMixin", "DenominationInfiniteFuelTooltipMixin", "DenominationInfiniteSteakTooltipMixin"))
@@ -72,6 +72,8 @@ class EconomyProviderPolicyTest {
         versions.put("projectexpansion", "1.0.7");
         assertThrows(IllegalArgumentException.class, () -> EconomyProviderPolicy.requireDenominationProviders(v, 100));
         versions.put("projectexpansion", "1.0.6");
+        assertThrows(IllegalArgumentException.class, () -> EconomyProviderPolicy.requireDenominationProviders(v, 100));
+        versions.put("projectexpansion", "1.21.1-1.0.6");
         versions.put("projecte_energy", "0.1.5");
         assertThrows(IllegalArgumentException.class, () -> EconomyProviderPolicy.requireDenominationProviders(v, 100));
         versions.put("projecte_energy", "0.1.4");
