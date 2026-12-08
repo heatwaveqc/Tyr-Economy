@@ -3,7 +3,7 @@ run-name: Tyr release ${{ github.event_name == 'release' && 'verify' || inputs.m
 on:
   pull_request:
     branches: [main]
-    paths: ['.github/workflows/release.yml']
+    paths: ['.github/workflows/release.yml', '.github/workflows/module-ci.yml']
   workflow_dispatch:
     inputs:
       mode:

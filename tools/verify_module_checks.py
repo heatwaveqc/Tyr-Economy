@@ -114,7 +114,7 @@ def evidence(mods, build):
     props = dict(line.split("=",1) for line in (root/"gradle.properties").read_text().splitlines() if "=" in line and not line.startswith("#"))
     assert jar.name == props["mod_id"]+"-"+props["mod_version"]+".jar"
     pin = json.loads((root/"dependencies/tyr-library.json").read_text())
-    assert pin["version"] == "0.2.0"
+    assert pin["version"] == "0.2.1"
     with zipfile.ZipFile(jar) as z:
         meta = tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode("utf-8"))
         assert [(row["modId"],row["version"]) for row in meta["mods"]] == [(props["mod_id"],props["mod_version"])]
