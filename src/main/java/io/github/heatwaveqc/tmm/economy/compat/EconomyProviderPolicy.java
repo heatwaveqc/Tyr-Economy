@@ -18,7 +18,7 @@ public final class EconomyProviderPolicy {
     public static boolean projectE(ProviderVersions v) { return v.present("projecte"); }
     public static boolean denominationGraph(ProviderVersions v) { return v.exact("projecte", "1.1.0"); }
     public static boolean denominationExpansion(ProviderVersions v) {
-        return denominationGraph(v) && v.exact("projectexpansion", "1.0.6");
+        return denominationGraph(v) && v.exact("projectexpansion", "1.21.1-1.0.6");
     }
     /** Before activating a non-unit denomination, reject unsupported installed
      * provider versions rather than silently disabling their exact-version mixins.
@@ -29,7 +29,7 @@ public final class EconomyProviderPolicy {
         if (!denominationGraph(v))
             throw new IllegalArgumentException("Non-unit EMC requires ProjectE 1.1.0");
         if (v.present("projectexpansion") && !denominationExpansion(v))
-            throw new IllegalArgumentException("Non-unit EMC requires installed Project Expansion 1.0.6");
+            throw new IllegalArgumentException("Non-unit EMC requires installed Project Expansion loader version 1.21.1-1.0.6");
         if (v.present("projecte_energy") && !energy(v))
             throw new IllegalArgumentException("Non-unit EMC requires installed ProjectE Energy 0.1.4");
     }
