@@ -13,7 +13,7 @@ class ResourceRateConfigTest {
     private static final String SAMPLE = "design/config/tyr-economy-resource-rates.json";
     private static final ProviderVersions EXACT = ProviderVersions.from(id -> switch (id) {
         case "projecte" -> "1.1.0";
-        case "projectexpansion" -> "1.0.6";
+        case "projectexpansion" -> "1.21.1-1.0.6";
         case "projecte_energy" -> "0.1.4";
         default -> null;
     });
